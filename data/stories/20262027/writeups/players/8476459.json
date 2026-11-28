@@ -1,9 +1,8 @@
 {
- "text": "Mika Zibanejad has 20 points in 24 games, which looks like business as usual for a center with 818 career points before this season. Look underneath and the engine is running a little differently. Last year he scored 34 goals; this year his own chance quality is down to 0.7 expected goals per 60 minutes, from 1.02. He's finishing at a normal rate (six goals on 5.7 expected), so nothing here is luck in either direction. He's just getting to fewer good spots.\n\nThe five-on-five picture is the worry. The Rangers take under 44% of shot attempts with him on the ice, and their share of expected goals (the quality of chances) is about even only because the shots against tend to be weaker. The power play, five points so far, still carries a lot of his value, as it did last season by Evolving-Hockey's count.\n\nWhat to watch: whether the shot volume comes back. His shot is still one of the league's hardest (96th percentile on NHL EDGE), and our range has him around 71 points if his chance rate drifts toward normal.",
- "headline": "Zibanejad is producing on fewer chances",
+ "text": "Mika Zibanejad has 21 points in 25 games and power-play goals in back-to-back nights, which keeps him climbing the Rangers' all-time goal and point lists. On the surface, it's a normal Zibanejad season.\n\nUnder it, the engine has changed. Last year he scored 34 goals; this year his own chances are down to 0.75 expected goals per 60 minutes, from 1.02. He's finishing exactly at his usual rate, so this isn't bad luck. He's getting to the good ice less. At five on five the Rangers take just 45% of the shot attempts with him on, and they're a little better without him.\n\nThe shot hasn't gone anywhere. His hardest is in the 96th percentile by NHL Edge tracking, and the power play is still where he does his damage (six of his points). Corey Sznajder's All Three Zones tracking also has him leaving the defensive zone with the puck on 71% of his exits, a very good number for a center.\n\nAt 33, the question isn't whether he can still shoot. It's whether he can still get open often enough at even strength to make a 27-goal pace stick.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-26T12:46:38Z",
- "gp": 24
+ "written": "2026-11-28T22:56:34Z",
+ "gp": 25
 }

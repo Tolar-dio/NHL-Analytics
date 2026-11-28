@@ -1,9 +1,8 @@
 {
- "text": "Ryan Strome is 33, on his fifth NHL team, and in his first full season with Calgary he is doing what he's always done: move the puck and keep a line afloat. Thirteen points in 26 games is a league-average scoring rate in 14.6 minutes a night, and CBS Sports had him at six points in six games heading into last week.\n\nThe Flames are better with him on. They take 53.1% of the 5v5 shot attempts and get 3.6 more points of expected goal share than without him. His own finishing lags: 9.8% of his shots go in against a 13.5% league rate, though 5 goals on 4.7 expected says his looks are modest rather than wasted.\n\nThat fits Corey Sznajder's All Three Zones tracking from last season. He shoots a lot (10.2 attempts per 60, 81st percentile) but fewer come from the slot than the volume suggests, and he carries the puck in on only 31% of his entries. The thing to watch is whether he gets inside. When he does, as against Chicago's Spencer Knight on Nov. 21, the goals follow.",
- "headline": "Strome is producing; the shots aren't going in",
+ "text": "Ryan Strome is 33, on his fifth NHL team, and in his first full season in Calgary he's doing what he's always done: move the puck and keep a line afloat. He has 13 points in 27 games and seven in his last ten, during a stretch when the Flames won only two of ten games.\n\nThe finishing is about right. Five goals on 4.7 expected (the quality of his chances), and our talent range says his shooting, under 10%, is a little low if anything. At five on five Calgary gets slightly more of the shot attempts with him on, though not more of the expected goals, and his teammates have finished a couple of goals below their chances.\n\nThe scouting report hasn't changed. NHL Edge has him in the 14th percentile for top speed and the 9th for shot velocity, so he wins with timing and hands. Corey Sznajder's All Three Zones tracking had him shooting a lot (81st percentile in attempts) but from outside more than his volume suggests, and carrying the puck in on only 31% of his entries. On a team searching for offense, his passing still matters. Our projection has him around 40 points.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-26T12:47:42Z",
- "gp": 26
+ "written": "2026-11-28T22:56:34Z",
+ "gp": 27
 }

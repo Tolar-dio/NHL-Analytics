@@ -1,8 +1,8 @@
 {
- "text": "The New York Times caught up with Samuel Girard this month under the headline \"Three years sober, the Penguins' Sam Girard has 'become me again',\" and on the ice it shows. Nine points in 19 games is a better pace than the 19 he managed in 60 games with Colorado last season, and Pittsburgh gives him 19 minutes a night to move the puck.\n\nSome of the scoring is shooting luck. Three goals on 26 shots is 11.5%, well above the 5% to 9% range we'd expect for him. But the bigger luck story runs the other way: Pittsburgh has scored 9.7 fewer goals than its chances deserved with him on the ice.\n\nCorey Sznajder's All Three Zones tracking had him at 5.9 primary shot assists per 60 last season, 86th percentile among defensemen, which is the earliest sign of assists to come. The one caution comes from Evolving-Hockey: he spent last season beside very strong teammates in Colorado, which flattered his raw numbers. On a Penguins team that has won two of its last ten, there is less help now.",
+ "text": "Samuel Girard is in his first full season in Pittsburgh after nearly 600 games in Colorado, and his points don't tell how he's played. He has nine in 22 games, while the Penguins have scored almost ten fewer goals than their chances with him on the ice. That's a big on-ice shortfall, and it has cost him a pile of assists.\n\nHe plays 19 minutes a night, and at five on five Pittsburgh's share of expected goals (the quality of chances) is about even with him on, close to the team's level without him. His goals, three on 2.2 expected, are a little ahead. The assists are the part that should come back: he has none in his last ten games, which is hard to do for a defenseman Corey Sznajder's All Three Zones tracking had in the 86th percentile for primary shot assists last season.\n\nThe Penguins have won two of their last ten, and nothing about that is on Girard. Evolving-Hockey had him 34th among all defensemen in value last season, though strong Colorado teammates helped. NHL Edge has his top speed in the 86th percentile. Expect the assists to start arriving.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-22T12:49:15+00:00",
- "gp": 19
+ "written": "2026-11-28T22:56:34Z",
+ "gp": 22
 }
