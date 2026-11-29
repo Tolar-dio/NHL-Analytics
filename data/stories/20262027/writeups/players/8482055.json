@@ -1,8 +1,9 @@
 {
- "text": "Drew O'Connor has been through a lot of losing in Vancouver this fall, and The Province framed his month as the \"crushing weight of rebuild\" starting to ease. His goal in the 6-3 win at Vegas was his third of the season, and only his second point in 10 games.\n\nHis finishing has run cold: three goals on 4.4 expected, and the Canucks have scored 3.8 fewer goals than their chances deserve with him on the ice. That usually swings back. His chance rate is down too, though, from 0.92 expected goals per 60 last season to 0.71, and his ice time over the last 10 games has dropped almost three minutes, with two nights near nine minutes.\n\nThe tools are obvious. He's 6'4\" with 95th-percentile top speed, and Vancouver's expected-goal share is 5 points better with him than without him, even if it's only 42.8% overall. Evolving-Hockey notes his teammates rank in the bottom 4% by impact, which drags his raw numbers down. Reporter Daniel Wagner wrote that Brendan Gallagher had been finding his stride alongside O'Connor and Max Sasson.",
+ "text": "Drew O'Connor is a 6'4\" undrafted Dartmouth winger who skates like a smaller man: his top speed sits in the 95th percentile of NHL skaters, and only a handful of players hit 20 mph more often. In Vancouver he is a 15-minute middle-six forward and alternate captain who hits, blocks shots and kills time, and this year the box score has been unkind. He has 3 goals and 6 points in 28 games, and one point in his last ten while his ice time slid by about two minutes a night.\n\nSome of that is on the bounces. With O'Connor on the ice, the Canucks have scored about 11 goals fewer than their chances deserved, the kind of gap that usually swings back, and his own shooting sits at 8.8% against a typical range of 10 to 15. Some of it is real: Vancouver gets only 44% of the expected goals at five on five with him out there, and Evolving-Hockey had him around replacement level last season, though with some of the weakest teammates in the league. Watch whether the minutes come back before the goals do.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-22T12:48:01+00:00",
- "gp": 25
+ "written": "2026-11-29T12:46:29Z",
+ "headline": "The process is fine, the points are missing",
+ "gp": 28
 }

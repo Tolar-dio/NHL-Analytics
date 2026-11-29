@@ -1,9 +1,9 @@
 {
- "text": "For weeks Danila Yurov's name sat at the center of the Dylan Larkin rumors, with reports that Minnesota had offered him to Detroit. Larkin ended up in Montreal, and as The Athletic's Michael Russo put it in a headline on Nov. 23, Yurov can finally exhale, at least for now.\n\nHe has been scoring through it: 9 goals in 27 games, with his ice time up to 16.3 minutes over his last ten. Some of that is finishing. The 9 goals come on 6.4 expected, he is shooting 20.5% against 15% last season, and the Wild have scored 4.8 more goals than expected with him on. Our estimate of his true rate is closer to 14.7%.\n\nThe chances are real, and that's why teams wanted him. Corey Sznajder's All Three Zones tracking had him at 7.0 scoring chances per 60 from the home plate area last season, 89th percentile. Evolving-Hockey had him 93rd among 401 forwards, mostly on defense. The open question is the 5v5 share: Minnesota gets 48.4% of the expected goals with him on, five points worse than without. For a 22-year-old in his second season, that's the next step.",
- "headline": "Yurov stayed, and the goals keep coming",
+ "text": "Danila Yurov has 9 goals in 28 games in his second NHL season, already most of last year's 12, playing 15 to 16 minutes a night in Minnesota's middle six. He's shooting 20% against a range we'd expect around 15%, so 2.3 of those goals sit above what his chances deserve.\n\nThe chances themselves are better than last season (0.93 expected goals per 60, up from 0.77), and Corey Sznajder's All Three Zones tracking had him 89th percentile among forwards in chances from in front of the net. He has a nose for the dangerous ice. What he doesn't do yet is drive play: the Wild's shot share drops 4.7 points with him on, and Evolving-Hockey noted last season that offense wasn't his game, with most of his value coming on defense.\n\nHis last ten games tell the story in miniature. Three goals came in back-to-back nights against Toronto and Boston, then nothing for six games while his ice time actually went up. Our range puts him around 21 goals. That would be a fine second season, as long as the expectation is a checker who finishes, not a scorer.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-26T12:47:35Z",
- "gp": 27
+ "written": "2026-11-29T12:46:57Z",
+ "headline": "Yurov's goals are running ahead of his game",
+ "gp": 28
 }

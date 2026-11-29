@@ -1,8 +1,9 @@
 {
- "text": "At 6 foot 6 and 232 pounds, Michael McCarron plays the way you'd expect: 66 hits in 23 games, penalty killing, a heavy shot (his hardest is in the 94th percentile). What you might not expect is the scoring. He has 9 points with Minnesota, where it took him all of last season in Nashville to reach 17, and CBS Sports noted he is on a career pace.\n\nSome of it holds up. His shooting, 10.5%, sits inside our range for him, and the Wild get 57.8% of the 5v5 expected goals (the quality of chances) with him on, 6.8 points better than without him. Evolving-Hockey had him taking chances away last season (90th percentile among forwards defensively), even if his overall value came out near replacement level.\n\nSome of it is softer. His team has scored 3.4 more goals than its chances deserved with him out there, and his scoring rate is above the top of our range. A fourth-line role at about 14 minutes caps how far it can go. Our range for his season is 21 to 35 points.",
+ "text": "Michael McCarron is exactly what a winning team wants on its bottom six. Minnesota has won seven of its last ten with him playing close to 15 minutes a night, and he has 4 goals and 10 points in 27 games, which is already more than half his 17-point total from last season. His 75 hits and 29 blocked shots tell you how he gets those minutes.\n\nThe part that is new is how well the Wild play with him out there. They take 57.6% of the expected goals at five on five in his minutes, almost seven points better than without him, which is unusual for a checking forward whose closest comparisons are Morgan Barron and Colton Sissons. Some of it fits his history: Evolving-Hockey had opponents creating fewer chances with him on the ice last season (90th percentile among forwards), even while rating him near replacement overall. His finishing (9.5%) is in line with his range, so the scoring looks honest. The thing to watch is whether that defensive edge holds as his minutes keep creeping up.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-21T22:53:29Z",
- "gp": 23
+ "written": "2026-11-29T12:46:59Z",
+ "headline": "McCarron is the checker Minnesota wanted",
+ "gp": 27
 }

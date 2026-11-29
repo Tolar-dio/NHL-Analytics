@@ -1,9 +1,9 @@
 {
- "text": "Ryan Greene is in the part of a young center's season nobody puts on a poster. He hasn't had a point in ten games, and the Blackhawks just claimed Luke Glendening off waivers, a move The Athletic's Scott Powers said gives them flexibility \"to move Ryan Greene around.\" Chicago is last in the league in faceoffs, and Greene is one of four young centers learning that part of the job at once.\n\nThe dip is partly real. His chances have dried up over the last ten games, and at five on five Chicago has taken 44% of the expected goals (the quality of chances) with him on. But the finish has been cruel: the Blackhawks have scored 7.8 fewer goals than those chances deserve with him on the ice, a gap that usually closes. There's a useful player under it, too. Corey Sznajder's All Three Zones tracking had 69% of his zone exits leaving with possession last season, and Evolving-Hockey noted he played with some of the weakest linemates in the league. Forwards drafted where he was typically score about 0.29 points a game in their first full season; he's at 0.17 through 24.",
- "headline": "Ryan Greene's growing pains down the middle",
+ "text": "Ryan Greene is in the middle of the hardest stretch of his young career. He has gone twelve games without a point, and he has only 2 goals and 4 points in 26 games on almost 15 minutes a night. Forwards drafted around his slot (57th in 2022) typically post about 0.29 points a game in their first full season. He is at 0.15.\n\nPart of it is luck. The Blackhawks have scored about seven goals fewer than their chances deserved with him on the ice. But our numbers call this dip real, because the chances have thinned out too: 4.5 on-ice expected goals in his last ten against a usual 6.3. Evolving-Hockey's read on last season was harsh on the defensive side, though it also notes he played with some of the weakest teammates in the league. There is one clear strength in Corey Sznajder's All Three Zones tracking: 69% of his exits leave the zone with possession. At 23, with 109 NHL games, the question is whether he can turn clean breakouts into chances again.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-24T22:53:15Z",
- "gp": 24
+ "written": "2026-11-29T12:47:28Z",
+ "headline": "Ryan Greene's slump is a real one",
+ "gp": 26
 }

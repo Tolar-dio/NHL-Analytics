@@ -1,8 +1,9 @@
 {
- "text": "Marco Rossi came to Vancouver in the Quinn Hughes trade, and against Minnesota he finally played the game that trade was supposed to produce: 19:30 of ice, 12 of 16 faceoffs, two goals including the late tying one, and a shootout win. Daniel Wagner called it \"a beastly game by Marco Rossi against his former team.\"\n\nThe rest of his season has been thinner: nine points in 24 games at 15:26 a night, and a point rate (1.46 per 60) well below his talent range. That gap usually closes. His finishing is honest, five goals on 4.0 expected, and Vancouver has scored 3.6 fewer goals than expected with him on. The Canucks lose the chance battle with him on (42% of the five-on-five expected goals), but they're 3.5 points better than without him, which tells you more about the team. He exits the zone with possession 70% of the time in Corey Sznajder's All Three Zones tracking. Our range projects 30 to 48 points. Nights like that one are the argument for more minutes.",
+ "text": "Marco Rossi has 9 points in 26 games for Vancouver, and that number undersells how he has played. The Canucks have scored 4.5 fewer goals than their chances deserve with him on the ice, the biggest gap working against him among the luck measures we track, and his 5v5 shot-attempt share is 4 points better than the team's without him.\n\nThat is the case for patience. The case for worry is his own shooting: 4.7 expected goals all season and two goals in his last ten games, both in one night against his former team, the Wild, on November 21. His ice time has bounced between 10.8 and 23 minutes over that stretch, which suggests the Canucks are still deciding what he is with Elias Pettersson out.\n\nLast season Evolving-Hockey had him 79th among 401 forwards, worth 1.6 wins, with most of it coming on the power play, and noted he played with weaker teammates than most. Our range puts him around 38 points by season's end. The points should come closer to the play; whether Vancouver keeps him in a scoring role long enough to see it is the question.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-25T22:56:01Z",
- "gp": 24
+ "written": "2026-11-29T12:46:39Z",
+ "headline": "Rossi has been better than his nine points",
+ "gp": 26
 }
