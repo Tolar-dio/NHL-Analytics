@@ -1,9 +1,8 @@
 {
- "text": "Jonathan Castagna arrived in Calgary this fall after a 34-point season at Cornell, a third-round pick the Coyotes took in 2023, and he has spent his first 23 NHL games doing the unglamorous work: 12 and a half minutes a night, 48 hits, 20 blocked shots. Then came the night against San Jose when his first two NHL goals carried the Flames, and the headlines started asking whether Calgary had found something.\n\nThe goals since are not a fluke. All four of his goals have come in his last ten games, and he's getting better looks while doing it (2.0 expected goals on his own shots, the quality of his chances, against 1.4 usual). He's shooting 19%, above where we'd expect him to settle, so the pace will cool a little.\n\nThe bigger question is the minutes. At five on five Calgary is roughly even in shot attempts with him on and a bit behind on chance quality, normal for a rookie in a checking role. If his line starts tilting the ice, he earns more than 12 minutes. That's the thing to watch.",
- "headline": "Castagna turns a checking role into goals",
+ "text": "Jonathan Castagna skipped his final season at Cornell to sign with Calgary in March, and nine months later he has a regular job as a Flames checker. The 2023 third-round pick of the Arizona Coyotes plays about 12 and a half minutes a night, kills penalties, blocks shots (27 so far) and throws his weight around (51 hits). Our closest comparisons, Parker Kelly, Colton Sissons and Michael McCarron, tell you the role.\n\nThe scoring has started to show up. All four of his goals have come in the last ten games, including one in Pittsburgh on Nov. 25 that Sportsnet framed around a staredown with his childhood idol, Sidney Crosby. Our numbers call that run earned: 1.9 expected goals (the quality of his chances) over those ten games against 1.4 usual. The flip side is that Calgary creates little with him on the ice, about 46% of the expected goals at five on five, normal for a checking role but the thing to watch if his minutes grow. Our numbers project 8 to 17 goals by season's end.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-26T12:47:41Z",
- "gp": 23
+ "written": "2026-11-29T22:53:58Z",
+ "gp": 25
 }

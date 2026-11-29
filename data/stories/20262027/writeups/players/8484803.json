@@ -1,9 +1,8 @@
 {
- "text": "Trevor Connelly was a 2024 first-round pick, 19th overall, and after a year in Henderson he has arrived fast. The Athletic's Jesse Granger noted after the Nov. 24 win over Edmonton that he \"leads all rookies in points,\" on a night that brought his first multi-goal game and first three-point game.\n\nHe has nine goals and 19 points in 26 games on under 15 minutes a night, and a four-game point streak. The production looks honest: nine goals on 7.8 expected, shooting about league average, and Vegas takes 58% of the 5v5 expected goals with him on the ice, nearly seven points better than without him. His skating is the headline trait, 99th percentile for top speed, which fits the player comparison our numbers draw to Gavin McKenna.\n\nFor context, forwards picked 14 to 24 since 2005 scored a median 0.36 points a game in their first season of 20-plus games. Connelly is at 0.73. Our talent range for his scoring rate is wide, from 2.04 to 3.29 points per 60, because 26 games is not much to go on. His minutes have topped 18 in each of the last two games.",
- "headline": "Trevor Connelly, Vegas's quick-study rookie",
+ "text": "Trevor Connelly has quietly become the rookie scoring leader. The Golden Knights winger has 10 goals and 21 points in 28 games, and The Athletic's Jesse Granger noted after Vegas beat Edmonton 5-3 on Nov. 24 that he leads all rookies in points. That night was his first multi-goal and first three-point game; the Las Vegas Review-Journal headline called it a \"signature win.\"\n\nHis coaches have noticed. He is at 16:05 a night over his last ten games, up from 14:53 for the season, and he plays fast: his top skating speed sits in the 99th percentile in NHL EDGE tracking. At five on five Vegas has taken 57% of the expected goals (the quality of chances) with him on the ice, about seven points better than without him. Nothing in his finishing looks inflated; he is shooting 15%, close to what our numbers expect. Forwards drafted 14th to 24th usually score about 0.36 points a game in their first full season. He is at 0.75, and our numbers project 28 goals.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-26T22:52:40Z",
- "gp": 26
+ "written": "2026-11-29T22:53:51Z",
+ "gp": 28
 }

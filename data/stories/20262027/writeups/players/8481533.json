@@ -1,9 +1,8 @@
 {
- "text": "The Trevor Zegras story in Philadelphia has turned uncomfortable. After another costly mistake, Rick Tocchet dropped him to the fourth line before the Nov. 21 game in Montreal (per several reports), and The Athletic's Kevin Kurz is fielding questions on whether Denver Barkey has replaced him at center.\n\nThe slump is stark: one goal in his last ten games, where we'd expect about seven points at his ice time, and his minutes are down almost two a night. He has gone five straight without a point. Our read is some of each. The Flyers get slightly fewer chances with him on than usual, but he still has 7.4 expected goals on his own shots against five goals, which is why we flag him as due. The team has also scored almost eight fewer goals than expected with him on the ice.\n\nThe worry is the other end. Philadelphia gets only 38% of the 5v5 expected goals with him out there, about eight points worse than without him. That is not the player Evolving-Hockey had 47th among 401 forwards last season, driving 94th-percentile chance creation. The talent hasn't vanished in a month; the results have.",
- "headline": "Trevor Zegras is getting the chances, not the results",
+ "text": "Trevor Zegras spent part of November on the Flyers' fourth line. Rick Tocchet moved him down before the Montreal game on Nov. 21 after another costly mistake, as several outlets reported, and Kevin Kurz of The Athletic was fielding mailbag questions about whether Denver Barkey has replaced him at center. Zegras has two points in his last ten games, one goal and one assist.\n\nOur numbers see two stories, and both are real. The bad one: Philadelphia gets just 39% of the expected goals (the quality of chances) at five on five with him on, almost eight points worse than without him. The unlucky one: he has 5 goals on 7.5 expected, and the Flyers have scored 6.7 fewer goals than expected with him out there, so his 16 points undersell the looks. Last season Evolving-Hockey had him 47th among 401 forwards, worth 2.1 wins, and Corey Sznajder's All Three Zones tracking found 55% of his shots came off the rush. Watch his minutes: he played 21 against the Islanders on Nov. 28, his most of the last ten games.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-26T22:51:09Z",
- "gp": 27
+ "written": "2026-11-29T22:53:58Z",
+ "gp": 29
 }
