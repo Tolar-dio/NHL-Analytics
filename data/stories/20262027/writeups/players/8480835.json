@@ -1,9 +1,8 @@
 {
- "text": "Jack Drury plays the minutes nobody notices for a Nashville team that has won seven straight: 17.18 a night, up more than a minute over his last ten games, with 25 blocked shots. The Denver Post covered his Nov 5 return to Ball Arena with Ross Colton, two former Avalanche forwards now settled in Nashville.\n\nThe scoring is thin: 5 points in 20 games, and his own chances (0.48 expected goals per 60, a measure of chance quality) sit below last season's 0.67 in Colorado. His points rate is under the bottom of our talent range, and he ranks 500th of 528 skaters in our wins added. That measure is built from goals, though, and Drury's value shows up elsewhere. Evolving-Hockey had opponents getting 0.26 fewer expected goals per 60 with him on the ice last season, 99th percentile among forwards, with the caveat that his Colorado teammates were strong (98th percentile). This season the Predators' share of five-on-five expected goals is slightly better with him on than off. Friday in Vegas he put four shots on goal, his most in ten games. If you're watching him for points, you're watching the wrong thing.",
- "headline": "Jack Drury's case is made in his own end",
+ "text": "Jack Drury is in his first season in Nashville after 115 games in Colorado, playing almost 17 minutes a night in a checking role. His most recent goal, an empty-netter in Dallas, sealed the Predators' win that snapped the Stars' streak.\n\nThe scoring has been thin: 3 goals and 7 points in 26 games, below what his chances suggest but not by much. Nashville gets 46.9% of the expected goals at five on five with him on the ice, the same as without him, which fits a team whose results have run ahead of its play all season.\n\nHis case rests on defense. Evolving-Hockey had him among the best chance suppressors in the league last season (99th percentile), with most of his 1.1 wins above replacement coming from even-strength defense, but also flagged that he played with very strong teammates in Colorado (98th percentile), which flatters the raw numbers. On a thinner Nashville roster, the question is whether that suppression travels. So far, the share says he's holding his own rather than tilting anything.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-15T22:55:45Z",
- "gp": 20
+ "written": "2026-11-30T12:48:37Z",
+ "gp": 26
 }

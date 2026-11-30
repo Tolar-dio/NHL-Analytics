@@ -1,0 +1,12 @@
+{
+ "text": "Two of the noisiest teams in hockey meet on Monday, and the hockey might be the quietest thing in the building. Toronto's week has been about Auston Matthews trade chatter (the Rangers keep getting named), William Nylander telling TSN \"I didn't agree with it\" after he was dropped to the second power-play unit, and Gavin McKenna sitting in overtime again. Philadelphia's has been about Matvei Michkov: a heated exchange with the coaching staff during the win over Vancouver, a benching, and a weekend of reports about whether he wants a fresh start, with 6abc reporting the Flyers have not received a formal trade request. ESPN now lists him day-to-day, as it does Owen Tippett.\n\nUnderneath the noise, these are two teams on the outside. The Flyers have 26 points and a 9% playoff chance by our simulations; the Leafs have 24 and 4%. Both get outchanced at five on five (Philadelphia takes 44% of the expected goals, the quality of chances, Toronto 46%), so neither has a structural edge to lean on.\n\nThe Flyers have a better case that the standings are lying to them. Their goal difference is minus 22 on chances worth about minus 10: they have finished 6.2 goals below what their looks usually produce and their goaltending has given up 5.9 more than expected. Dan Vladar is the face of that, at .857 over his last five starts and .875 for the season, after saving 12.7 goals above expected last year. Anthony Stolarz, projected for Toronto, sits a hair above average at plus 1.0. Saturday was the frustrating version for Philadelphia: 62% of the expected goals, a 2-1 loss, Ilya Sorokin stealing it.\n\nOur numbers have Philadelphia a little more likely to create, 3.11 expected goals to 2.61. Matthews leads everyone at 38% to score. Simon Benoit plays in Toronto for the first time since leaving after 215 games as a Leaf, and our sleeper is Noah Cates, a fourth-liner with 3.0 expected goals in his last 10 games, at 17% to score.",
+ "headline": "Two teams, two sideshows, one lost November",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-11-30T12:46:14Z",
+ "goalies": [
+  8478435,
+  8476932
+ ]
+}

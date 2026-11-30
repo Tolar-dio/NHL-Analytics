@@ -1,0 +1,12 @@
+{
+ "text": "The Blackhawks lost Connor Bedard to shoulder surgery that will keep him out about four months, then went out and won five straight, their first five-game winning streak since 2022-23. Patrick Kane is on injured reserve too, and Tyler Bertuzzi is out. Nobody would have drawn it up this way, and the run comes with an asterisk we'd want you to see: Chicago has taken only 48% of the expected goals (the quality of chances) during it, with the goaltending saving 5.3 goals above expected. The win over the Rangers came on 31% of the chances. This is a team winning ahead of its play, and it plays the second night of a back-to-back in Winnipeg.\n\nThe fun part is who is doing it. Roman Kantserov has 10 points in his last 10 and is pushing his way into the Calder conversation; Sam Rinzel has 14 points in 10 and has moved onto the first power-play unit since Bedard went down. Wyatt Kaiser delivered late in his return on Sunday. With Kane out, Teuvo Teravainen has moved up beside Frank Nazar and Oliver Moore. Drew Commesso, with one game this season, is our projected starter in net.\n\nWinnipeg comes home from a road trip that ended with a 2-1 loss in New Jersey, where Connor Hellebuyck, now a Devil, beat his old team with 29 saves. That's still a strange sentence to write. Stuart Skinner is the Jets' starter now, at .892 but 3.2 goals better than expected. Mark Scheifele set the franchise's all-time goals record last week and has 14 points in six career games against Chicago; Kyle Connor is at 51% to score tonight, the best chance we give anyone in this game.\n\nOur numbers see a lopsided night on paper: 3.70 expected goals for Winnipeg, 2.43 for Chicago. The playoff picture explains why the streak matters less than it feels: the Hawks are at 1% by our simulations, the Jets at 43%. Our sleepers are both Jets, Morgan Barron (19% to score) and Cole Perfetti (54% for a point). Nino Niederreiter is one point from 500.",
+ "headline": "Hawks keep winning without Bedard, and without the chances",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-11-30T12:46:39Z",
+ "goalies": [
+  8482123,
+  8479973
+ ]
+}

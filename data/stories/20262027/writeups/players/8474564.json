@@ -1,9 +1,8 @@
 {
- "text": "Steven Stamkos is 36 and has 12 goals in 24 games for a Nashville team that won eight of its last ten. The Hockey News headline put it bluntly: \"Steven Stamkos on Pace to Demolish Franchise Record.\"\n\nHe's earning some of it. His chances (1.25 expected goals per 60) are at least as good as last season's, his one-timer still clocks in the 97th percentile for shot speed, and 13 of his 24 points have come on the power play. Our wins-added count, which weighs goals by how much they swung the game, ranks him eighth of 567 skaters: his goals have come when they mattered.\n\nThe finishing is the part to watch. He's shooting 21%, 2.7 goals above his chances, and that rate rarely holds across a season even for a shooter this good. Evolving-Hockey noted the opposite problem last year (more expected wins than actual), so the long view is a player whose luck has simply evened out.\n\nAt five on five, Nashville is outchanced with him on the ice (45% of expected goals). The goals are carrying a lot.",
- "headline": "Stamkos at 36, still beating the math",
+ "text": "Steven Stamkos has 13 goals in 26 games, and at 36 he is again the Predators' most dangerous shooter: 13 power-play points, a 93 mph top shot in the 96th percentile, and 9.4 expected goals, which means he keeps getting to the places goals come from.\n\nHe is also finishing at a rate that rarely lasts. He's shooting 22%, against 20% last season and a typical range nearer 17%, so our numbers flag him as due to cool. Part of the goal pace is real and part is a hot month. Our projection range for the season runs from 30 to 45 goals. His goals have been timely too: by wins added, only eight skaters in the league have done more.\n\nFive on five is the soft spot. Nashville gets 44.2% of the expected goals with him on the ice. Last season Evolving-Hockey said the opposite problem hurt him: 2.6 expected wins against 1.6 actual, chances that did not go in. This year they are going in. His old Tampa linemate Nikita Kucherov's trade request reached him too; he told The New York Times, \"When he says something, he means it.\" Watch the shooting percentage.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-26T22:50:10Z",
- "gp": 24
+ "written": "2026-11-30T12:48:33Z",
+ "gp": 26
 }

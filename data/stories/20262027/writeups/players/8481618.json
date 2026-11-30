@@ -1,9 +1,8 @@
 {
- "text": "Alex Newhook has 7 goals in 26 games, and every one of them is earned on chance quality: 6.75 expected goals, almost an exact match. What stands out is how few shots it has taken. He is scoring on 22.6% of his 31 shots, far above the 13.5% league rate, and our range for him tops out near 18.6%. More shots would make the goals more durable.\n\nThe bigger issue is the 5v5 share. Montreal gets 41.8% of the expected goals with him on the ice, nearly 12 points worse than without him, and Evolving-Hockey had his team's offence in the bottom 9% of forwards with him on last season. He plays 16.5 minutes a night, so this matters.\n\nThere's a new wrinkle. Dylan Larkin, now a Canadien, was set to play with Newhook and Texier against Carolina on Nov. 24 according to The Hockey News' Karine Hains, and Larkin's forecheck set up Newhook's tying goal that night for Larkin's first point in Montreal. If that line sticks, Newhook's role could look very different by December.",
- "headline": "Newhook is finishing; the 5v5 picture is the worry",
+ "text": "Alex Newhook is scoring like a middle-six winger in Montreal and getting outplayed like one too. He has 7 goals and 13 points in 27 games on 16 and a half minutes a night, including the tying goal against the Kings on Nov. 23 that gave Dylan Larkin his first point as a Canadien.\n\nThe goals are earned: 7 on 6.9 expected. He's shooting 21.9% on only 32 shots, but he's getting to good ice, close to a goal per 60 minutes in expected goals. He's quick, too, with top speed in the top 19% of the league.\n\nThe trouble is the rest of the shift. At five on five the Canadiens get 42% of the expected goals with him on, eleven points worse than without him. Evolving-Hockey flagged the same thing last season: his team created fewer chances with him on than with almost any forward (bottom 9%), even as he was worth a full win overall. Corey Sznajder's All Three Zones tracking had him breaking out cleanly, 59% of exits with possession. Our range has him at 37 to 57 points; the five-on-five share is the number that decides his minutes.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-26T12:46:25Z",
- "gp": 26
+ "written": "2026-11-30T12:47:38Z",
+ "gp": 27
 }
