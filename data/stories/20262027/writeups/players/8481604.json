@@ -1,8 +1,8 @@
 {
- "text": "Pavel Dorofeyev was a 37-goal scorer in Vegas last season, and the Rangers brought him in to finish. He has six goals in 21 games. That sounds like a disappointment until you look at the chances.\n\nHe takes 1.62 expected goals per 60 on his own shots, higher than last season's 1.26, and he's put 64 shots on goal in 21 games. Six goals on 9.5 expected is bad luck, not bad play, and goals tend to follow chances. The Rangers have also scored far fewer goals than expected with him on the ice, which has cost him points. Newsday wrote that the Rangers hope he's heating up, and his go-ahead goal against Seattle was a start. Our talent range has him around 28 goals for the season.\n\nHe fits the type: more finisher than passer, a player whose shots come off passes across the slot, by Corey Sznajder's All Three Zones tracking. Our model's closest match is Cole Caufield. Evolving-Hockey liked his defense too, 92nd percentile at taking chances away. He's playing under 17 minutes a night; if the goals come, the minutes should follow.",
+ "text": "Pavel Dorofeyev scored 37 goals for Vegas last season, and the Rangers brought him in to do the same. He has six in 21 games and hasn't played since Nov. 13, but ESPN has cleared him, and the Rangers have badly missed his finishing with Oliver Bjorkstrand and Gabe Perreault out.\n\nHis season is one of the unluckiest in the league. He has six goals on 9.5 expected (the quality of his chances), and New York has scored 21 fewer goals than its chances deserve with him on the ice. That number is extreme, and it's the kind that swings back. The Rangers take more of the five-on-five chances with him than without him.\n\nLast season Evolving-Hockey had him as better than his goals, with strong defensive value, and Corey Sznajder's All Three Zones tracking showed a shooter who lives off passes across the slot and from behind the net. He doesn't carry the puck in much; he finds the spot. Our range has him at 20 to 34 goals.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-16T12:50:33Z",
+ "written": "2026-11-30T22:54:23Z",
  "gp": 21
 }
