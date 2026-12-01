@@ -47,6 +47,8 @@ def profile(seasons, sk=None, edge=None, a3z_rows=None):
     """One row per skater: totals over the given seasons as rates, plus optional extras keyed by player id."""
     pg = pd.concat([pd.read_csv(os.path.join(OUT, s, "player_games.csv")) for s in seasons])
     pg = pg[pg.game_type == "regular"]
+    if "date" in pg.columns:   # "last" team = his newest game, so a traded player shows his new team
+        pg = pg.sort_values(["date", "game_id"], kind="stable")
     t = pg.groupby("player_id").agg(pos=("pos", "last"), team=("team", "last"), gp=("game_id", "nunique"), toi=("toi", "sum"),
                                     ush=("ush", "sum"), ixg=("ixg", "sum"), a1=("a1", "sum"), a=("a", "sum"), pts=("pts", "sum"),
                                     xgf=("xgf", "sum"), xga=("xga", "sum"))

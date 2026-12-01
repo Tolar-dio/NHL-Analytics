@@ -78,6 +78,43 @@ def records(df, cols):
 
 # ------------------------------------------------------------------ expected lineups
 
+def check_lineup_teams(lu, last_team, rost, names):
+    """Last line of defense: every priced skater belongs to exactly one team, and it is his current one.
+
+    Current team = the ESPN roster that lists him when rosters loaded, else the team of his latest game.
+    A player listed for a team he is not on (or for two teams) is dropped from the wrong pool and from that
+    team's strength, with a ::warning:: in the run log, so a stale source can't put a traded player back on
+    his old team's prices or storylines.
+    """
+    on_team = {}
+    for t, ids in rost.items():
+        for i in ids or ():
+            on_team.setdefault(i, set()).add(t)
+    seen = {}
+    for team, pool in lu["pool"].items():
+        for i in list(pool):
+            if i in on_team:
+                cur = on_team[i]
+            else:
+                cur = {last_team[i]} if i in last_team else None
+            bad = None
+            if rost.get(team) and cur is not None and team not in cur:
+                bad = f"on {'/'.join(sorted(cur))}'s roster or games, not {team}'s"
+            elif i in seen and seen[i] != team:
+                bad = f"already priced for {seen[i]}"
+            if bad:
+                print(f"::warning::lineup check: dropped {names.get(i, i)} ({i}) from {team}: {bad}")
+                del pool[i]
+                if lu["extra"].get(i) == team:
+                    del lu["extra"][i]
+                if team in lu["strength"]:
+                    lu["strength"][team] = [x for x in lu["strength"][team] if x != i]
+                lu["returning"] = [r for r in lu["returning"] if not (r["id"] == i and r["team"] == team)]
+            else:
+                seen[i] = team
+    return lu
+
+
 def expected_lineups(teams, pgc, prev_pg, gg_cur, gg_prev, names, today):
     """Who to price tonight, per team, and which goalies start.
 
@@ -176,9 +213,19 @@ def expected_lineups(teams, pgc, prev_pg, gg_cur, gg_prev, names, today):
                 missed = len(gids) - 1 - max(gids.index(g) for g in played)
                 pool[i] = ("recent", "Missed the last game" if missed == 1 else f"Missed the last {missed} games")
         for i, (t, note) in ret.items():
-            if t == team and i not in lu["out"] and pool.get(i, ("",))[0] != "last":
-                pool[i] = ("returning", note)
-                lu["extra"][i] = team
+            if t != team or i in lu["out"] or pool.get(i, ("",))[0] == "last":
+                continue
+            # ESPN's injury history remembers the team he was hurt or suspended on. A player traded while
+            # listed drops off that team's report, which reads as "cleared"; never bring him back to the
+            # old team (Dec 1, 2026: Dylan Larkin, traded DET -> MTL on Nov 22, priced for Detroit).
+            if on and i not in on:
+                print(f"::warning::{names.get(i, i)} cleared from {team}'s injury report but not on its roster; not priced for {team}")
+                continue
+            if last_team.get(i) not in (None, team):
+                print(f"::warning::{names.get(i, i)} cleared from {team}'s injury report but last played for {last_team[i]}; not priced for {team}")
+                continue
+            pool[i] = ("returning", note)
+            lu["extra"][i] = team
         # just traded or claimed: on this roster, last played for someone else in the past ten days
         for i in on or ():
             old = last_team.get(i)
@@ -188,6 +235,7 @@ def expected_lineups(teams, pgc, prev_pg, gg_cur, gg_prev, names, today):
         lu["pool"][team] = pool
         lu["strength"][team] = [i for i, (st, _) in pool.items() if st in ("last", "returning")]
         lu["returning"] += [dict(id=i, team=team, name=names.get(i), note=n) for i, (st, n) in pool.items() if st == "returning"]
+    check_lineup_teams(lu, last_team, rost, names)
     if ok:
         lu["source"] = "last three games, ESPN injury report"
     n = lambda st: sum(1 for p in lu["pool"].values() for s, _ in p.values() if s == st)
