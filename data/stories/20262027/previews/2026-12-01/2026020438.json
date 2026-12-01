@@ -1,0 +1,12 @@
+{
+ "text": "The Islanders lost Kyle Palmieri last week, and it is grim news: Hockey.com reports the club expects him to miss six to eight months with a right knee injury. Mathew Barzal has taken his spot beside Bo Horvat and Simon Holmstrom, and his ice time has jumped from 16:25 to 21:10 a night. That kind of reshuffle is how a team finds out what it has, and the Islanders are finding out while winning: 31 points, a playoff chance of 40% by our numbers, and a +6 goal difference.\n\nThat goal difference is the interesting part. On chances alone they would be at minus 12.2. The gap is Ilya Sorokin and the goaltending behind him, 18.0 goals saved above expected as a team. Sorokin is .918 this season and .928 over his last five starts, and NHL.com's Stefen Rosner expects him to start tonight. Matthew Schaefer, the 2025 first overall pick, quarterbacks the top power play and is at 73% for a point tonight. Horvat has gone seven games without a goal on 2.8 expected, which is a drought of bad luck more than bad process.\n\nFlorida just got Aleksander Barkov and Brad Marchand back, and The Hockey News caught the mood after their return: \"I Think That Was The Driver Of It.\" Barkov moved up beside Sam Reinhart and Brady Tkachuk last game, which is why he is our sleeper at 47% for a point. Tkachuk plays his 600th NHL game, Seth Jones sits one point from 500, and Sam Bennett has 11 points in ten, though most of that is finishing rather than extra chances.\n\nThe worry for Florida is discipline. The Panthers take 5.2 penalties a game, and the Islanders' power play is nothing special (0.45 expected goals a game). Jacob Markstrom (.895, plus 3.5) is projected in net. At five on five these teams are close (51% to 49%), and our model sees it close too: Florida 2.87 expected goals, the Islanders 2.96.",
+ "headline": "Sorokin's Islanders keep winning on borrowed chances",
+ "goalies": [
+  8474593,
+  8478009
+ ],
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-01T12:48:08Z"
+}
