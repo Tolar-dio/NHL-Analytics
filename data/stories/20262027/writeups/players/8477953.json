@@ -1,9 +1,9 @@
 {
- "text": "Kasperi Kapanen is playing more than he ever has in Edmonton: 18:22 a night, and over 20 minutes in each of the last two games as the Oilers lost four straight. He's the fastest skater in the league by top speed, by our EDGE numbers, and his 16 points in 27 games already nearly match last season's 17 in 41.\n\nSome of that is real role and some isn't. Seven of his points have come on the power play. He's shooting 21%, well above his talent range of 12 to 17%, and his own chances (0.58 expected goals per 60) are no better than last season. Corey Sznajder's All Three Zones tracking credited him with clean exits, 80% leaving the zone with possession, but Evolving-Hockey had him in the bottom 5% of forwards for the offense his team created with him on.\n\nHis points pace sits within our talent range, so the total isn't a fluke yet. The question for Edmonton is whether a speed winger with a hot stick can hold top-six minutes once the shooting cools.",
- "headline": "Kapanen's bigger role in Edmonton",
+ "text": "Kasperi Kapanen has the top skating speed in the league by NHL Edge's measure (24.05 mph, 100th percentile) and 92 bursts over 20 mph, 97th percentile. In Edmonton that buys him 18:31 a night, a role on the power play (seven of his 16 points) and the most hits on the team's top forwards (56).\n\nThe production looks about right. Our talent range puts him at 1.8 points per 60, exactly where he is, though his seven goals come on 18.9% shooting from only 37 shots, a rate that usually drifts down. His last ten: two goals, four assists, nothing unusual either way.\n\nThe doubts are about what happens when he has the puck. Evolving-Hockey had his team creating 0.19 fewer expected goals per 60 with him on the ice last season, bottom 5% of forwards, and Edmonton takes 48% of the expected goals (the quality of chances) with him at five on five this year. Corey Sznajder's All Three Zones tracking did like his breakouts: 80% of his exits left the zone with possession. With Zach Hyman out, he's skating beside Ryan Nugent-Hopkins.",
+ "headline": "Kapanen is the fastest man on the ice",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-26T22:51:12Z",
- "gp": 27
+ "written": "2026-12-01T22:52:36Z",
+ "gp": 29
 }

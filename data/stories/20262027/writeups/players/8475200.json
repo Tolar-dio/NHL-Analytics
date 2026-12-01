@@ -1,8 +1,9 @@
 {
- "text": "Dmitry Orlov is 35, a Stanley Cup winner with the 2018 Capitals, and The Hockey News noted this week that he's on pace for the best offensive season of his career. He has 18 points in 28 games for San Jose, ten of them on the power play, and nine in his last ten, including a three-assist night against Seattle and a goal and three assists in a 6-5 win in Utah.\n\nThe headline also had the catch: \"despite defensive struggles.\" At five on five the Sharks get only 44% of the expected goals (the quality of chances) with him on, a little worse than without him. His points come from running the power play, where his heavy shot (85th percentile by NHL Edge) and his passing get room. Evolving-Hockey's read on last season was the same shape: almost all of his value came on the man advantage.\n\nThere's one quiet skill under it. Corey Sznajder's All Three Zones tracking had him stopping 15% of the zone entries aimed at him, against 11% for a typical defenseman. On a young Sharks team, a veteran who can do one hard thing well is worth a lot. Our projection puts him around 41 points.",
+ "text": "Dmitry Orlov is 35, a Stanley Cup winner with Washington in 2018, and in the middle of what The Hockey News called a pace \"For Best Offensive Season of His Career.\" He has 18 points in 29 games for San Jose, ten of them on the power play, and nine in his last ten games, including a three-assist night against Seattle.\n\nMost of that is real opportunity rather than luck. He's a regular on the Sharks' power play, and his own goals line up with his chances. The pace will probably settle, since 2.11 points per 60 is well above the range we'd expect from him, but the role isn't going anywhere.\n\nThe same Hockey News headline also flagged \"Defensive Struggles,\" and our numbers agree: San Jose has only 45% of the expected goals with him on the ice at five on five. Evolving-Hockey had his value last season coming almost entirely from the power play. Corey Sznajder's All Three Zones tracking gives one point in his favour: he stops 15% of the entries aimed at him, above the 11% typical. He's a power-play quarterback first, and that's where to watch him.",
+ "headline": "Dmitry Orlov is pacing for his best season",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-28T22:56:34Z",
- "gp": 28
+ "written": "2026-12-01T22:52:28Z",
+ "gp": 29
 }
