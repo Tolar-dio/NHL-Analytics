@@ -1,8 +1,8 @@
 {
- "text": "Karel Vejmelka was one of the league's better workhorses the last two seasons, with Evolving-Hockey crediting him with more than 20 goals saved above expected in each. This season he's at .868 and 6.1 goals worse than expected over 15 starts, and Utah's skid has gone through his crease.\n\nThe detail is interesting. He's been fine on the hard ones, .722 on high-danger shots against a league .685, but he's let in too many easy goals: .940 on low-danger shots against a league .963. That's a goalie who's not giving his team the routine saves, and it's why the Mammoth have dropped games despite controlling 57% of the five-on-five chances. He's 6-6-2, and 2.3 goals worse than expected over his last five starts.\n\nOur talent range expects him to recover toward .885, which is closer to who he's been. Utah needs that recovery sooner rather than later. Watch the low-danger goals first. When those stop, the rest of his numbers should follow.",
+ "text": "Karel Vejmelka's season has two faces, and Monday showed the good one: a 1-0 overtime shutout of Montreal, 3.65 goals saved above expected in one night. Before that, he had allowed five in Nashville.\n\nOverall he is 9-7-2 with a .874 save percentage and 6.0 goals allowed above expected (what he let in minus what his shots usually produce), 26th percentile among goalies. The surprise is where the goals come from. On high-danger shots he is better than average, .725 against a league .687. On low-danger shots he is .942 against a league .963, 14 goals on 403 shots. Those are the ones teams can't live with, and they are usually the most likely to even out.\n\nHe was the workhorse last season, 64 games and +5.4 by our count, and Evolving-Hockey has him well above expected in each of the last two seasons. That history is why the soft goals look like a slump more than a decline.\n\nHe now has two shutouts in his last six starts. Utah needs the version that showed up Monday to be the regular one.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-16T12:55:40Z",
- "gp": 15
+ "written": "2026-12-02T22:52:18Z",
+ "gp": 19
 }

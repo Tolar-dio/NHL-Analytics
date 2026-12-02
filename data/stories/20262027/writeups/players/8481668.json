@@ -1,9 +1,8 @@
 {
- "text": "Arturs Silovs came to Pittsburgh as a chance at a starting job, and 15 starts in it is going badly. He's 5-9-1 with an .873 save percentage, having allowed 50 goals on shots that would usually produce 46, and he's 76th of 79 goalies in wins added by saves.\n\nThe split is telling. On low-danger shots he has been excellent (.985). On medium- and high-danger chances he has given back almost nine goals between them, .657 on the hard ones against a league .685. Those are the saves that change games, and they're why his last five starts sit at minus-5.9 goals saved above expected, including six goals allowed to Boston on Nov. 5 and five to Calgary on Nov. 25.\n\nSome perspective. Last season's minus-12.8 on our scale was worse than this, and Evolving-Hockey had him slightly positive in 2025-26, so the models disagree on who he is. Our talent range sits just under league average. Watch the high-danger number; if it moves toward normal, so does his record.",
- "headline": "Silovs is losing the hard saves in Pittsburgh",
+ "text": "Arturs Silovs finally won one. His start against Toronto on Nov. 28 snapped a seven-game losing streak, as CBS Sports noted, and it came with Pittsburgh in the middle of a season that has turned sour.\n\nThe numbers explain the losses. He is 6-9-1 with a .874 save percentage and 3.9 goals allowed above expected, the gap between what he let in and what his shots usually produce. The problem sits in the dangerous shots: .823 on medium danger against a league .860, and .657 on high danger against .687. On the easy ones he is very good, .980, better than the league's .963.\n\nHe started the season with a shutout of Florida on Oct. 22, and three of his first four starts were above expected. Then came six against Boston, five against Calgary and a slide. Last season was harder still by our count, 12.8 below expected in 39 games, though Evolving-Hockey's model had that season slightly positive, which says how much goalie numbers depend on the model.\n\nThe Olympian for Latvia has not been the answer, and with Pittsburgh's season wobbling, the net is a story worth watching.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-26T12:46:56Z",
- "gp": 15
+ "written": "2026-12-02T22:52:18Z",
+ "gp": 16
 }
