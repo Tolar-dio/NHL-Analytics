@@ -1,8 +1,9 @@
 {
- "text": "Samuel Girard is in his first full season in Pittsburgh after nearly 600 games in Colorado, and his points don't tell how he's played. He has nine in 22 games, while the Penguins have scored almost ten fewer goals than their chances with him on the ice. That's a big on-ice shortfall, and it has cost him a pile of assists.\n\nHe plays 19 minutes a night, and at five on five Pittsburgh's share of expected goals (the quality of chances) is about even with him on, close to the team's level without him. His goals, three on 2.2 expected, are a little ahead. The assists are the part that should come back: he has none in his last ten games, which is hard to do for a defenseman Corey Sznajder's All Three Zones tracking had in the 86th percentile for primary shot assists last season.\n\nThe Penguins have won two of their last ten, and nothing about that is on Girard. Evolving-Hockey had him 34th among all defensemen in value last season, though strong Colorado teammates helped. NHL Edge has his top speed in the 86th percentile. Expect the assists to start arriving.",
+ "text": "Samuel Girard came to Pittsburgh with a Stanley Cup ring from his Colorado years and has given the Penguins more offense than they expected: 4 goals and 10 points in 24 games at 19 minutes a night. Three of those goals came in his last ten, the latest against Columbus on Nov. 30.\n\nHis goals are running hot (14.3% shooting against the 7.4% our range expects), but the team around him is running cold. Pittsburgh has scored 11.1 fewer goals than its chances deserved with him on the ice, which has cost him assists. That's the main reason he has only six of them. The Penguins take 54.5% of the five-on-five expected goals with him out there.\n\nCorey Sznajder's All Three Zones tracking had him as a setup man last season, with 5.9 primary shot assists per 60 (86th percentile among defensemen). Evolving-Hockey valued him at 1.7 wins above replacement, though it noted he played with very strong teammates in Colorado. Expect the goal pace to slow and the assists to pick up if Pittsburgh starts finishing.",
+ "headline": "Girard is scoring while Pittsburgh isn't",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-28T22:56:34Z",
- "gp": 22
+ "written": "2026-12-02T12:48:20Z",
+ "gp": 24
 }

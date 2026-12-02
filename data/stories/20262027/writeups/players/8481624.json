@@ -1,8 +1,9 @@
 {
- "text": "Ilya Mikheyev came to Tampa Bay after two seasons in Chicago, and he's giving the Lightning what he's always given: speed, effort and five goals in 25 games at about 15 minutes a night, all of it without the power play. His rebound goal against Edmonton on Nov. 19 ended a seven-game drought.\n\nIn Chicago he's apparently become a model. The Athletic wrote about Oliver Moore reinventing himself in Mikheyev's mold, and Moore's answer was a compliment: \"Having an Ilya Mikheyev on your team is so huge.\"\n\nThe numbers are less flattering right now. Tampa Bay gets 52% of the expected goals (the quality of chances) with him on at five on five, but that's five points worse than the team does without him, and he has two points in his last ten games while the Lightning lost three straight. His shooting (14.3%) is right in his normal range, so there's no luck story either way. Evolving-Hockey noted last season he played against top competition with some of the weakest teammates in the league, which explains a lot of Chicago. On a better team, the expectation is a 17-goal winger. That's what we'd watch for.",
+ "text": "Ilya Mikheyev's first season in Tampa Bay has been quiet on the scoresheet: 5 goals and 8 points in 26 games at about 15 minutes a night, and just 2 points in his last ten. His points per 60 (1.22) sit under the 1.58 our range expects.\n\nHe has never been a points-first player. Evolving-Hockey's profile last season showed him playing with weak teammates (bottom 5% by impact) while drawing the other team's best players (90th percentile), which drags raw numbers down. His shooting is normal at 14.3%, and his own chances are only a bit below last season's rate, so this isn't a collapse.\n\nHis reputation travels. The Athletic's Mark Lazerus has been pitching Chicago's Oliver Moore as the next Mikheyev, and Moore's response, as Lazerus posted it: \"Having an Ilya Mikheyev on your team is so huge.\" That captures the role: speed, effort, the dirty work. The thing to watch in Tampa is the on-ice share, which is 5.3 points worse with him than without. For a checker, that's the number that matters.",
+ "headline": "Mikheyev is doing the thankless work in Tampa",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-28T22:56:34Z",
- "gp": 25
+ "written": "2026-12-02T12:48:20Z",
+ "gp": 26
 }

@@ -1,0 +1,12 @@
+{
+ "text": "Pittsburgh's season has turned into a conversation about who leaves. In the last two weeks Evgeni Malkin, Erik Karlsson, Sidney Crosby and Rickard Rakell have each drawn 30 headlines, and most of them are about the trade market: the Wild linked to Malkin, three teams Karlsson might waive his no-movement clause for (The Hockey News), and the Pittsburgh Post-Gazette writing that Rakell's days in Pittsburgh \"may be numbered.\" With 20 points and an 8% playoff chance by our race simulation, the Penguins look like sellers, and every game now doubles as an audition.\n\nThe frustrating part is that they have played better than that. Pittsburgh has won the chance battle in four of its last five games and holds 53% of the five-on-five expected goals (the quality of chances each side creates) this season. Its goal difference is -16 on chances that say roughly even; finishing has cost it 10.4 goals and goaltending another 4.8. Crosby has no goals in ten games on 2.9 expected goals. Malkin, at 40, still has 23 points in 21 games.\n\nSt. Louis is the mirror image. The Blues are 3-1-1 in their last five but took just 42% of the expected goals in those games, and over the season their results sit ahead of their chances, carried by finishing and by Joel Hofer, who has replaced Jordan Binnington as the starter (as Inside The Rink reported) and is at +11.6 goals saved above expected. Robert Thomas has 16 points in his last ten, Dylan Holloway has moved onto his line with Jimmy Snuggerud on injured reserve, and Pavel Buchnevich brings a six-game point streak into his 700th NHL game. Dalibor Dvorsky plays his 100th.\n\nThe teams met on Nov. 19, a 5-2 Blues win that St. Louis deserved only 41% of the time: both seasons in one box score. Our numbers have it close, 3.35 expected goals for St. Louis to 3.08 for Pittsburgh. Arturs Silovs (-3.9 saves above expected) is projected in net for the Penguins. Our sleeper is Jonatan Berggren, a third-liner with dangerous shots lately: 17% to score, by our numbers.",
+ "headline": "Penguins hear trade talk, Blues ride their captain",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-02T12:49:55Z",
+ "goalies": [
+  8481668,
+  8480981
+ ]
+}
