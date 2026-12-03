@@ -1,8 +1,8 @@
 {
- "text": "Clayton Keller runs Utah's offense from the half wall, and the power play is where it shows: 19 of his 31 points have come with the man advantage. He missed time this month, returned in Winnipeg on Nov. 23 alongside Dylan Guenther, and scored in Nashville on Friday for his first goal since Nov. 7.\n\nThe goals are the soft spot, and it looks like finishing more than form. He has six on 8.8 expected goals (the quality of his chances) and is shooting 9.2%, below the 12% our numbers consider normal for him. The passing never left. Corey Sznajder's All Three Zones tracking had him in the 98th percentile among forwards for setting up shots last season, and our similarity model puts him alongside Macklin Celebrini and Nikita Kucherov.\n\nThe question mark is even strength. Evolving-Hockey rated him sixth among forwards last season but said his results ran ahead of his chances, and this year Utah's five-on-five share is almost eight points worse with him on the ice than off. If that evens out and the shots start falling, our range has him at 80 to 106 points.",
+ "text": "Clayton Keller is back in Utah's lineup and starting to look like himself. He and Dylan Guenther returned together in Winnipeg on November 23, and in the week since he has a goal and an assist in Nashville and two goals in a 6-5 win over the Jets on December 2.\n\nThe season line is very Keller: 33 points in 29 games, 25 of them assists and 19 on the power play. Evolving-Hockey had him sixth of 401 forwards in wins above replacement last season, and Corey Sznajder's All Three Zones tracking put him in the 98th percentile for primary shot assists. That's the engine, and it hasn't gone anywhere.\n\nIf anything, his luck has run a little cold. He has eight goals on 9.7 expected (expected goals measure the quality of his chances), and his last ten games came in at eight points against the 11.5 we'd expect. One thing does stand out: at five on five, Utah's share of expected goals is almost eight points lower with him on the ice than with him on the bench. Our numbers put his season finish between 81 and 105 points.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-30T22:53:29Z",
- "gp": 27
+ "written": "2026-12-03T12:48:07+00:00",
+ "gp": 29
 }

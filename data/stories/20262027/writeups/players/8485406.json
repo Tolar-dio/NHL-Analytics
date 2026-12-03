@@ -1,8 +1,8 @@
 {
- "text": "Porter Martone is learning the NHL in public, and the Flyers seem fine with that. The 6th overall pick in 2025 has 4 goals and 11 points in 29 games, and the Inquirer described him and Matvei Michkov as \"experiencing some growing pains, but 'that's hockey'\". He has also talked about a position change, per Philly Hockey Now.\n\nThe chances are better than the points. He has 5.2 expected goals and 4 goals, the Flyers do better with him on the ice than without (about six points better in expected goals share at five on five), and he's been unlucky with on-ice finishing. He's physical (46 hits), and his hardest shot ranks in the top 17% of the league. Corey Sznajder's All Three Zones tracking, on a small sample from his nine games last season, had 70% of his shots coming off the rush.\n\nForwards picked 4th to 8th since 2005 scored a median 0.44 points a game in their first full season; he's at 0.38. Our range has him at 30 to 49 points by April. Fourteen minutes a night is the thing to watch: if that climbs, the points will follow.",
+ "text": "Porter Martone's first full NHL season has picked up an off-ice storyline he didn't ask for. Sportsnet's Elliotte Friedman reported that Flyers players were upset after Matvei Michkov went after Martone during a power play against Washington, an incident that carried onto the bench. Michkov was scratched the next game for what the team called an internal matter. Martone scored in that one, a win over Vancouver.\n\nOn the ice, the sixth overall pick in 2025 has 11 points in 30 games, six of them on the power play, and Rick Tocchet has kept him at right wing with Sean Couturier and Noel Acciari. Among forwards picked fourth to eighth since 2005, the typical first real season ran 0.44 points a game; he's at 0.37.\n\nThe underlying numbers are kinder. At 5v5 the Flyers get 49% of the expected goals (the quality of chances) with him on the ice, five points better than without him, and he has four goals on 5.6 expected, an 8.9% shooting rate below his usual range. He shoots a lot, and hard (83rd percentile). We'd watch whether the goals catch up to the chances.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-30T12:48:22Z",
- "gp": 29
+ "written": "2026-12-03T12:49:30+00:00",
+ "gp": 30
 }

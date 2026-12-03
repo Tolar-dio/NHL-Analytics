@@ -1,8 +1,8 @@
 {
- "text": "Brock Faber's season started on Nov. 14, not in October. A skull fracture in the preseason needed surgery and cost him the first 21 games (The Hockey News kept the count), and the Wild handed him a full load the moment he returned: 26 minutes a night through seven games, and more than 29 in three of his last four. He scored in his first home game back, against Nashville, and again in San Jose.\n\nFour points in seven games is right about what we'd expect at his ice time, so there is no slump and no fluke here. The early five-on-five numbers are soft (Minnesota gets 46% of the expected goals, the quality of chances, with him on), but seven games after a long layoff is a tiny sample. Last season is the better guide: Evolving-Hockey had him worth 2.3 wins above a replacement-level defenseman, 23rd among 215, mostly through even-strength offense. Corey Sznajder's All Three Zones tracking flagged one habit to watch: he shoots a lot, but fewer of those come from the slot than his volume suggests. Our numbers project 30 to 51 points by season's end.",
+ "text": "Brock Faber missed the first month of the season with a fractured skull and made his debut on Nov. 14 in Boston. Nine games later, the Wild have their minutes-eater back: he is playing 26 and a half minutes a night. Last season he scored 51 points, and Evolving-Hockey ranked him 23rd among 215 defensemen at 2.3 wins above replacement.\n\nThe early numbers are a mixed read, and nine games is a small sample. He has five points, but two goals on 14 shots is a 14% shooting rate for a defenseman whose usual range is closer to 8%, and his teammates have been finishing well above their chances with him on the ice. At 5v5 the Wild get 47% of the expected goals (the quality of chances) with him out there, nearly seven points worse than without him. That's not the player Evolving-Hockey had driving play in the 89th percentile last season.\n\nThe reasonable reading is rust after a serious injury, plus a heavy workload right away. We'd watch whether his 5v5 share climbs back toward last season over the next few weeks.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-29T22:53:58Z",
- "gp": 7
+ "written": "2026-12-03T12:48:35+00:00",
+ "gp": 9
 }

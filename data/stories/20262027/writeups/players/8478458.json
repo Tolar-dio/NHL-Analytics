@@ -1,8 +1,8 @@
 {
- "text": "Jack Roslovic has been fighting an upper-body injury that cost him games on Toronto's road trip, and he was a game-time decision in Pittsburgh on Nov. 28. It is bad timing for a journeyman, now on his sixth NHL team, who was having the best start of his career.\n\nHe has 9 goals and 23 points in 25 games, closing fast on the 36 points he had all of last season in Edmonton. Most of it is real: Toronto takes 50.8% of the expected goals at five on five with him on the ice, 6.5 points better than without him, and his skating is elite, with a top speed in the 99th percentile. Some of it is not. He has 9 goals on 6.4 expected, so our numbers flag him as due to cool, and his scoring rate is well above what his history suggests.\n\nHis goals have mattered, though: by wins added he ranks 42nd in the league. Corey Sznajder's All Three Zones tracking noted 19% of his setups come from behind the net, more than twice a typical forward. Watch how quickly his ice time returns once he is healthy.",
+ "text": "Jack Roslovic is on his sixth NHL team, and his first season in Toronto has been a good one. He has 10 goals and 24 points in 26 games, and only two of those points have come on the power play. He just returned from an upper-body injury on Nov. 28 and scored in Monday's 3-2 win over Philadelphia.\n\nSpeed is the whole story. His top skating speed ranks in the 99th percentile in NHL EDGE tracking, and Corey Sznajder's All Three Zones tracking had 54% of his shots coming off the rush last season. The first few seconds after Toronto wins the puck back are when he's most dangerous.\n\nSome of this will cool. He has 10 goals on 6.74 expected goals (the quality of his chances), and his 3.19 points per 60 minutes are well above our talent estimate of about 2.35.\n\nHe has also been timely. In our wins added, which measures how much a player's goals swung games, he ranks 35th in the league. Our range has him finishing with 23 to 36 goals.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-30T12:48:33Z",
- "gp": 25
+ "written": "2026-12-03T12:48:59+00:00",
+ "gp": 26
 }

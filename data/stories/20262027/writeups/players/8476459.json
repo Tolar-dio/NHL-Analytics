@@ -1,8 +1,8 @@
 {
- "text": "Mika Zibanejad has 21 points in 25 games and power-play goals in back-to-back nights, which keeps him climbing the Rangers' all-time goal and point lists. On the surface, it's a normal Zibanejad season.\n\nUnder it, the engine has changed. Last year he scored 34 goals; this year his own chances are down to 0.75 expected goals per 60 minutes, from 1.02. He's finishing exactly at his usual rate, so this isn't bad luck. He's getting to the good ice less. At five on five the Rangers take just 45% of the shot attempts with him on, and they're a little better without him.\n\nThe shot hasn't gone anywhere. His hardest is in the 96th percentile by NHL Edge tracking, and the power play is still where he does his damage (six of his points). Corey Sznajder's All Three Zones tracking also has him leaving the defensive zone with the puck on 71% of his exits, a very good number for a center.\n\nAt 33, the question isn't whether he can still shoot. It's whether he can still get open often enough at even strength to make a 27-goal pace stick.",
+ "text": "Mika Zibanejad is having a quiet, useful season at 33. He has seven goals and 21 points in 27 games, logging over 20 minutes a night, and the late-November headlines were about power-play goals (NHL.com: \"Zibanejad hammers PPG\") and his climb up the Rangers' all-time goal and point lists.\n\nNothing here is luck in either direction. Seven goals on 6.6 expected (expected goals measure the quality of his chances), a shooting rate right at his norm, and his last ten games landed close to what we'd expect. The soft numbers are real too: his scoring rate sits near the low end of our talent range for him, and his chances per hour are down from last season (78 points).\n\nThe defensive side is the thing to watch. New York is about even in expected goals at five on five with him on, and worse than when he sits; his closest match on our list is teammate J.T. Miller, and one shared trait is chances against piling up. Corey Sznajder's All Three Zones tracking still had him leaving his own zone with the puck 71% of the time last season. Our numbers project 59 to 82 points.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-28T22:56:34Z",
- "gp": 25
+ "written": "2026-12-03T12:48:15+00:00",
+ "gp": 27
 }

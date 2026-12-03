@@ -1,8 +1,8 @@
 {
- "text": "J.T. Miller is doing nearly everything right for the Rangers except scoring. The captain has 20 points in 26 games but only five goals, against 9.9 expected goals (a measure of the quality of his chances). New York has also scored 12.8 fewer goals than its chances deserved with him on the ice. Gaps like that usually close.\n\nThe process is why this reads as a good season. At five on five the Rangers have taken 62% of the expected goals with him out there, about 13 points better than without him. The New York Post's headline called it \"Resurgent J.T. Miller's 'grind game' fueling Rangers' new identity.\" His minutes are up as well: 20:41 a night over his last ten, and 24:36 in Saturday's 1-0 win over Calgary, with five shots worth 1.28 expected goals. Evolving-Hockey had him facing other teams' best players last season (90th percentile competition) and still driving play. Our numbers project 20 goals for the season, in a range of 15 to 27.",
+ "text": "The Rangers captain is playing some of the best hockey of his second stint in New York, and the scoreboard mostly hasn't noticed. J.T. Miller has 20 points in 27 games, but only five goals against 9.95 expected goals (expected goals measure the quality of a player's chances). The New York Post called it a \"grind game\" fueling a new identity, and the underlying numbers back that up.\n\nAt five on five, the Rangers have taken 61% of the expected goals with Miller on the ice, about 13 points better than when he sits. Yet they've scored 11.9 fewer goals than those chances deserve with him out there. That is the shape of bad luck, not bad play, and it's why we'd treat the goal total as the least reliable number on his page.\n\nHis ice time is climbing too: 20:56 a night over his last ten games, more than two minutes above his earlier pace. The catch is the last ten produced one goal. Evolving-Hockey had him facing the other team's best players last season and still driving play, which is the role he's filling again. Our range has him finishing with 15 to 27 goals.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-29T22:53:51Z",
- "gp": 26
+ "written": "2026-12-03T12:47:17+00:00",
+ "gp": 27
 }
