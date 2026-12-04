@@ -1,9 +1,9 @@
 {
- "text": "Drew Helleson spent early November at the center of a league-wide argument. His hit that sent Connor McDavid into the Ducks' net on Nov 5 went unpenalized, Vasily Podkolzin fought him and was given what The Athletic's Julian McKenzie described as a penalty for a \"one-man fight\", and The New York Times headlined McDavid \"fuming\" with the quote \"I've got feelings and emotions too\". The Hockey News asked whether McDavid overreacted.\n\nSince then Anaheim has kept leaning on him. He's averaged 20.31 minutes over his last ten games, a jump of more than 3 minutes a night, including 24.3 against Pittsburgh. He has 2 assists in 13 games, and the Ducks have scored 4.85 fewer goals than their chances deserved with him on, which usually swings back. The five-on-five share isn't great (41.7% of the expected goals, the quality of chances, about 4 points worse than without him). Corey Sznajder's All Three Zones tracking gives reasons for patience: 56% of his exits kept possession last season, and his rate of passes that set up shots was in the 89th percentile among defensemen.",
- "headline": "Helleson's minutes are rising after the McDavid storm",
+ "text": "Five assists in his last ten games, and yet Drew Helleson's ice time is going the other way. He averages about 18 minutes for the season but is down to under 16 lately, more than four minutes lower, with three games at 12 to 13 minutes in that stretch.\n\nThe assists are not a fluke. Corey Sznajder's All Three Zones tracking had him in the 89th percentile among defensemen for setting up shots last season, and 56% of his exits kept possession. What holds him back is the rest of the five-on-five picture: Anaheim takes about 43% of the expected goals (the quality of chances at both ends) with him on, roughly four points worse than without him. Evolving-Hockey found the same pattern last season, with his team's offense in the bottom 9% of defensemen when he played, and most of his value coming on the penalty kill. He has no goals on 23 shots, about what you'd expect from 1.34 expected goals. Our numbers project about 19 points; whether his minutes recover is the bigger question.",
+ "headline": "Drew Helleson's minutes slide as the assists pile up",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-15T22:55:45Z",
- "gp": 13
+ "written": "2026-12-04T22:54:21Z",
+ "gp": 21
 }
