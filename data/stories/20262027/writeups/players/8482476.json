@@ -1,8 +1,8 @@
 {
- "text": "Emil Heineman is the Islanders' hitter with a shooter's shot. He has 63 hits in 24 games, a top shot speed in the 92nd percentile per NHL EDGE, and a short-handed goal in Winnipeg on Nov. 19 that put New York ahead. What he doesn't have yet is the goals: three, after 22 last season.\n\nHis shooting is part of it (10% against 13% last season), but so is shot quality. His individual expected goals per 60 have fallen from 0.89 last season to 0.59, so the looks have thinned, not just the finishing. Oddly, his linemates have been finishing well above their chances with him on, which is propping up his six assists.\n\nCorey Sznajder's All Three Zones tracking explains what he was last season: 6.6 chances per 60 from the home-plate area in front of the net, 86th percentile. Evolving-Hockey also had him drawing more penalties than he takes. Watch whether he gets back to the net front; that's where his goals came from.",
+ "text": "Emil Heineman scored 22 goals last season. This season he has three in 28 games, and that gap is the whole question with him.\n\nThe process sits somewhere in between. His shooting has fallen to 8.6%, below our likely range of roughly 10 to 15, so some goals should come back. But his chances are down too: 0.57 individual expected goals per 60, against 0.89 last season. Corey Sznajder's All Three Zones tracking had him as a finisher in 2025-26, at 6.6 scoring chances per 60 from the home-plate area in front of the net (86th percentile) and a steady diet of passes across the slot. That player has not shown up often enough.\n\nThere is good news underneath. The Islanders win 50.4% of 5v5 expected goals with him on, better than without him, and Evolving-Hockey credits him with drawing more penalties than he takes. He skates well and has a heavy shot (92nd percentile). His last ten games brought three points and one goal, at steady minutes. Watch whether he gets back to the slot; the goals should follow if he does.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-27T22:51:33Z",
- "gp": 24
+ "written": "2026-12-04T12:46:25Z",
+ "gp": 28
 }

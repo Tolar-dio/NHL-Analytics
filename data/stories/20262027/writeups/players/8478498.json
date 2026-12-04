@@ -1,9 +1,8 @@
 {
- "text": "Jake DeBrusk is doing his job on a Canucks team that has lost its centres and most of its games. He has nine goals and 16 points in 27, half of them on the power play, and he's scored in each of Vancouver's last two losses, a finish Daniel Wagner of Pass it to Bulis called \"Absolutely filthy.\" Nothing about it looks fluky: nine goals on 10.2 expected, with his own chances running at 1.34 expected goals per 60.\n\nThe worry is everything around him. Vancouver has taken under 43% of the expected goals at five on five with DeBrusk on the ice, yet that's still better than the team does without him. Evolving-Hockey's numbers from last season explain part of it: weak linemates (bottom 6% by impact) and the other team's best players (94th percentile competition). Corey Sznajder's All Three Zones tracking shows 55% of his shots come off the rush.\n\nWith Pettersson out, DeBrusk has been riding with Marco Rossi. Watch whether his chances hold up without a playmaker of Pettersson's class; so far, they have.",
- "headline": "DeBrusk keeps scoring on a team that can't",
+ "text": "Jake DeBrusk is doing what Vancouver signed him to do: score. He has nine goals and 16 points in 28 games, and eight of those points have come on the power play, where his net-front finishing is the point of the unit.\n\nAt even strength it's harder. The Canucks take just 42% of the expected goals (the quality of chances) with him on the ice at 5v5, though that's 3.5 points better than when he sits, so the problem is the team around him more than DeBrusk. Evolving-Hockey made the same point about last season: weaker teammates (bottom 6% by impact) and tough competition (94th percentile).\n\nThe goals are honest. He's slightly below his expected goals and shooting 13.6%, inside the range we'd expect. Corey Sznajder's All Three Zones tracking shows 55% of his shots come off the rush, so he does his damage in the first seconds after a turnover. Watch whether Vancouver can give him more of those moments five on five.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-01T22:51:05Z",
- "gp": 27
+ "written": "2026-12-04T12:46:44Z",
+ "gp": 28
 }

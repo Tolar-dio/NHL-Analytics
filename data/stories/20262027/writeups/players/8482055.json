@@ -1,9 +1,8 @@
 {
- "text": "Drew O'Connor is a 6'4\" undrafted Dartmouth winger who skates like a smaller man: his top speed sits in the 95th percentile of NHL skaters, and only a handful of players hit 20 mph more often. In Vancouver he is a 15-minute middle-six forward and alternate captain who hits, blocks shots and kills time, and this year the box score has been unkind. He has 3 goals and 6 points in 28 games, and one point in his last ten while his ice time slid by about two minutes a night.\n\nSome of that is on the bounces. With O'Connor on the ice, the Canucks have scored about 11 goals fewer than their chances deserved, the kind of gap that usually swings back, and his own shooting sits at 8.8% against a typical range of 10 to 15. Some of it is real: Vancouver gets only 44% of the expected goals at five on five with him out there, and Evolving-Hockey had him around replacement level last season, though with some of the weakest teammates in the league. Watch whether the minutes come back before the goals do.",
+ "text": "Drew O'Connor is stuck. The 6'4\" undrafted Dartmouth product, a 17-goal scorer in Vancouver last season, has six points in 30 games and is pointless in eight straight. That drought is not pure bad luck; his chances have thinned out too, at 0.64 individual expected goals per 60 against 0.92 last season.\n\nBut there is real bad luck in his line. The Canucks have scored 12.0 fewer goals than their chances deserve with him on the ice, one of the bigger gaps we track, and his own shooting is 7.9% against a likely range of roughly 10 to 15. Vancouver also does 4.5 points better in 5v5 shot share with him on than off, which says he is not the problem in a team that is losing the territory battle overall.\n\nHe has the tools: top speed in the 95th percentile and lots of 20-plus mph bursts. His minutes rose to 18 or 19 a night late in November without the points following. Watch whether the on-ice luck turns first. When a gap that wide closes, the points usually come with it.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-29T12:46:29Z",
- "headline": "The process is fine, the points are missing",
- "gp": 28
+ "written": "2026-12-04T12:47:12Z",
+ "gp": 30
 }

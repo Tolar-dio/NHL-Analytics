@@ -1,9 +1,8 @@
 {
- "text": "Vince Dunn plays more than anyone on Seattle's blue line, 22:40 a night, and has 13 points in 24 games with five on the power play. His shot is getting through lately: goals against the Ducks and Oilers last week, one an empty-netter, and three goals in his last ten.\n\nThe five-on-five picture is the hard part. Seattle takes only 43.2% of the expected goals with Dunn on the ice, a bit worse than its rate without him. Some context helps: Evolving-Hockey ranked his teammates in the bottom 4% by impact last season, which drags raw numbers down. He's also been slightly unlucky, with the Kraken scoring 3.1 fewer goals than their chances deserve while he plays.\n\nCorey Sznajder's All Three Zones tracking sums up the profile: he gets to dangerous ice (96th percentile among defencemen in chances from in front of the net) and carries the puck in, but only 31% of his exits keep possession. Watch the first pass out of his own zone when the forecheck comes. That's where his shifts are won or lost.",
- "headline": "Dunn carries big minutes on a team that's outshot",
+ "text": "Vince Dunn is still the Kraken's minutes sponge: 22.6 a night, the top power-play unit, and 15 points in 26 games, with five of them on the man advantage. That pace sits right where we'd expect from a defenseman who has done this for years. His shooting is running hot at 9.4%, above the range we'd bet on, so a few of those five goals are a bonus rather than a new level.\n\nThe harder number is at even strength. Seattle takes only 43.5% of the expected goals (the quality of chances) with him on the ice at 5v5. Evolving-Hockey's read from last season softens that: he plays with teammates in the bottom 4% by impact, which drags his raw numbers down.\n\nWhat to watch: the Simon Edvinsson offer-sheet chatter has people asking where Dunn fits in Seattle's plans, and his ice time has dipped about a minute and a half over the last ten games.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-01T22:51:53Z",
- "gp": 24
+ "written": "2026-12-04T12:46:19Z",
+ "gp": 26
 }

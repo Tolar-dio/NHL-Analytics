@@ -1,9 +1,8 @@
 {
- "text": "Oliver Moore came to Chicago as the 19th pick in 2023, a fast center out of the U.S. program and Minnesota, and he is still sorting out what kind of NHL player he will be. Mark Lazerus of The Athletic has pitched him as a new Ilya Mikheyev, and Moore told him he loved the idea: \"Having an Ilya Mikheyev on your team is so huge.\"\n\nThe numbers fit the comparison. He has 3 goals and 8 points in 25 games, a little under the 0.36 points a game that forwards drafted around him typically post in their first full season. He is getting more ice lately (13.3 minutes over his last ten, up 1.4) and has five points in that span, including two assists against the Rangers. His shooting (8.3%) sits below his range, so a couple more goals are reasonable to expect. The more interesting part is defense: Evolving-Hockey had opponents creating noticeably fewer chances with him on the ice last season, 87th percentile among forwards, despite weak teammates. Yardbarker thinks Chicago extended him too soon. A speed-and-checking role is how he proves otherwise.",
+ "text": "What exactly is Oliver Moore? The Athletic asked that question last week, and it is a fair one. Chicago's 19th overall pick in 2023 was drafted as a skilled center, and at 21 he is becoming something else: a relentless, two-way forward with elite wheels. His 89 bursts over 20 mph rank in the top 3% of the league. Mark Lazerus has pitched him as the next Ilya Mikheyev, and Moore liked it: \"Having an Ilya Mikheyev on your team is so huge.\"\n\nThe numbers fit the pitch. Evolving-Hockey credited most of his value last season to defense, with opponents getting fewer chances when he was out there (87th percentile). This season the Blackhawks are 5 points better in 5v5 expected goals with him than without.\n\nThe points lag: 3 goals and 8 points in 28 games, and our numbers flag him as due, with Chicago scoring 5.3 fewer goals than its chances deserved with him on. His own shot creation is thin, though (0.66 expected goals per 60), so the bounce is likelier to show in assists. His minutes rose to 13.6 a night through Chicago's winning run. We'd watch whether that trust holds.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-29T12:46:23Z",
- "headline": "Oliver Moore is figuring out what he is",
- "gp": 25
+ "written": "2026-12-04T12:46:58Z",
+ "gp": 28
 }

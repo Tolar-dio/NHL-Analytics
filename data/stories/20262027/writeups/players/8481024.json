@@ -1,9 +1,8 @@
 {
- "text": "Linus Karlsson is the kind of player Vancouver's struggles hide. A third-round pick of the Sharks in 2018 who found his way to the NHL through Abbotsford, he plays 14:35 a night and has 12 points in 29 games. Evolving-Hockey liked his 2025-26 a lot more than the box score did: 1.6 wins above replacement, driving play at the 86th percentile among forwards while skating with some of the weakest linemates in the league.\n\nRight now he's stuck. No points in seven straight games, and our numbers say the chances have thinned out too, which is the less forgiving kind of slump. For the season his six goals on 6.8 expected are about right, and the Canucks do slightly better with him on the ice than without him, but that's 41.5% of the expected goals at five on five, not a number anyone enjoys.\n\nCorey Sznajder's All Three Zones tracking shows a net-front forward, 88th percentile in chances from the home-plate area, who rarely carries the puck in. Watch whether the injuries up the middle push him into a bigger role or bury him.",
- "headline": "Linus Karlsson's cold week on a sinking team",
+ "text": "Linus Karlsson is stuck in an eight-game point drought, and unlike some slumps this one comes with fewer chances, not just bad luck. He has 12 points in 30 games for Vancouver, playing 14.6 minutes, with both of his points in the last ten being goals.\n\nHis season-long numbers are healthier. Six goals on 7.1 expected goals is close to fair, and his shooting is normal. The Canucks have scored 3.8 fewer goals than their chances with him on the ice.\n\nLast season was a breakout by the underlying numbers: Evolving-Hockey had him worth 1.6 wins, 79th among 401 regular forwards, while playing with teammates in the bottom 3% by impact. Corey Sznajder's All Three Zones tracking had him getting to the home-plate area at an 88th-percentile rate. That's the part of his game to watch now. If his chances near the net come back, the points will follow; if the thinning continues, his minutes might not hold.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-01T22:52:20Z",
- "gp": 29
+ "written": "2026-12-04T12:47:11Z",
+ "gp": 30
 }
