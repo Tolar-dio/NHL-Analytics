@@ -1,9 +1,8 @@
 {
- "text": "Mikael Backlund has played 1,174 NHL games, all for Calgary, and at 37 he's still the captain playing 18:46 a night against good players. The scoring has deserted him: three goals on 6.3 expected, a 4.5% shooting percentage on 67 shots, nine points in 26 games and none on the power play.\n\nThat's mostly bad luck, and it's the kind that tends to fix itself. His chances, 0.77 expected goals per 60, are almost exactly last season's rate, when he scored 17 goals. The Flames have also scored 3.3 fewer goals than expected with him out there. Our range has him finishing near 38 points even so.\n\nThere are real signs of age, though. The wins-added numbers are among the league's lowest so far, and our similarity model lists him alongside forwards with whom \"chances against pile up.\" Evolving-Hockey had him taking chances away at the 88th percentile last season, so this is worth watching rather than concluding. Corey Sznajder's All Three Zones tracking still has him setting up shots at the 97th percentile. Yahoo Sports thinks this week could bring one of the most memorable birthdays in Flames history.",
- "headline": "Backlund's chances are there, the puck isn't going in",
+ "text": "Mikael Backlund is 37, a Flame for his whole career, and he is closing in on Flames history: his 1,176 games with the franchise put him within reach of Jarome Iginla's record. Sportsnaut was already asking this week whether Calgary has found his eventual successor.\n\nThe scoring has dried up, and not entirely fairly. He has 9 points in 28 games and 3 goals on 6.9 expected, with no power-play points. The chances are there (71 shots, more than two a game), and goals tend to follow chances. At five on five Calgary is just under even in expected goals (the quality of chances) with him on the ice, the same as without him.\n\nHis value was never only about points. Evolving-Hockey had him in the 88th percentile for taking chances away last season, and Corey Sznajder's All Three Zones tracking had him setting up shots at a 97th-percentile rate. Our range has him around 36 points, short of last season's 43, but a finishing correction would change that fast.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-01T22:52:20Z",
- "gp": 26
+ "written": "2026-12-05T22:57:34Z",
+ "gp": 28
 }
