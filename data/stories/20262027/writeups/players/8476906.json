@@ -1,8 +1,8 @@
 {
- "text": "Shayne Gostisbehere is 33, a Cup winner with Carolina last spring, and producing like a power-play quarterback in his prime. He has 21 points in 27 games, 18 of them assists and 10 on the power play, and Yahoo Sports noted he's approaching career-best production.\n\nThe Hurricanes dominate with him on the ice: 64% of the five-on-five shot attempts and 66% of the expected goals (the quality of chances). Evolving-Hockey had him at 1.5 wins above replacement last season, 46th among 215 defensemen, with play driving in the 86th percentile.\n\nThere's a catch in the points. Carolina has scored 9.8 more goals than its chances deserve with him on the ice, and Evolving-Hockey notes he plays with strong teammates (91st percentile), which flatters raw numbers. His own shot is modest, 3.34 expected goals all season, so his assists depend on teammates finishing at this pace. If that on-ice shooting cools, the assists are what slow first. Our range for his season runs from 52 to 74 points, a wide spread that shows how much rides on it.",
+ "text": "Shayne Gostisbehere is doing what Carolina brought him back for: running the power play and producing from the back end. He has 21 points in 28 games, 10 on the power play, and 9 points in his last ten, mostly assists. He won a Cup with the Hurricanes last spring.\n\nThe five-on-five numbers are striking: Carolina takes 65% of the expected goals (the quality of chances) with him on the ice, eight points better than without him. Part of that is being on a very good team, and the on-ice luck helps too: the Hurricanes have scored 7.5 more goals than expected with him out there. His own finishing (3 goals on 3.7 expected) is close to what the chances deserve.\n\nEvolving-Hockey had him 46th among 215 defensemen last season, almost all of it from even-strength offense, and in the 86th percentile for driving play. He does it in under 18 minutes a night. Our range has him around 62 points.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-03T12:49:02+00:00",
- "gp": 27
+ "written": "2026-12-05T22:55:43Z",
+ "gp": 28
 }

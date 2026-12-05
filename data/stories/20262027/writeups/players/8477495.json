@@ -1,8 +1,8 @@
 {
- "text": "Seth Jones has become Florida's power-play quarterback. He has 27 points in 28 games, 16 of them with the man advantage, after 32 points in 52 games for the Panthers last season. ClutchPoints flagged him as one point away from a rare milestone for Texas-born players before the Nov. 27 game in Washington, and his next point came on Dec. 1 against the Islanders.\n\nThe pace is well above what we'd expect to hold. He's scoring 2.38 points per 60 minutes against our estimate of his true talent near 1.8, and his own shooting is quiet: zero goals in his last ten games on just 0.7 expected goals. Nearly all of his offense comes from setting others up.\n\nAt five on five, the Panthers take 52% of the expected goals with him on the ice, about even with how they do without him. Corey Sznajder's All Three Zones tracking had him stopping 18% of entries at his own blue line last season (typical is 11%), but only 30% of his exits kept possession, so the forecheck is still where opponents try to get to him.\n\nHis minutes have slipped by almost two a night over his last ten, to 23:15.",
+ "text": "Seth Jones reached 500 career points last week, the first defenseman from the 2013 draft class to get there, per The Hockey News. He plays more than 24 minutes a night for Florida, has 29 points in 30 games, 16 of them on the power play, and the club's own broadcast has floated him for early Norris consideration.\n\nOur numbers are warmer on the workload than the Norris case. Florida is about even in expected goals (the quality of chances) with him on the ice at five on five, a little better than without him. His pair with Niko Mikkola has outscored opponents 20-16 on even chances. He has 7 points in his last ten games against about 8 expected, close to normal.\n\nThe defensive side is where he earns his minutes. Corey Sznajder's All Three Zones tracking had him stopping 18% of the zone entries aimed at him last season, against 11% for a typical defenseman, and Evolving-Hockey had most of his value on the penalty kill. Our range has him around 68 points, more than double last season's 32 in 52 games.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-03T12:48:59+00:00",
- "gp": 28
+ "written": "2026-12-05T22:55:43Z",
+ "gp": 30
 }
