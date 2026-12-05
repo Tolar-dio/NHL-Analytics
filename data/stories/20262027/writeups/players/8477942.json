@@ -1,9 +1,9 @@
 {
- "text": "Kevin Fiala scored on the power play against Anaheim on Nov. 28, and blue News called it his first goal since his serious injury. Eight games into his return, he has five points and is playing 16:17 a night, nearly three minutes less than he used to.\n\nThe early five-on-five numbers are rough: Los Angeles takes 40.3% of the expected goals (the quality of chances) with him out there, a -10.4 relative number. Eight games is far too small a sample to read much into, especially for a player working his way back. He's averaged only 11 shots, and 1.36 expected goals on his own shots.\n\nWhat we know of the healthy version is better. Corey Sznajder's All Three Zones tracking had him at 7.0 scoring chances per 60 from the slot last season (89th percentile), and Evolving-Hockey said his chances deserved far more than his goals produced. His 91 mph top shot is still there (93rd percentile by NHL Edge). Watch his minutes and his shot volume over the next few weeks: those will tell you when he's all the way back.",
- "headline": "Fiala is back, and finding his feet",
+ "text": "Kevin Fiala is back in the Kings' lineup after a serious injury, and on Nov. 28 he scored for the first time since, a power-play goal against Anaheim's Lukas Dostal. He has 2 goals and 6 points in 10 games, about what we'd expect at his ice time.\n\nTen games is a small sample, and he looks like a player still working back. His ice time is down about three minutes from his usual, his own chances (0.65 expected goals per 60) are well below last season's 0.94, and the Kings have been outshot badly with him on at five on five, 41% of the expected goals.\n\nThe longer record says the chances usually come. Corey Sznajder's All Three Zones tracking had him getting to the home-plate area in front of the net more than 89% of forwards last season, and Evolving-Hockey had him at 1.1 expected wins against -0.1 actual, a finishing slump more than a talent drop. He still has one of the hardest shots on the team. What we'd watch: his shot volume, 14 in 10 games, as the minutes come back.",
+ "headline": "Fiala is back, still finding his legs",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-01T22:51:30Z",
- "gp": 8
+ "gp": 10,
+ "written": "2026-12-05T12:49:04Z"
 }

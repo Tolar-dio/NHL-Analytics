@@ -1,8 +1,9 @@
 {
- "text": "Alex Newhook has scored like a top-six forward and played like a depth one, and in a losing Montreal stretch that split is getting harder to ignore. His tying goal against Los Angeles on Nov. 23 was the one that earned Dylan Larkin his first point as a Canadien (Hockey.com), a small bright spot in a winless run.\n\nHe has 7 goals and 13 points in 28 games, and the goals are running ahead of the process: he is shooting 21.2% on just 33 shots, above a talent range that tops out around 18%. His 7 goals match his expected goals almost exactly, so the finish isn't the problem. The volume is.\n\nThe five-on-five picture is the worry. Montreal gets 43.6% of the expected goals (the quality of chances) with him on the ice and is almost 10 points better without him, one of the worst gaps on the team. Evolving-Hockey had the same story last season: his team created fewer chances with him out there, bottom 9% of forwards. Corey Sznajder's All Three Zones tracking credits him with clean exits. The 2022 Cup winner needs his line to spend more time at the other end.",
+ "text": "Alex Newhook is playing a middle-six role on a Canadiens team that has gone cold since the Dylan Larkin trade, and his own numbers tell a similar story of results holding up better than the play. He has 7 goals and 13 points in 29 games, with 3 points in his last ten against about 5.3 expected.\n\nThe finishing isn't the worry. He's scoring on 20% of his shots, above his range, but his own chances are up from last season (0.92 expected goals per 60 against 0.74), so the goals are mostly earned. The five-on-five picture is the problem: Montreal takes 44% of the expected goals (the quality of chances) with him on the ice, more than 8 points worse than when he sits.\n\nEvolving-Hockey had him at 1.0 wins above replacement last season, mostly from even-strength offense, but noted the team generated less with him on than with about nine in ten forwards. His speed is real, 89th percentile in bursts over 20 mph, and Corey Sznajder's All Three Zones tracking had him exiting with possession 59% of the time. What we'd watch: whether that speed starts producing more for his linemates.",
+ "headline": "Newhook's goals are fine, his shifts aren't",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-02T22:53:03Z",
- "gp": 28
+ "gp": 29,
+ "written": "2026-12-05T12:49:04Z"
 }
