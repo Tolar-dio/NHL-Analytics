@@ -1,9 +1,8 @@
 {
- "text": "Cole Perfetti has been handed a bigger job in Winnipeg and has mostly run with it. He's playing 17:47 a night, up from 15:37 last season, and he's on the ice for 89% of the Jets' power-play chances after 50% a year ago. The result is 23 points in 30 games, 10 of them on the power play, a pace well beyond last season's 0.47 points a game.\n\nThe finishing hasn't quite caught up. He has 10 goals on 12.4 expected goals (the quality of his own chances), and his shot generation is up to 1.39 expected goals per 60 from 1.08. Those looks are the part that tends to last. The last ten games have been quieter, 5 points against about 6.9 expected, with his ice time slipping about a minute.\n\nCorey Sznajder's All Three Zones tracking had him taking 1.5 shots per 60 off passes across the slot or from behind the net, which is where the good chances come from. Evolving-Hockey liked his defense last season too. What we'd watch: whether the power-play role sticks through the slower stretch.",
- "headline": "Perfetti's promotion is real, his goals lag",
+ "text": "Cole Perfetti looks like the player Winnipeg drafted 10th overall in 2020. At 24 he's playing 17:47 a night, up from 15:37, and he's on the ice for 87% of the Jets' power-play chances after 50% last season. The result is 25 points in 32 games (0.78 a game after 0.47) and 11 on the power play.\n\nThis is a breakout built on chances, not luck. His own expected goals are up to 1.39 per 60 from 1.08, and he has 11 goals on 13.2 expected, so if anything the finishing owes him. Vejmelka's breakaway robbery in Utah last week was one of those.\n\nThe recent stretch is flatter: six points in ten games, right around the 6.9 we'd expect, while the Jets lost five straight. His five-on-five share is close to even (50.3% of expected goals), though better than the team without him.\n\nEvolving-Hockey had him as a strong defensive forward last season (95th percentile at taking chances away). What to watch: whether the power-play role sticks. Our projection puts him around 56 points.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "gp": 30,
- "written": "2026-12-05T12:49:04Z"
+ "written": "2026-12-08T12:45:43Z",
+ "gp": 32
 }

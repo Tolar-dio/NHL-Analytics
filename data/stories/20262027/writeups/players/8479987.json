@@ -1,9 +1,8 @@
 {
- "text": "Morgan Geekie scored 39 goals last season. This year he has seven in 27 games, and that's the honest version: seven goals on 8.4 expected. The finishing that made him one of the league's surprise scorers hasn't repeated, which is what usually happens to a shooting spike, and our talent range now has him around 14 to 19%.\n\nHe's found other ways to count. Seventeen assists and 12 power-play points, and he scored the overtime winner against Vancouver on Nov. 29 as Boston played without David Pastrnak and Elias Lindholm. The New York Times called it a win by committee led by James Hagens and Geekie, and since Pastrnak went out, Geekie has taken his spot beside JJ Peterka and Pavel Zacha.\n\nThe worry is five on five. The Bruins get 48.5% of the expected goals with him on, 5.5 points worse than without him, and they've scored 5.5 more goals than their chances with him on the ice. That padding fades.\n\nOur range has him finishing around 59 to 80 points. With Lindholm gone for months, his minutes are secure; whether his line can hold its own against top players is the part to watch.",
- "headline": "Geekie's goals came back to earth",
+ "text": "Morgan Geekie scored 39 goals for Boston last season, and the question all year was whether that was a career year or a new floor. Twenty-eight games in, he has 9 goals and 27 points, 12 of them on the power play, and he has become one of the players holding the Bruins together while stars are missing (The New York Times framed Boston's win over Vancouver as \"win by committee\", with Geekie's overtime winner in the middle of it).\n\nHis finishing looks honest this time: 9 goals on 8.62 expected. The padding is elsewhere. Boston has scored 6.6 more goals than the chances deserve with him on the ice, and at 5v5 the Bruins get only 48.6% of the expected goals when he plays. That on-ice luck is the part we'd expect to fade, which would trim the assists more than the goals.\n\nWhat's real: a heavy shot (his hardest is in the 99th percentile on NHL Edge) and a knack for being on the end of slot passes. What to watch is whether his 5v5 share climbs once the stars return.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "gp": 27,
- "written": "2026-12-05T12:48:24Z"
+ "written": "2026-12-08T12:45:48Z",
+ "gp": 28
 }

@@ -1,9 +1,8 @@
 {
- "text": "Joel Eriksson Ek is having one of the best offensive seasons of his career by the quality of his chances: 1.55 individual expected goals per 60, up from 1.16 last season, and 98 shots in 31 games. Hockey Wilderness wrote that the Selke hype is coming too late for him, which says something about how he's usually seen. This year the offense deserves the attention.\n\nHis 12 goals trail his 15.5 expected, so if anything he's been unlucky with his own shot. Around him, it's the opposite: the Wild have scored 8.2 more goals than their chances with him on the ice, which pads his 28 points. Those two will probably even out in opposite directions.\n\nHe scored twice against Colorado on Nov. 27 and has six goals in his last ten, playing big minutes behind the Kaprizov line and, per Evolving-Hockey, against the other team's best (98th percentile in competition last season). Minnesota gets 57% of the five-on-five expected goals with him on.\n\nOur range has him around 24 to 37 goals. Watch the shot volume: if he keeps getting to 1.5 expected goals per 60, the goal total will catch up.",
- "headline": "Eriksson Ek's chances are better than his goals",
+ "text": "Joel Eriksson Ek is Minnesota's do-everything center: 19 and a half minutes a night, matchups against the other team's best (Evolving-Hockey had his competition in the 98th percentile last season), power play time, and 100 shots in 32 games. Twelve goals and 28 points is a fine line for a player built mostly for the hard minutes.\n\nThe numbers pull in two directions. His own shooting is running cold, 12 goals on 15.6 expected, and he keeps getting the looks. But the goals around him have run hot: the Wild have scored 8.5 more than their chances deserve with him on the ice, which is padding his assists. Those two should roughly cancel out over a season.\n\nRight now he's pointless in four straight, and unlike some droughts this one comes with thinner chances, 0.11 expected goals in the last game. The Wild still take 57% of the five-on-five expected goals with him out there, which is the part that matters most. Our range has him near 30 goals and 69 points.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "gp": 31,
- "written": "2026-12-05T12:49:02Z"
+ "written": "2026-12-08T12:45:56Z",
+ "gp": 32
 }

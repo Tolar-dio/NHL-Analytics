@@ -1,9 +1,8 @@
 {
- "text": "Nick Suzuki's last ten games have gone about as badly as Montreal's: five points against 10.4 expected, during a stretch in which the Canadiens have mostly lost. Montreal Hockey Fanatics has raised questions about his health and how the team is handling it, and nothing official has answered them. We'd keep that in mind before reading too much into the slump.\n\nThe season as a whole is fine, if below his standard. He has 21 points in 23 games, 10 goals on 8.5 expected, and the Canadiens still out-chance opponents with him on (53% of the five-on-five expected goals). What's missing is the playmaking: 11 assists after 72 last season. He's at 2.66 points per 60, under our talent range of roughly 2.8 to 3.6, which reads more like a cold spell than a new level.\n\nRemember who this is. The reigning Selke winner, he was 4th among forwards in wins above replacement last season by Evolving-Hockey's count, while facing the other team's best almost every night. Corey Sznajder's All Three Zones tracking had him among the league's better setup men. If the assists start coming again, so will Montreal's offense.",
- "headline": "Suzuki's slump, and the questions around it",
+ "text": "Nick Suzuki reached 500 career points on Sunday against Ottawa, scoring on a rebound Samuel Ersson couldn't freeze. It was a fitting way to get there for the Canadiens captain and reigning Selke winner: 24 points in 25 games, 9 of them on the power play, and a team that controls play with him on the ice (54% of the 5v5 expected goals, the quality of chances for and against).\n\nThe finishing is the part to watch. He has 12 goals on 9.5 expected and is shooting 18%, above his 16% last season, so our numbers expect that to cool even though the chances are real. His last ten games were quieter, 7 points against roughly 11 we'd expect, during a stretch when Montreal lost six straight before his winner against Florida snapped it.\n\nThe defensive side is no mystery. Evolving-Hockey had him 4th among 401 forwards in wins above replacement last season while facing 99th-percentile competition, and Corey Sznajder's All Three Zones tracking shows 60% of his zone exits leaving with the puck.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "gp": 23,
- "written": "2026-12-05T12:47:47Z"
+ "written": "2026-12-08T12:45:49Z",
+ "gp": 25
 }

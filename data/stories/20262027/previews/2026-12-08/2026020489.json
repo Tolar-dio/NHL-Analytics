@@ -1,0 +1,12 @@
+{
+ "text": "The trio that defined a Penguins era just set an NHL record for most games played together, and the same week Elliotte Friedman said he expects teams to call Pittsburgh about trading Evgeni Malkin. That's the season in one sentence. Sidney Crosby, Malkin and Kris Letang are still producing (Crosby has a five-game point streak and won Saturday's game in overtime, Malkin has points in four straight), but Pittsburgh sits on 24 points with an 8.3% playoff chance in our simulations, and Rickard Rakell and Bryan Rust are showing up in Ottawa and Boston trade rumors too.\n\nThe cruel part is that this team is better than its record. The Penguins are -17 in goal difference on chances that say -1.1, with 50% of the expected goals (the quality of chances). Finishing has cost them 9.0 goals and goaltending another 6.8, and Arturs Silovs, tonight's projected starter, is at .874 and 6.3 goals worse than expected. Over their last five, they've won the chance battle four times.\n\nChicago is playing without its centerpiece. Connor Bedard is on injured reserve with a shoulder injury, ESPN's estimated return Mar 23, and Patrick Kane (lower body) isn't on the road trip. Bowen Byram has missed more than 20 straight games with what reports describe as concussion-like symptoms. The bright spot is rookie Roman Kantserov, November's rookie of the month, and Spencer Knight has been excellent lately at .935 over his last five starts. Without Bedard, though, the Blackhawks have been outscored 13-2 in three straight losses on 38% of the chances, and our numbers say that slide is real.\n\nOur numbers have Pittsburgh well ahead on chances tonight, 3.77 expected goals to 2.83, with Chicago allowing the third-most expected goals per 60 in the league. That's why two Penguins are among our Sleepers: Ben Kindel at 53% for a point and fourth-liner Rutger McGroarty, whose shots have been dangerous enough to put him at 15% to score. Chicago won the first meeting 5-3 in October, a game it deserved only 24% of the time.",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-08T12:49:07Z",
+ "headline": "Malkin's last act, and a Bedard-less Chicago",
+ "goalies": [
+  8481519,
+  8481668
+ ]
+}

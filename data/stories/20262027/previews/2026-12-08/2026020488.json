@@ -1,0 +1,12 @@
+{
+ "text": "Brad Marchand gets another look at the team he captained, and he brings the full Panthers act with him. Last week in Montreal he skated into the Canadiens' midgame huddle to \"stir the pot\", as The Athletic put it, while Matthew Tkachuk went after Lane Hutson and Arber Xhekaj had to be held back. The Globe and Mail calls the Tkachuk brothers public enemies in Canada who are happy to wear the black hat, and Brady Tkachuk, the former Senators captain, now plays that role in Florida beside Aleksander Barkov and Sam Reinhart. Barkov is back from injury and one assist from 500 for his career.\n\nBoston's week was defined by a phone call nobody wanted: Elias Lindholm had wrist surgery and is out around four months, with ESPN's estimated return Apr 1. He had 22 points in 26 games. JJ Peterka has moved into his spot beside David Pastrnak and Morgan Geekie, and Fraser Minten's minutes have jumped from 15:27 to 18:53. The trade chatter followed immediately: The Hockey News listed center targets, and reports say Pavel Zacha is now off the market.\n\nThe harder truth for Boston is in the underlying numbers. The Bruins are +18 in goal difference on chances that say -1.3, carried by 9.4 goals of finishing above what their shots usually produce and 9.9 goals saved above expected. They've had 45% of the expected goals (the quality of chances) over their last five. Florida has been worse there, at 43%, and has been outshot on chances in three of its last five despite going 3-2.\n\nJeremy Swayman (+6.3) and Jacob Markstrom (+5.0) both sit at .899. Florida's power play, at 0.98 expected goals a game, is the best weapon on the ice, and the Panthers take 4.9 penalties a night themselves. This is a division game with two points between them, third against fourth in the Atlantic, and our simulations give both teams almost identical playoff chances, 74.6% for Boston and 74.2% for Florida. Boston won the first meeting 4-1 on Nov 8.",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-08T12:48:55Z",
+ "headline": "Marchand, the Tkachuks and a Bruins team without Lindholm",
+ "goalies": [
+  8480280,
+  8474593
+ ]
+}
