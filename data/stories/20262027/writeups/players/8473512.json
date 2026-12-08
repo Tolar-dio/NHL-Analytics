@@ -1,8 +1,8 @@
 {
- "text": "Claude Giroux is 38 and CBS Sports' headline says it simply: he keeps putting up points. He has 15 in 30 games for Ottawa, three goals in his last ten, and he has now played 1,375 NHL games across three teams, a thousand of them as a Flyer.\n\nThe production has slowed (4 points in his last ten against about 5.5 expected), but the five-on-five play is still good. Ottawa takes 58% of the expected goals (the quality of chances) with him on the ice, almost five points better than without him, and the Senators have scored 3.75 fewer goals than expected while he's out there. His own finishing is honest, 6 goals on 5.4 expected.\n\nEvolving-Hockey had him 47th among 401 forwards in wins above replacement last season, with his defense in the 89th percentile for taking chances away, a two-way value that doesn't show in points. Our range has him around 44 points, short of last season's 49 but not by much for a player his age.",
+ "text": "Claude Giroux is 38, has played 1,000 games for Philadelphia and more than 350 for Ottawa, and is still a useful player on a winning team. He has 15 points in 32 games, and with him on the ice at five on five the Senators take 57% of the expected goals (the quality of chances), three points better than without him.\n\nThe scoring has gone quiet. He is pointless in five straight, with his chances thinning out too, and his minutes are down almost a minute and a half over his last 10. That's what age looks like in December: still good at the things that don't show up on the scoresheet, less often the one who finishes.\n\nThose things matter. Evolving-Hockey had him 47th among all forwards last season, with opponents creating less when he was out there (89th percentile). His six goals are right on his 5.8 expected, so nothing here is luck in either direction. Our range has him finishing with 34 to 51 points, which would leave him within reach of 1,200 for his career.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-05T22:58:37Z",
- "gp": 30
+ "written": "2026-12-08T22:54:05Z",
+ "gp": 32
 }

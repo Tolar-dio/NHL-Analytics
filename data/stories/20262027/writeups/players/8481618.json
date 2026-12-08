@@ -1,9 +1,8 @@
 {
- "text": "Alex Newhook is playing a middle-six role on a Canadiens team that has gone cold since the Dylan Larkin trade, and his own numbers tell a similar story of results holding up better than the play. He has 7 goals and 13 points in 29 games, with 3 points in his last ten against about 5.3 expected.\n\nThe finishing isn't the worry. He's scoring on 20% of his shots, above his range, but his own chances are up from last season (0.92 expected goals per 60 against 0.74), so the goals are mostly earned. The five-on-five picture is the problem: Montreal takes 44% of the expected goals (the quality of chances) with him on the ice, more than 8 points worse than when he sits.\n\nEvolving-Hockey had him at 1.0 wins above replacement last season, mostly from even-strength offense, but noted the team generated less with him on than with about nine in ten forwards. His speed is real, 89th percentile in bursts over 20 mph, and Corey Sznajder's All Three Zones tracking had him exiting with possession 59% of the time. What we'd watch: whether that speed starts producing more for his linemates.",
- "headline": "Newhook's goals are fine, his shifts aren't",
+ "text": "Alex Newhook is pointless in six straight games, on a Montreal team that has won three of its last 10. The good news is that the chances have been there: 3.0 expected goals during the drought. Goals tend to follow.\n\nHis season line, seven goals and 13 points in 31 games, is close to what his chances say, seven goals on 7.5 expected. The concern is five on five. The Canadiens take 45% of the expected goals (the quality of chances) with him on the ice, more than nine points worse than without him, and Evolving-Hockey's read on last season was similar: his team created less offense with him out there (bottom 9% among forwards).\n\nWith Dylan Larkin now in Montreal, the middle of the lineup is getting rearranged, and Newhook's minutes are slightly up over his last 10. A Stanley Cup winner at 21 with Colorado, he has the skating to help. Our range has him finishing with 14 to 25 goals.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "gp": 29,
- "written": "2026-12-05T12:49:04Z"
+ "written": "2026-12-08T22:57:04Z",
+ "gp": 31
 }
