@@ -1,9 +1,9 @@
 {
- "text": "The Wild are 21-5-6 with 48 points, and the season keeps producing headlines. Kirill Kaprizov set the franchise point-streak record and, per the Star Tribune, is playing like an MVP. Quinn Hughes came back Dec. 3 after missing six games following a hit in Calgary, and every game he plays carries the contract question: he is in the last year of his contract and can become a free agent next summer. Then Jesper Wallstedt scored a goal against the Kings, the second goalie goal in franchise history.\n\nThe engine is the Joel Eriksson Ek, Kaprizov and Matt Boldy line: 60% of the expected goals (the share of scoring-chance quality) and a 27-4 goal edge in 344 minutes together. Hughes with Jared Spurgeon has 65% of the chances.\n\nHere's what you'd worry about. Minnesota has allowed 75 goals on 87.6 expected, and our numbers have the Wild 7.1 points ahead of what their play has earned. Wallstedt, the goal aside, has a .863 save rate and is 5.0 goals worse than expected over his last five starts. Filip Gustavsson made 16 saves in Saturday's 2-1 win over the Flyers, and the split in net is worth following.\n\nThe playoffs are a lock in our simulations. The Central title is not: 44%, with Colorado close behind.",
- "headline": "Kaprizov, Hughes and a goalie who scores",
- "gp": 32,
+ "text": "Tuesday was a bad night for the Wild. A 5-1 loss in Edmonton, outshot 32-18, tied their season high for goals allowed, per NHL.com, and The Athletic called it a no-show with the top line struggling. It also dropped them level with the Oilers at 48 points.\n\nOne loss doesn't undo the season. Kirill Kaprizov and Quinn Hughes both pushed their point streaks to 13 games earlier this month, and the line of Joel Eriksson Ek, Kaprizov and Matt Boldy has outscored teams 27-4 at five on five with 59% of the expected goals (the quality of chances). Hughes and Jared Spurgeon have 65% together. Over the season Minnesota has 55.6% of the chances.\n\nThe worry is in net. Jesper Wallstedt became the second goalie in franchise history to score a goal, but over his last five starts he has an .856 save rate, 5.4 goals worse than expected. The Wild have allowed about 11 fewer goals than their chances against over the season, so the goaltending has been a strength; it just hasn't been lately.\n\nHughes is the background story. Headlines keep asking about his future and the deadline, and Minnesota Sports Fan reports Bill Guerin is hunting another big trade. At 21-6-6, Minnesota is 99% to make the playoffs and 39% to win the Central by our numbers.",
+ "headline": "Kaprizov rolls on, the crease wobbles",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-06T12:47:47Z"
+ "written": "2026-12-09T12:48:52Z",
+ "gp": 33
 }

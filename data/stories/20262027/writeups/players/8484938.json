@@ -1,8 +1,9 @@
 {
- "text": "Arttu Hyry is the kind of story that gets written about: an undrafted Finn from Oulu, on an $875,000 contract, studying engineering while he plays about 15 minutes a night in Dallas. The Dallas News called him \"a breakout Star on the ice,\" and the numbers mostly agree.\n\nFive goals in 22 games is fine. What's better is how he gets them. He has 5.77 expected goals (1.07 per 60, up from 0.86 last season), and he has actually scored a little below that. Over the last 10 games he generated 3.4 expected goals on his own. His shot is a weapon, 95 mph at the top end (98th percentile), and the Stars take 53% of the expected goals at five on five with him on.\n\nThe caveats are about sample. Last season was 236 minutes, and Corey Sznajder's All Three Zones tracking has only eight of his games, so nothing there stands out yet. But a player whose chances run ahead of his goals is a player whose goals tend to catch up. Our range has him around 19 goals by season's end.",
+ "text": "Arttu Hyry came to North America undrafted, out of Oulu and the Liiga, with 25 NHL games behind him. Now he is a regular in Dallas, playing 14:33 a night, and a Substack piece on the Stars last month called it his breakout.\n\nThe numbers back that up more than the point total does. He has 6 goals and 10 points in 29 games on 7.01 expected goals, the quality of his chances, so if anything he has been a touch unlucky. He shoots the puck hard (95.2 mph, 98th percentile) and from good places: his 1.0 expected goals per 60 is a strong rate for a depth forward. Dallas has 52.1% of the five on five expected goals with him on, a little better than without him.\n\nOur style match puts him with penalty killers who finish more than they pass, and that fits how he is used. The caution is sample size. Evolving-Hockey and Corey Sznajder's All Three Zones tracking had only a few hundred minutes of him last season, too few to say much. Our range puts him around 17 goals by April if the minutes hold.",
+ "headline": "Hyry has earned his spot in Dallas",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-22T12:48:01+00:00",
- "gp": 22
+ "written": "2026-12-09T12:48:39Z",
+ "gp": 29
 }

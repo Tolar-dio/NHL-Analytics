@@ -1,9 +1,9 @@
 {
- "text": "Kevin Fiala is back in the Kings' lineup after a serious injury, and on Nov. 28 he scored for the first time since, a power-play goal against Anaheim's Lukas Dostal. He has 2 goals and 6 points in 10 games, about what we'd expect at his ice time.\n\nTen games is a small sample, and he looks like a player still working back. His ice time is down about three minutes from his usual, his own chances (0.65 expected goals per 60) are well below last season's 0.94, and the Kings have been outshot badly with him on at five on five, 41% of the expected goals.\n\nThe longer record says the chances usually come. Corey Sznajder's All Three Zones tracking had him getting to the home-plate area in front of the net more than 89% of forwards last season, and Evolving-Hockey had him at 1.1 expected wins against -0.1 actual, a finishing slump more than a talent drop. He still has one of the hardest shots on the team. What we'd watch: his shot volume, 14 in 10 games, as the minutes come back.",
- "headline": "Fiala is back, still finding his legs",
+ "text": "Kevin Fiala broke his leg at the Milan Cortina Olympics in February and missed the rest of last season. He made his season debut in mid-November, about nine months later, and has 7 points in 11 games since. He ended a long goal drought against Anaheim on Nov. 28 and scored again on the rush against Minnesota on Dec. 3.\n\nThe rest of the numbers say he's still getting back up to speed. The Kings take only 40% of the expected goals at 5v5 with him on the ice, 11 points worse than without him. That's a small sample for a player coming off a long layoff, and it's the number we'd watch over the next month.\n\nThe chances are already there, which is the encouraging part. Corey Sznajder's All Three Zones tracking had him at 7.0 scoring chances per 60 from the home-plate area last season (89th percentile) and on the end of plenty of passes across the slot, the kind that go in 25% of the time. Evolving-Hockey had him near replacement level in 2025-26 but with 1.1 expected wins, meaning the chances were there and the finishing wasn't.",
+ "headline": "Fiala is back, and still finding his legs",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "gp": 10,
- "written": "2026-12-05T12:49:04Z"
+ "written": "2026-12-09T12:50:05Z",
+ "gp": 11
 }

@@ -1,8 +1,9 @@
 {
- "text": "Adrian Kempe scored 36 goals last season and has seven this year, and almost all of the gap is bad luck. He has 7 goals on 11.7 expected (the quality of his chances), shooting 9.7% against a normal range near 13.6%, and the Kings have scored 4.9 fewer goals than expected with him on the ice. Over his last ten games, with chances right at his usual rate, he has one goal and four points.\n\nThe process is fine. Los Angeles takes 59% of the expected goals at five on five with him on the ice, 12.5 points better than without him, and the team around him has won four straight. Last season Evolving-Hockey had him giving up more chances than most forwards and taking more penalties than he drew, which is the part of his game to keep an eye on. Our projection is about 29 goals by season's end, which means the shots should start falling. His ice time has dipped about a minute and a half a night lately; the goals would fix that quickly.",
+ "text": "Adrian Kempe's season reads like a slump if you only look at the goal column: 8 goals and 19 points in 26 games. The chances say something else. He has 12.1 expected goals, so the quality of his looks says he should have about four more, and Los Angeles has scored 5.0 fewer goals than expected with him on the ice too. Shooting 10.5% against a league rate around 13% is the kind of thing that corrects.\n\nThere are signs it's starting. He carried a five-game point streak into this week (2 goals, 3 assists), and he scored the only goal of the shootout as the Kings beat Vegas 4-3 on Dec. 1, part of a winning run that has steadied their season. The Kings take 57% of the expected goals at 5v5 when he plays.\n\nThe worry is the other half of his game. Evolving-Hockey had opponents getting 0.18 more expected goals per 60 with him on the ice last season (bottom 5% of forwards) and his penalties costing 3.2 goals. When the shooting comes back, that's the part that decides how good his season looks.",
+ "headline": "Kempe is getting the looks, not the goals",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-03T22:56:04+00:00",
- "gp": 24
+ "written": "2026-12-09T12:50:05Z",
+ "gp": 26
 }

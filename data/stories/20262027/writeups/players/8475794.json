@@ -1,9 +1,9 @@
 {
- "text": "Tyler Seguin is a 34-year-old third-line scorer now, playing about 15 minutes a night in Dallas, and the numbers say he's been unlucky in that role. He has 4 goals on 6.9 expected goals (the quality of his own chances), shooting 6.6% against a talent range centred near 12.6%. The team has scored 7.8 fewer goals than expected with him on the ice, the bigger of the two gaps.\n\nHis own shot quality is up from last season, 0.99 expected goals per 60 against 0.61, and he's shooting plenty: 61 shots in 28 games. That's the profile of a player whose totals tend to catch up. The worry is the other end: at five on five the Stars get 47% of the expected goals with him out there, below the team when he sits.\n\nCorey Sznajder's All Three Zones tracking had him as a setup man last season, 82nd percentile in primary shot assists among forwards, though only over six tracked games. His latest goal went into an empty net against Utah. What we'd watch: whether the extra third-period minutes he got against Nashville become a habit.",
- "headline": "Seguin's chances are better than his goals",
+ "text": "Tyler Seguin is 34, playing 15:01 a night, and has 11 points in 29 games for Dallas. After only 27 games last season, being in the lineup every night is its own small win. He came into the year with 1,016 career games and 367 goals, and a Stanley Cup from his rookie season in Boston.\n\nHis numbers carry some bad luck. He has 4 goals on 7.0 expected goals, shooting 6.5%, and Dallas has scored 8.2 fewer goals than expected with him on the ice. Goals tend to follow chances, so a better stretch is likely if the chances hold. His last ten games (five points) were right at what our numbers expected.\n\nThe concern is play. The Stars get 48% of the expected goals at 5v5 with him on, about five points worse than without him, on a team that usually wins its minutes. Corey Sznajder's All Three Zones tracking, over six games last season, had him as a setup man (82nd percentile in primary shot assists). In a smaller role, the finishing is what will make his season.",
+ "headline": "Seguin is a depth player now, with unlucky numbers",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "gp": 28,
- "written": "2026-12-05T12:49:04Z"
+ "written": "2026-12-09T12:50:05Z",
+ "gp": 29
 }
