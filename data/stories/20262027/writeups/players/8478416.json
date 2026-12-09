@@ -1,1 +1,9 @@
-{"text": "Erik Cernak has nine assists and no goals in 20 games, and eight of those assists came in his last ten. For a defenseman whose job is hits, blocks and the penalty kill, that's an unusual run, and our numbers credit most of it to his teammates' finishing. We'd expect about 3.2 points at his ice time over that stretch, and the chances with him on the ice are up only a little (8.8 on-ice expected goals against 8.3 usual).\n\nThe underlying play is good, though. At five on five Tampa Bay takes 61.6% of the expected goals with him on, 6.8 points better than without him. Evolving-Hockey had him taking chances away last season (86th percentile), with penalties the one cost (2.5 goals).\n\nHe missed time in mid-November and returned on Nov. 17 along with Anthony Cirelli and Brayden Point, per The Hockey News, then played 22 minutes against Edmonton two nights later. The 6'4\" two-time Stanley Cup winner has 34 hits and 31 blocks. Our numbers expect the assist pace to slow; the role is the constant.", "by": "session", "model": "claude-session", "v": 2, "written": "2026-11-24T12:50:00Z", "gp": 20}
+{
+ "text": "Erik Cernak has spent all 522 of his NHL games with Tampa Bay and won two Stanley Cups there, and he is on injured reserve right now, placed there on Dec. 2 alongside Victor Hedman (Pro Hockey Rumors, Daily Faceoff). Losing both at once takes a lot of minutes off the Lightning blue line.\n\nBefore he went down, he was having a useful, quiet season: no goals but 9 assists in 20 games, eight of them in his last ten, at about 18 minutes a night. The assist run is hotter than his usual scoring rate (1.47 points per 60 against a range of about 0.7 to 1.2). The defensive side looked good too: Tampa Bay took 62% of the expected goals with him at five on five, almost eight points better than when he sat. Evolving-Hockey had him in the 86th percentile at taking chances away last season. Watch his return date. A healthy Cernak on the right side matters more than his point total.",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-09T22:56:01Z",
+ "headline": "Cernak is out, and Tampa feels it",
+ "gp": 20
+}

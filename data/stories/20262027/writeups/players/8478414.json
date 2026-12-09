@@ -1,1 +1,9 @@
-{"text": "Timo Meier has seven goals in his last ten games, and the Devils have won eight of them. It isn't a hot-shooting fluke. He has 4.7 expected goals on his own shots in that stretch against 4.0 at his usual pace, and he's playing 18 minutes a night, more than a minute above his season average.\n\nThis is what Meier does when he's going: 107 shots in 30 games, a heavy shot (89.6 mph, 88th percentile), a lot of hard skating, and New Jersey owns 57.6% of the five-on-five expected goals (the quality of chances) when he's out there. Corey Sznajder's All Three Zones tracking last season had him getting to the home-plate area in front of the net at an 87th-percentile rate and carrying the puck in on 54% of his entries.\n\nIf anything he's been unlucky: ten goals on 12.0 expected, shooting 9.3%. He's tied for third on the team in goals behind Jack Hughes and Nico Hischier, and our projection has him around 30 by season's end.", "headline": "Timo Meier is shooting his way back up the list", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-07T12:46:07Z", "gp": 30}
+{
+ "text": "Timo Meier is the quieter half of the Devils' run, and lately he has been anything but quiet: 7 goals and 11 points in his last ten games, a four-game point streak, and about a minute and a half more ice time a night than before.\n\nThe good news for New Jersey is that none of it looks borrowed. Eleven goals on 12.7 expected means he has been, if anything, a little unlucky over the season, and the goals with him on the ice sit right on the chances. He is a volume shooter, 111 shots in 31 games, with 51 hits on top. Evolving-Hockey had his team creating chances at an 88th-percentile rate with him on last season, and All Three Zones tracking had him getting to the home-plate area at an 87th-percentile clip. If his shooting simply reaches normal, our range puts him around 31 goals. He is the kind of winger whose numbers hold up after the streak ends.",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-09T22:51:23Z",
+ "headline": "Meier's surge isn't borrowed",
+ "gp": 31
+}

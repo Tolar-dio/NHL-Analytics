@@ -1,8 +1,9 @@
 {
- "text": "Sean Walker went undrafted, bounced from Los Angeles to Philadelphia to Colorado, and won the Stanley Cup with Carolina last spring. This season he's scoring like he never has: six goals in 27 games, three in his last ten, including one in Monday's 5-0 win over the Rangers.\n\nThat pace won't hold. He's shooting 10.3% against 5% last season, and the Hurricanes have scored 7.4 more goals than expected with him on the ice. His recent run has been helped by Carolina's whole team running hot during a five-game winning streak. The Hurricanes take 57.5% of the expected goals at five on five with him on the ice, but that's 2.6 points worse than without him, on the best possession team in the league. Evolving-Hockey's numbers from last season explain his real value: he takes chances away (86th percentile), and his strong teammates flatter his raw numbers. Our projection is about 13 goals and 36 points, which would still be a career year. He's a steady second-pair defender whose scoring is a bonus.",
+ "text": "Sean Walker went undrafted, won a Stanley Cup with Carolina last spring, and is having what The Hockey Writers called an underrated season: 7 goals and 16 points in 30 games, 20 and a half minutes a night, with a recent scoring surge that has Rod Brind'Amour talking about him. Four of the goals have come in his last ten games.\n\nThe surge is hotter than the player. He is shooting 11% after 5% last season (7 goals on 3.9 expected), and the Hurricanes have scored 8.3 more goals than their chances with him on, both of which tend to fade. The share is strong but it's Carolina's share, 59% of the expected goals at five on five, a little below what they manage without him. What travels is the defense. Evolving-Hockey had him 52nd of 215 defensemen in wins above replacement last season, mostly from even-strength defense, and in the 86th percentile at taking chances away. Our range has him around 37 points by April.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-03T22:57:53+00:00",
- "gp": 27
+ "written": "2026-12-09T22:56:01Z",
+ "headline": "Walker's underrated season",
+ "gp": 30
 }

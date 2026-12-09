@@ -1,9 +1,9 @@
 {
- "text": "It took 26 games, but Colton Parayko finally got a goal on Dec. 2, opening the scoring against Pittsburgh. For a 33-year-old with more than 800 games as a Blue, one goal and seven points looks thin, and part of it is plain bad luck. His shots have gone in 2.9% of the time, against the 5.4% our numbers would expect from him, and St. Louis has scored 2.1 fewer goals than its chances deserved with him on the ice.\n\nThe part that luck doesn't explain is his own end. At five on five the Blues have taken 46% of the expected goals (the quality of the chances at each end) with Parayko out there, about 4.6 points worse than when he sits. That is a long way from last season, when Evolving-Hockey rated him 30th among 215 defensemen and in the 97th percentile at taking chances away. He still plays nearly 21 minutes a night and has blocked 54 shots. Our numbers project about 21 points. We'd watch whether the shutdown version comes back before worrying about the scoring.",
- "headline": "Colton Parayko finally scores, but the defense is the story",
+ "text": "Colton Parayko has played all 829 of his NHL games for St. Louis and won a Stanley Cup there in 2019, and he is in a scoring patch: 4 goals and 6 points in his last ten games, including three points against Nashville and another goal that gave the Blues a lead this week. Bleedin' Blue's headline put it well: the old Parayko showed up against Nashville, and it couldn't have come at a better time.\n\nThe scoring is running hot. His scoring rate (1.1 points per 60) sits above the top of our range for him, and his ten-game points beat the 3.4 his chances usually produce. Enjoy it, but don't bank it. The defense is where he earns his money. Evolving-Hockey had him 30th of 215 defensemen in wins above replacement last season and in the 97th percentile at taking chances away. This season's share is softer (46% of the expected goals at five on five, about four points worse than when he sits), with 60 blocked shots and 20 and a half minutes a night. Watch whether the chance share follows the points back up.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-04T22:54:21Z",
- "gp": 26
+ "written": "2026-12-09T22:55:01Z",
+ "headline": "The old Parayko shows up",
+ "gp": 29
 }

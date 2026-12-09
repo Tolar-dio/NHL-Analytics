@@ -1,9 +1,9 @@
 {
- "text": "Daniil Tarasov has handed Todd McLellan a goalie decision, as one Yahoo Sports headline put it, and the numbers say he has earned the argument. Through 11 games he has allowed 19 goals on shots that would usually produce 30.6, which makes him the best goalie in the league per 60 minutes by goals saved above expected (the gap between goals allowed and what the shots usually yield). His .930 save percentage comes with a 4-4-2 record, which tells you how little help he gets some nights.\n\nHe's been good everywhere: .979 on low-danger shots, .800 on high-danger ones against a league .685. Detroit kept him in net for the centennial game against Boston, and The Hockey News quoted the room's view in a headline: \"Dani's Provided That.\"\n\nNow the honest part. Last season he finished minus-2.8 by our model over 33 games, and our talent range puts his true save rate near league average. Ten starts don't overturn that. The question is how long the run lasts, not whether it's real right now.",
- "headline": "Tarasov has made Detroit's net his argument",
+ "text": "Daniil Tarasov has been one of the best goalies in the league this season, and you might not know it from his record. He is 4-6-2 for a Detroit team that Detroit Hockey Now says is last in the league in scoring, but he has stopped .920 of his shots and saved 10.7 goals more than they usually allow: 25 allowed on 35.7 expected, 97th percentile among goalies by rate.\n\nThe hard shots are where it shows. He is .787 on high-danger shots against a league .684, and that is usually where goalies separate, though it takes a full season to trust. Last season he was 2.8 goals worse than expected in 33 games by our measure, so this is a big jump, and our range for him (around .890) says some of it will come back toward normal. CBS Sports' headline after a loss to Colorado said it best: he gets no help from his teammates. He ranks 7th of 81 goalies in wins added by his saves. Mike Fink of The Hockey News has him lined up next against Connor Hellebuyck, which is a goalie duel worth watching.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-26T12:46:56Z",
- "gp": 11
+ "written": "2026-12-09T22:55:01Z",
+ "headline": "Tarasov is having the season he needed",
+ "gp": 13
 }
