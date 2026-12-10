@@ -1,8 +1,9 @@
 {
- "text": "Brad Marchand is 38, back in the lineup after missing almost two months, and already making himself the most annoying man in any building. The Athletic wrote up his attempt to \"stir the pot\" by skating into the Canadiens' huddle during a stoppage on Saturday, two nights after CBS Sports called his goal in Toronto the prettiest scored there this season.\n\nThe production since his return is close to what you'd hope: six points in eight games, with 1.21 expected goals per 60 on his own shots, the same rate as last season. His shooting (9.1%) is below his range, so there's no luck to give back there.\n\nThe worry is the minutes and the five on five. He's playing 13:49 a night, almost four minutes less than his usual, and in a small sample Florida gets only 38% of the expected goals with him on the ice, nearly 12 points worse than without him. Eight games is noise, but Evolving-Hockey had the same pattern last season: strong at creating (91st percentile) and among the worst 2% at giving chances back.\n\nWhat to watch: whether his ice time climbs back now that the Panthers are healthier.",
+ "text": "Brad Marchand missed most of October and November, came back on Nov. 25, and was instantly himself. On Dec. 6 he skated into the Canadiens' huddle during a stoppage to \"stir the pot,\" as The Athletic put it, and Sports Illustrated credits his return, with Aleksander Barkov's, for giving Florida a boost.\n\nThe numbers are a nine-game sample, so hold them loosely. Seven points, 25 shots and only two goals: 8% shooting against a range our numbers put near 15%. The minutes are the bigger question. He is at 13.7 a night, well short of a top-six workload, and Florida's five-on-five share of expected goals (the quality of chances for and against) is 42% with him on the ice, 8.5 points worse than without him.\n\nThe skills still show in Corey Sznajder's All Three Zones tracking: he carries the puck in on 56% of his entries and sets up shots at an 87th percentile rate. At 38, the question is whether the ice time grows with the health. We'd watch his minutes before his goals.",
+ "headline": "Marchand is back, and back to stirring things",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-08T12:46:38Z",
- "gp": 8
+ "written": "2026-12-10T22:52:38Z",
+ "gp": 9
 }

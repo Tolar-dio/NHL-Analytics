@@ -1,1 +1,9 @@
-{"text": "Alex Killorn is 37, past 1,000 NHL games and two Stanley Cups with Tampa Bay, and still playing more than 16 minutes a night for Anaheim. He has 14 points in 30 games, including two assists in Friday's win over Seattle, and 8 points in his last ten.\n\nHis own shooting is right where it should be: 5 goals on 6.1 expected goals, 12.2% against a true level our numbers also put at 12.2%. The bad luck is around him. The Ducks have scored 6.6 fewer goals than their chances deserved with him on the ice, which has cost him points, and that usually swings back.\n\nThe quiet part is that the Ducks are better with him out there. Their five-on-five expected goals share is 4.7 points higher with Killorn on than off, on a team that gives up a lot. For a veteran whose role is to steady younger linemates, that's the job done. Watch whether the points catch up to the play.", "headline": "Killorn is better than his points say", "gp": 30, "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-06T22:56:25Z"}
+{
+ "text": "Alex Killorn is 37, has two Stanley Cups from Tampa Bay, and in Anaheim he is the veteran asked to steady a young lineup for 16 to 18 minutes a night. He has 14 points in 32 games, which looks like decline until you see what happened around him.\n\nThe Ducks have scored 7.3 fewer goals than their chances deserve with Killorn on the ice. His own shooting is close to normal (5 goals on 6.5 expected goals, the quality of his chances), and his five-on-five share is 3.3 points better than the team's without him, so the play is better than the points. Gaps like that usually close.\n\nNothing jumps out in Corey Sznajder's All Three Zones tracking, no clear strength or weakness, which fits his role: a reliable middle-six winger, not a driver. His minutes have climbed lately, 17.7 a night over the last ten games. If the bounces even out, our range has him finishing around 38 points. That is the player he is now, and a useful one.",
+ "headline": "Killorn is doing the job, the goals aren't",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-10T22:52:38Z",
+ "gp": 32
+}

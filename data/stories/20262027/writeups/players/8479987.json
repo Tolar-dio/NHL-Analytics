@@ -1,8 +1,9 @@
 {
- "text": "Morgan Geekie scored 39 goals for Boston last season, and the question all year was whether that was a career year or a new floor. Twenty-eight games in, he has 9 goals and 27 points, 12 of them on the power play, and he has become one of the players holding the Bruins together while stars are missing (The New York Times framed Boston's win over Vancouver as \"win by committee\", with Geekie's overtime winner in the middle of it).\n\nHis finishing looks honest this time: 9 goals on 8.62 expected. The padding is elsewhere. Boston has scored 6.6 more goals than the chances deserve with him on the ice, and at 5v5 the Bruins get only 48.6% of the expected goals when he plays. That on-ice luck is the part we'd expect to fade, which would trim the assists more than the goals.\n\nWhat's real: a heavy shot (his hardest is in the 99th percentile on NHL Edge) and a knack for being on the end of slot passes. What to watch is whether his 5v5 share climbs once the stars return.",
+ "text": "Morgan Geekie had a good enough weekend that he passed up a hat trick and told a story about his dad afterward, which says something about where his head is. He scored twice in a 6-3 win over Detroit on Dec. 5, and CBS Sports had him on a three-game, six-point run. Thirteen points in his last ten games, on about nine expected.\n\nThe season line, 27 points in 29 games, looks like a top-six forward, and his own play backs some of it up: 1.07 expected goals per 60, up from last season, and the hardest shot on the team (97.8 mph, 99th percentile). He's finishing about where his chances say he should.\n\nThe problem is around him. Boston has scored 5.4 more goals than its chances deserve with Geekie on the ice, the Boston Herald even wrote that he had luck on his side against the Red Wings, and at five on five the Bruins are almost five points worse in expected-goal share with him than without. Twelve of his points are on the power play. Watch the even-strength numbers; that's where this hot run gets tested.",
+ "headline": "Geekie is producing, with the team's luck",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-08T12:45:48Z",
- "gp": 28
+ "written": "2026-12-10T22:51:22Z",
+ "gp": 29
 }

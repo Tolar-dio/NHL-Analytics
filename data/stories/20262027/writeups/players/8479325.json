@@ -1,8 +1,9 @@
 {
- "text": "Charlie McAvoy has one goal in 22 games, and it matters about as much as you'd think, which is not very. Boston's No. 1 defenseman is playing 24:35 a night, and at five on five the Bruins take 59% of the expected goals with him on the ice, 9.7 points better than without him. On a team that has spent November losing more than it wins, that's the part holding up.\n\nThe points have dried up lately: five assists and no goals over his last ten games, below the seven we'd expect. His shooting is at 3% against a career-level range around 7%, and the Bruins have scored about 4 fewer goals than the chances deserve with him out there. That's luck running against him, not decline.\n\nLast season gives the bigger picture. Evolving-Hockey had him worth 1.8 wins, 30th among 215 defensemen, driving play at the 88th percentile against 95th-percentile competition, and Corey Sznajder's All Three Zones tracking had him as an above-average setup man from the back end.\n\nWhat to watch: the assists catching up with the play. Our projection still puts him around 57 points.",
+ "text": "Charlie McAvoy has one goal in 23 games, and that number tells you almost nothing about how he's playing. He's logging 24.5 minutes a night, Boston takes 57.9% of the expected goals at five on five with him on the ice, and the Bruins are almost nine points better in that share with him than without him. Evolving-Hockey had him driving play last season against 95th-percentile competition, and nothing this year says that has changed.\n\nThe points just haven't followed. Boston has scored 5.3 fewer goals than its chances deserve with McAvoy on, and he's shooting 2.9% against a normal range around 7%. His 1.6 points per 60 sits at the bottom of our range for him, and swings like that usually come back.\n\nHe's also missed time, playing 23 of the team's games. What to watch: the power play, where six of his 15 points have come, and whether the five-on-five goals start matching the chances. When they do, his line will look like McAvoy again.",
+ "headline": "McAvoy is driving play without the points",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-08T12:46:58Z",
- "gp": 22
+ "written": "2026-12-10T22:50:41Z",
+ "gp": 23
 }
