@@ -1,0 +1,12 @@
+{
+ "text": "Michael Russo of The Athletic summed up Tuesday in Minnesota neatly: the NHL's four leading scorers were on the ice, the Oilers won 5-1, and Kirill Kaprizov, Joel Eriksson Ek and Matt Boldy combined for zero shots on goal. It ended a three-game winning streak. Minnesota has 48 points, a 99% playoff chance in our simulations and a +36 goal difference on +22.8 expected.\n\nThat top line is still the engine. Kaprizov and Quinn Hughes both reached 13-game point streaks in recent weeks, and our numbers give Kaprizov a 44% chance to score and 80% for a point tonight, the highest scoring chance in this game. All three forwards on the line carry a \"due to cool\" flag, meaning their goals have run ahead of their chances. Hughes has been in the headlines for more than points: Yahoo Sports reported he talked about a personal struggle ahead of his return. Danila Yurov, Yakov Trenin and Olli Maatta are out.\n\nThen there is Jesper Wallstedt, who scored the second goalie goal in franchise history, prompting a Hockey Wilderness headline saying he is already threatening Martin Brodeur's all-time record for goalie goals. His day job has been excellent overall (.911, 12.8 goals saved above expected) but rough lately: .856 and 5.4 goals worse than expected over his last five starts.\n\nColumbus has won four straight, finishing a perfect road trip with a shootout win in Tampa, but the chances don't back it: 42% of the expected goals in the streak, with goaltending saving 7.5 goals above expected. Cam Talbot is .906 and 9.4 above expected this season after -13.7 last year. Valeri Nichushkin scored twice in Nashville, and Zach Werenski's name keeps turning up in trade pieces. Our numbers have Minnesota at 3.16 expected goals to Columbus's 2.75, and Bobby Brink is our Sleeper at 18% to score.",
+ "headline": "Wild regroup after Edmonton as Columbus rides four straight",
+ "goalies": [
+  8482661,
+  8475660
+ ],
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-10T12:51:12Z"
+}

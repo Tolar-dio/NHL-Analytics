@@ -1,8 +1,9 @@
 {
- "text": "Brayden Point has gone eleven games without a goal, and the reasons are split about evenly between him and the puck. He has six assists in his last ten but nothing of his own, on 3.1 expected goals from his shots against the 3.4 we'd expect, so the chances have thinned a little and the ones he gets aren't going in. He's shooting 9.8% this season, well under his usual range.\n\nThe bigger picture is better than the drought. Point has 20 points in 25 games and Tampa takes 59% of the five-on-five expected goals (the quality of chances) with him on the ice. He's still one of the fastest skaters in the league (97th percentile in top speed by NHL EDGE), and Corey Sznajder's All Three Zones tracking last season had him carrying the puck in on 67% of his entries and setting up shots at an 86th-percentile rate.\n\nHis minutes have bounced around, down 1:46 a night over the last ten, though Brandon Hagel's injury has opened room higher in the lineup. With five goals on 9.4 expected, he's the kind of player we'd expect to start scoring in bunches once one goes in.",
+ "text": "Brayden Point has not scored in twelve games. For a two-time Cup winner with 324 career goals before this season, that reads like a crisis. Our numbers say it mostly isn't.\n\nHe has 5 goals on 9.85 expected this season (expected goals measure chance quality), shooting 9.3% against a talent range of 10.7 to 15.2%. Over his last ten games his own shots added up to 3.3 expected goals, against 3.4 usual. The Lightning get 58.6% of the 5v5 expected goals with him on, 4.6 points better than without him. NHL EDGE has his speed bursts in the 99th percentile; the legs are fine.\n\nTwo things are worth watching. His ice time is down two minutes a night over his last ten games, to 17:32, and he has four assists in that stretch. And last season's goals may have flattered him: Evolving-Hockey had his results (2.4 wins above replacement) running well ahead of his chances (0.7). The middle of our projection is still 19 goals by season's end, which needs the pucks to start going in soon.",
+ "headline": "Point's drought is the kind that ends",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-07T22:55:42+00:00",
- "gp": 25
+ "written": "2026-12-10T12:51:18Z",
+ "gp": 26
 }

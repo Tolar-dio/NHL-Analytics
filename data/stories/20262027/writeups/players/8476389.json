@@ -1,8 +1,9 @@
 {
- "text": "Vincent Trocheck scored in overtime to beat Montreal 1-0 on Monday, and that has been his month in Utah: 11 points and six goals in his last ten games, with his ice time up more than two minutes. In his first season with the Mammoth after years with the Rangers, he has 21 points in 31 games and ranks 29th in the league in our wins-added measure (how much his goals swung his team's win chances).\n\nThe underlying play backs it. Utah takes 57% of the expected goals (the quality of chances) with him on the ice, and his 9 goals on 9.6 expected is honest finishing. That's a nice turn from last season, when Evolving-Hockey had his results running well ahead of his chances.\n\nCorey Sznajder's All Three Zones tracking had 53% of his shots coming off the rush last season. He has also thrown 79 hits, which tells you he's still playing a center's grind. Our range has him around 61 points, ahead of last season's 53.",
+ "text": "Vincent Trocheck passed 900 NHL games this month, in his first season in Utah after 313 games with the Rangers. He has fit the job he has always done: 21 points in 32 games, 81 hits and a role against the other team's best (Evolving-Hockey had his competition in the 99th percentile last season).\n\nHis night against Winnipeg on Dec. 2 summed him up: a short-handed goal, then the tying goal with 49 seconds left before Utah won in a shootout. Among wins added by goals this season, he ranks 33rd of 603 skaters.\n\nWe see nothing lucky here. No flag, his own shooting is near normal (9 goals on 9.73 expected, which measure chance quality), and the Mammoth get 56.7% of the 5v5 expected goals with him on, 1.8 points better than without him. His own chance rate is up to 0.95 per 60 from 0.68 last season, and his ice time has climbed nearly two minutes a night over his last ten games, with 5 goals and 10 points. Our talent range of 1.88 to 2.54 points per 60 brackets his 2.06. A steady number for a player in a hard role.",
+ "headline": "Trocheck reached 900 games still taking the hard minutes",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-05T22:56:11Z",
- "gp": 31
+ "written": "2026-12-10T12:51:18Z",
+ "gp": 32
 }

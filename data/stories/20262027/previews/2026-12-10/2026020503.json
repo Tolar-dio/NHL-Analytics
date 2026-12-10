@@ -1,0 +1,12 @@
+{
+ "text": "Evgeni Malkin has been the most written-about Penguin of the last two weeks, and only some of it is about his five-game point streak. Elliotte Friedman expects teams to call Pittsburgh about a Malkin trade, per a Gino Hard headline, in the same week that Malkin, Sidney Crosby and Kris Letang set the NHL record for most games played by a trio. A strange pair of headlines for a team at 26 points with an 11% playoff chance in our simulations. Our numbers give Malkin a 68% chance at a point tonight, though his goals have run ahead of his chances.\n\nPittsburgh's process is better than its table. The Penguins have taken 53% of the expected goals at five on five (the quality of chances), but they have finished 6.1 goals below what those chances usually produce and their goaltending has allowed 7.0 more than expected. Arturs Silovs, projected to start, is at .874 and 6.3 goals below expected. Tuesday's 5-3 win over Chicago was a bright spot: undrafted rookie Atley Calvert scored his first two NHL goals in a three-goal first period. Egor Chinakhov and Elmer Soderblom are out.\n\nFlorida is the mirror image: +13 in goal difference on +3.7 expected, with goaltending (8.7 goals saved above expected) doing the lifting. Jacob Markstrom is .898 and 4.9 above expected in 18 games, and the headlines after a 2-1 win in Toronto were about him earning the Panthers' trust. In Montreal two nights later, Matthew Tkachuk went after Lane Hutson in a scrum, which drew Arber Xhekaj's line in The Athletic: \"Everyone knows what he's trying to do.\" Then Brady Tkachuk scored three in Tuesday's 7-3 rout of Boston. Garnet Hathaway is out.\n\nFlorida takes and draws 4.87 penalties a game, so the special teams are worth watching: the Panthers create 1.0 expected goals a game on the power play to Pittsburgh's 0.45. Our numbers have Florida at 3.66 expected goals and Pittsburgh at 3.23. Brad Marchand is one of our Sleepers, a third-liner at 27% to score. When these teams met Oct. 22, Pittsburgh won 4-0.",
+ "headline": "Malkin trade talk follows the Penguins to Florida",
+ "goalies": [
+  8481668,
+  8474593
+ ],
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-10T12:51:12Z"
+}
