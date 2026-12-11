@@ -1,9 +1,8 @@
 {
- "text": "Brandt Clarke is playing 20:03 a night at 23 and has 17 points in 27 games, 3 goals and 14 assists, with 8 on the power play. CBS Sports noted he snapped a slump this week, and the slump was mostly bad luck: the Kings have scored 7.1 fewer goals than their chances deserve with him on the ice. That usually swings back, and his points with it.\n\nThe process is strong. Los Angeles takes 57% of the expected goals at 5v5 with him out there, about ten points better than without him. Evolving-Hockey had him at 1.7 wins above replacement last season, 36th among defensemen, and his team created 0.16 more expected goals per 60 with him on (91st percentile).\n\nCorey Sznajder's All Three Zones tracking shows why: 8.1 primary shot assists per 60, 99th percentile among defensemen, and he stopped 16% of the entries aimed at him against a typical 11%. He also has 64 blocked shots, which says the defensive side has filled in. The Kings drafted him eighth overall in 2021 for the offense. They're getting a full defenseman.",
- "headline": "Clarke drives play from the Kings' blue line",
+ "text": "Brandt Clarke is two points from 100 for his career, and at 23 he is already a power-play defenseman with 17 points in 28 games, 8 of them with the man advantage. He plays 20:09 a night, up to 20:56 lately.\n\nHis goals and points match his chances, so there is no luck story, though Los Angeles has scored 3.9 fewer goals than expected with him on the ice. The Kings take 57% of the expected goals at five on five when he plays, and that has been true for a while: Evolving-Hockey had his team creating more with him out there than 91% of defensemen last season, and ranked him 36th of 215 in wins above replacement.\n\nCorey Sznajder's All Three Zones tracking makes the case for him as a passer: 8.1 primary shot assists per 60, 99th percentile among defensemen, and he stopped 16% of the zone entries aimed at him (typical is 11%). His last ten games (4 points, no goals) sit below what we'd expect. Our projection has him around 46 points.",
+ "gp": 28,
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-09T12:50:05Z",
- "gp": 27
+ "written": "2026-12-11T22:55:54Z"
 }

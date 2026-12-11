@@ -1,9 +1,8 @@
 {
- "text": "Erik Haula is with his eighth NHL team at 35, a seventh-round pick from 2009 who has kept finding work. With the Kings he has 5 goals and 12 points in 27 games, plays 15:34 a night and has 59 hits. He had a part in the home-and-home sweep of Anaheim on Nov. 27 and 28, and he played for Finland at the Olympics in February (6 points in 6 games).\n\nHis scoring is right where his chances put it (5 goals on 5.2 expected), so there's no luck story here either way. The problem is the minutes: Los Angeles gets only 42% of the expected goals at 5v5 with him on the ice, about ten points worse than without him. That's partly the job of a checking forward, and partly a warning.\n\nEvolving-Hockey had him around replacement level last season with penalties costing 3.6 goals and opponents getting 0.14 more expected goals per 60 with him on. For a veteran in a depth role, the job is to break even. Right now his line is losing its minutes, and that's the thing to watch as the Kings keep stacking wins.",
- "headline": "Haula is a veteran in a hard role for the Kings",
+ "text": "Erik Haula joined the Kings this season on his ninth NHL stop, carrying an Olympic bronze from Finland's run in February, and has filled a depth role: 12 points in 28 games at 15:33 a night. His finishing is right on his chances (5 goals on 5.4 expected), and his last ten games (5 points) are a little ahead of what we'd expect.\n\nThe worry is at the other end. Los Angeles takes only 43% of the expected goals at five on five with him on the ice, nearly 10 points below the team without him. It fits last season, when Evolving-Hockey had opponents getting 0.14 more expected goals per 60 with him on the ice (bottom 12% of forwards) and penalties costing him 3.6 goals.\n\nAt 35, he gives a contending lineup experience and a heavy shot. He also gives up chances. Our projection has him around 37 points.",
+ "gp": 28,
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-09T12:50:05Z",
- "gp": 27
+ "written": "2026-12-11T22:55:54Z"
 }

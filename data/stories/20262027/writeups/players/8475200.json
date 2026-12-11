@@ -1,9 +1,8 @@
 {
- "text": "Dmitry Orlov is 35, on his fourth NHL team, and doing exactly what a rebuilding San Jose needs from a veteran: moving the puck. He has 19 points in 34 games, and 10 of them have come on the power play. He opened his last ten with three assists against Seattle and has added two more since.\n\nOur numbers think the scoring rate is running ahead of him. His points per 60 sit above our talent range, and the Sharks have only 45.8% of the five on five expected goals, the quality of chances, with him on the ice, even though they hold the puck about half the time. He is a passer more than a shooter (2.13 expected goals all year), and the closest comparison in our style match is Kris Letang.\n\nHe still does one old-school thing well. Corey Sznajder's All Three Zones tracking had him stopping 15% of entries aimed at him last season, against a typical 11%. A Stanley Cup winner with Washington in 2017-18, he is the steady voice on a young blue line. Watch whether the even-strength results catch up to the power play.",
- "headline": "Orlov runs the Sharks' power play",
+ "text": "Dmitry Orlov is 35 and having a productive power-play season in San Jose: 20 points in 35 games, 11 of them with the man advantage, already more than half of last season's 37. His 1.94 points per 60 is well above a typical defenseman.\n\nHis last ten games have cooled, 3 assists against about 5 we'd expect, and the Sharks take only 46% of the expected goals at five on five with him on the ice. Evolving-Hockey put most of his value last season on the power play (+4.8 goals), with little at even strength (0.2 wins above replacement overall).\n\nThere is still a defensive skill in the file. Corey Sznajder's All Three Zones tracking had him stopping 15% of the entries aimed at him last season (typical is 11%), so opponents often dump it in on his side. A Cup winner with Washington in 2018, he is now the veteran next to a very young group. Our projection has him around 41 points.",
+ "gp": 35,
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-09T12:48:39Z",
- "gp": 34
+ "written": "2026-12-11T22:55:54Z"
 }

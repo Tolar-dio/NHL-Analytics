@@ -1,9 +1,8 @@
 {
- "text": "Mikey Anderson has become the Kings' heavy-minutes defender over the last few weeks. His ice time is up more than four minutes a night over his last ten games, to 22:27, including 26:11 against Anaheim on Nov. 28 and 25:18 against Vegas three nights later. A fourth-round pick in 2017 out of Minnesota-Duluth, he has spent all 452 of his NHL games in Los Angeles.\n\nHe is not there for offense, and the numbers say so plainly: 2 goals and 5 points in 27 games, 1.04 expected goals all season, and a scoring rate near the bottom of what our range expects. Some of that is luck. The Kings have scored 5.5 fewer goals than their chances deserved with him on the ice.\n\nThe defensive results are the real question. Los Angeles has 47.6% of the five on five expected goals, the quality of chances, with him on, about 3.9 points worse than without him. Last season Evolving-Hockey rated him 0.7 wins above replacement, most of it from even-strength defense, plus 2.1 goals from drawing more penalties than he takes. Watch whether the extra minutes come with better results.",
- "headline": "Anderson's minutes are climbing fast",
+ "text": "Mikey Anderson's ice time is up nearly four minutes a night over his last ten games, to 22:19, while Erik Gustafsson has been out. That is the story of his season: he has 5 points in 28 games, one in his last ten, and he matters for the minutes he soaks up, not the offense.\n\nThe numbers say he is doing that job adequately. Los Angeles takes 49% of the expected goals at five on five with him on the ice, slightly below the team without him, and the Kings have scored 4.1 fewer goals than expected while he plays. Evolving-Hockey had him 88th among 215 defensemen last season, with most of his value from defense and 2.1 goals from drawing more penalties than he took.\n\nA fourth-round pick from Minnesota-Duluth who has played all 453 of his NHL games for the Kings, he is the kind of shot-blocking defenseman coaches trust when the lineup thins out. Our projection has him around 20 points.",
+ "gp": 28,
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-09T12:48:39Z",
- "gp": 27
+ "written": "2026-12-11T22:55:54Z"
 }

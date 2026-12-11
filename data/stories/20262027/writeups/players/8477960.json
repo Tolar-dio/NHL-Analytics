@@ -1,9 +1,8 @@
 {
- "text": "Adrian Kempe's season reads like a slump if you only look at the goal column: 8 goals and 19 points in 26 games. The chances say something else. He has 12.1 expected goals, so the quality of his looks says he should have about four more, and Los Angeles has scored 5.0 fewer goals than expected with him on the ice too. Shooting 10.5% against a league rate around 13% is the kind of thing that corrects.\n\nThere are signs it's starting. He carried a five-game point streak into this week (2 goals, 3 assists), and he scored the only goal of the shootout as the Kings beat Vegas 4-3 on Dec. 1, part of a winning run that has steadied their season. The Kings take 57% of the expected goals at 5v5 when he plays.\n\nThe worry is the other half of his game. Evolving-Hockey had opponents getting 0.18 more expected goals per 60 with him on the ice last season (bottom 5% of forwards) and his penalties costing 3.2 goals. When the shooting comes back, that's the part that decides how good his season looks.",
- "headline": "Kempe is getting the looks, not the goals",
+ "text": "Adrian Kempe has been unlucky in front of the net all season. He has 8 goals on 12.5 expected (the quality of his chances), shooting 10% against a career that says better, and that gap is most of why a 36-goal scorer from last season sits at 20 points in 27 games.\n\nHe is producing again lately, with a six-game point streak (2 goals, 4 assists), and the Kings take 58% of the expected goals at five on five with him on the ice. San Jose has been a favourite target: nine points in six games against the Sharks.\n\nThe concern is the other end. Evolving-Hockey had opponents getting 0.18 more expected goals per 60 with him on the ice last season, bottom 5% among forwards, and penalties cost him 3.2 goals. That kept his value modest (0.5 wins above replacement) despite the goals. Our projection has him around 28 goals, which needs the finishing to come back to normal. We'd expect it to.",
+ "gp": 27,
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-09T12:50:05Z",
- "gp": 26
+ "written": "2026-12-11T22:55:54Z"
 }

@@ -1,9 +1,8 @@
 {
- "text": "Nick Seeler's week was defined by a moment on the bench. Early this week he and Matvei Michkov had a heated exchange that the Hockey News, NBC Sports Philadelphia and Broad Street Hockey all covered, with Danny Briere weighing in. Michkov's take, as Daily Faceoff headlined it: \"When guys are emotional, this is good.\" Seeler, 33, has been the Flyers' blue-collar veteran for 370 games.\n\nOn the ice he is having a busier offensive season than usual: six assists in 22 games, after 10 points in 80 games last year. Our numbers say that pace runs ahead of what he does, since he has 0.72 expected goals (the quality of his own chances) and no goals on 16 shots, and Philadelphia has scored more than its chances suggest with him out there. The defensive side is the job: 54 blocked shots in about 19 minutes a night. At five on five the Flyers have taken 43% of the expected goals with him on, about the same as without him. He played 21.6 minutes in Saturday's win over Columbus, his most in the last ten games.",
- "headline": "Nick Seeler, the bench spat and the steady minutes",
+ "text": "Nick Seeler's ice time has dropped hard lately: 14:20 a night over his last ten games, more than four minutes below his season average. For a defenseman whose value lives in his own end, that tells you where he sits in Philadelphia's depth chart right now.\n\nHe has 8 assists and no goals in 33 games, already close to last season's 10 points. The Flyers take 46% of the expected goals at five on five with him on the ice, about the same as without him.\n\nThe case for him is the defensive detail. Corey Sznajder's All Three Zones tracking had 62% of his exits leaving the zone with the puck last season, a strong rate for a shot-blocking defenseman, and Evolving-Hockey noted his team's goals fell well short of its chances with him out there (0.9 expected wins against -0.7 actual). At 33, after more than 380 games with the Flyers, he is a third-pair veteran whose minutes depend on who is healthy. Our projection has him around 16 points.",
+ "gp": 33,
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-11-15T22:55:45Z",
- "gp": 22
+ "written": "2026-12-11T22:55:54Z"
 }

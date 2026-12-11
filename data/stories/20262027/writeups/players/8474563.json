@@ -1,9 +1,8 @@
 {
- "text": "Drew Doughty has played 1,305 NHL games, every one in a Kings sweater, and at 37 he is still the man Los Angeles leans on. Over his last ten games he has averaged 23:29, more than two minutes above his season norm, and he topped 26 minutes against Vegas on Dec. 1. Two Stanley Cups, a Norris in 2015-16, and this is the final season of the eight-year deal he signed in 2018.\n\nThe scoring is what you would expect from a defenseman who barely shoots anymore: one goal, 11 points in 26 games, and 1.38 expected goals all season. His points pace is a touch above our talent range, helped by teammates finishing well with him on the ice.\n\nThe five on five picture is the honest part. The Kings get only 47% of the expected goals, the quality of chances, with him out there, about 5 points worse than without him. Evolving-Hockey still rated his defense well last season (opponents got 0.16 fewer expected goals per 60, 88th percentile), and Corey Sznajder's All Three Zones tracking had him stopping 14% of entries at his line. The question is whether that version is still in there.",
- "headline": "Doughty, still the Kings' minutes machine",
+ "text": "Drew Doughty is 37, has played all 1,306 of his NHL games for the Kings, and still plays 22:13 a night, up to 23:22 over his last ten. That last part tells you what Los Angeles thinks of him. He has 11 points in 27 games with one goal.\n\nThe scoring is where you would expect at this stage (his rate sits right on the league's typical defenseman), and his value has moved to the other end. Evolving-Hockey had opponents getting 0.16 fewer expected goals per 60 with him on the ice last season (88th percentile), and Corey Sznajder's All Three Zones tracking had him stopping 14% of zone entries and moving the puck out with control 57% of the time.\n\nThis season's on-ice numbers are less flattering: the Kings take 48% of the expected goals at five on five with him on the ice, about four points below their mark without him. Two Cups and a Norris give him plenty of credit in Los Angeles. The question for the spring is how many of those minutes a contender should give him.",
+ "gp": 27,
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-09T12:48:39Z",
- "gp": 26
+ "written": "2026-12-11T22:55:54Z"
 }

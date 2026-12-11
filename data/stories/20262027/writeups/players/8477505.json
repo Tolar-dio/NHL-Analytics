@@ -1,9 +1,8 @@
 {
- "text": "Alexander Wennberg has nine points in his last ten games, four goals and five assists, including a power-play goal against New Jersey and a three-point night in the 10-3 loss to the Rangers. For a player whose season had started slowly, that's a real turn: he has 12 points in 22 games overall.\n\nThe underlying numbers say there's more to come. He has 4 goals on 6.6 expected, and San Jose has scored 5.5 fewer goals than expected with him on the ice. Both of those tend to swing back.\n\nHis role is changing, though. Max Miller of Sharks Hockey Digest noted that Michael Misa played 18:49 to Wennberg's 16:25 in a recent game, with Misa's deployment becoming more regular. That's the direction a rebuild should go, and Wennberg's value is in making it easier. Evolving-Hockey had him at 0.7 wins above replacement last season, nearly all of it from defense (85th percentile at taking chances away), with offense in the bottom 2% of forwards. Corey Sznajder's All Three Zones tracking shows his signature: 22% of his setups come from behind the net, almost three times the typical forward.",
- "headline": "Wennberg is having his best stretch while the kids rise",
+ "text": "Alexander Wennberg is finally getting goals to match his work. He scored on the power play and set up another in Tuesday's comeback overtime win over Seattle, and he has 4 goals and 9 points in his last ten games, after a season in which almost nothing went in.\n\nHe still sits at 4 goals on 7.1 expected (the quality of his chances), and San Jose has scored 8.5 fewer goals than expected with him on the ice. Both gaps usually close, and the recent run suggests that has started.\n\nHe is a defensive center first. Evolving-Hockey had opponents getting 0.11 fewer expected goals per 60 with him on the ice last season (85th percentile among forwards), and he drew more penalties than he took. Corey Sznajder's All Three Zones tracking adds a signature: 22% of his setups came from behind the net, against 8% for a typical forward. On a team full of young scorers, he is the one making the hard plays in the less glamorous spots.",
+ "gp": 23,
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-09T12:50:05Z",
- "gp": 22
+ "written": "2026-12-11T22:55:54Z"
 }

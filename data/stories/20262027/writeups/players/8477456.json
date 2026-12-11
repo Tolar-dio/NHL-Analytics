@@ -1,9 +1,8 @@
 {
- "text": "J.T. Compher has been one of the few Red Wings scoring lately, which tells you something about the last month in Detroit. He has three goals in his last ten games, all in November, while the team lost seven of ten. A Stanley Cup winner with Colorado in 2021-22, he has missed time this season, playing 22 games, and has 5 goals and 9 points.\n\nHis own finishing is running hot: five goals on 2.8 expected goals, the quality of his chances, and a 17.2% shooting rate against a range nearer 13%. The bigger luck number points the other way. Detroit has scored 5.5 fewer goals than its chances deserved with him on the ice, which has cost him assists.\n\nThe concern is the chances themselves. The Red Wings get only 43.8% of the five on five expected goals with him out there, 6.6 points worse than without him. Corey Sznajder's All Three Zones tracking had him carrying the puck in on 54% of his entries last season, a good habit. Watch whether that tilt improves before the goals cool off.",
- "headline": "Compher's goals are outrunning a rough Detroit stretch",
+ "text": "J.T. Compher has played 23 games for the Red Wings and his own scoring is fine: 5 goals on 3.0 expected (the quality of his chances), 10 points, including a power-play goal against Tampa Bay last weekend. The problem is everything around him.\n\nDetroit has scored 6.1 fewer goals than its chances deserve with him on the ice, and takes only 45% of the expected goals at five on five when he plays. That first number usually swings back. The second is closer to his role: he plays 15:34 a night in a checking job, and the profile matches players whose teams give up chances with them out there.\n\nCorey Sznajder's All Three Zones tracking had him carrying the puck in on 54% of his entries and taking 53% of his shots off the rush. He won the Cup with Colorado in 2022, and Evolving-Hockey had him near replacement level last season (0.3 wins), a fair summary of a useful but limited middle-six piece. Our projection has him around 31 points.",
+ "gp": 23,
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-09T12:48:39Z",
- "gp": 22
+ "written": "2026-12-11T22:55:54Z"
 }

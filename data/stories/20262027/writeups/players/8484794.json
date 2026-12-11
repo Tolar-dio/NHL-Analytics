@@ -1,9 +1,8 @@
 {
- "text": "Michael Brandsegg-Nygård has thrown 139 hits in 29 games, and that is how a 21-year-old from Oslo earns a regular job in Detroit. The 2024 first-round pick (15th overall) had one point in 14 NHL games last season; he has 12 this season, a 0.41 points-a-game pace that is already a bit ahead of the median for forwards picked in his range in their first full year.\n\nThe goals have lagged the chances. He has four on 8.33 expected goals, the quality of his looks, and his 1.15 expected goals per 60 is a genuinely good rate for a third-line winger. Shooting 8.3% with a 95.7 mph shot (98th percentile) is the kind of number that tends to move up. Detroit also has 52.2% of the five on five expected goals with him on the ice.\n\nThe last ten games have been quieter, two points and nearly two fewer minutes a night, while the Red Wings lost seven of ten. The thing to watch is whether the minutes come back, because the shots are already there.",
- "headline": "Brandsegg-Nygård hits everything, scores less than he should",
+ "text": "Michael Brandsegg-Nygård is in his first full NHL season at 21, the 15th pick in 2024, and the first months have been a lesson in how chances don't always become goals. He has 4 goals on 8.6 expected (the quality of his chances), shooting 8%, with 13 points in 30 games while playing about 15 minutes a night.\n\nThe part that should encourage Detroit: his line has been good. The Red Wings take 53% of the expected goals at five on five with him on the ice, and they have even scored more than expected while he plays. His own finishing is where the bad luck sits, and that usually turns.\n\nHis ice time has slipped to 14 minutes over the last ten (3 points). In last season's small sample, Evolving-Hockey had opponents getting fewer chances with him out there (87th percentile), and Corey Sznajder's All Three Zones tracking had him getting dangerous cross-slot passes. Forwards picked 10th to 20th have a median of 0.35 points a game in their first full season; he is above that so far. Our projection has him around 13 goals.",
+ "gp": 30,
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-09T12:48:39Z",
- "gp": 29
+ "written": "2026-12-11T22:55:54Z"
 }

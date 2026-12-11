@@ -1,9 +1,8 @@
 {
- "text": "Viktor Arvidsson is on his fifth NHL team at 33, and Detroit is getting what he always brings: a small forward who lives at the net. He has 9 goals and 20 points in 29 games, 10 of those points on the power play, and 82 shots.\n\nThe goals are behind the chances. He has 12.3 expected goals (the quality of his looks) and nine to show for it, shooting 11%. Goals tend to follow chances, so the finishing should come. The harder part is the team around him: the Red Wings get only 46% of the expected goals at 5v5 with him on the ice, and his ice time has slipped about two minutes over his last ten games, in which he had five points as Detroit lost four straight through Dec. 5.\n\nCorey Sznajder's All Three Zones tracking explains the appeal. Last season he had 9.2 scoring chances per 60 from the home-plate area in front of the net, 99th percentile among forwards, and he carried the puck in on 58% of his entries. Evolving-Hockey had him at 2.1 wins above replacement, 47th among forwards. Not bad for a fourth-round pick.",
- "headline": "Arvidsson keeps getting to the net",
+ "text": "Viktor Arvidsson is getting the chances and not the goals in his first season in Detroit. He has 9 goals on 12.4 expected (the quality of his chances), and the Red Wings have scored 5.3 fewer goals than expected with him on the ice, which is how a 33-year-old with 219 career goals ends up at 20 points in 30 games.\n\nThe worrying part is the last ten: 5 points, his ice time down to 16:15 from 17:47 on the season. At five on five Detroit takes only 45% of the expected goals when he plays, so it is not all bad bounces.\n\nWhat hasn't changed is where he goes. Corey Sznajder's All Three Zones tracking had him at 9.2 scoring chances per 60 from the home plate in front of the net last season, 99th percentile among forwards, and he carried the puck in on 58% of his entries. Evolving-Hockey had him 47th among 401 forwards in wins above replacement. Players who live in that part of the ice usually get paid back. Our projection still has him near 27 goals.",
+ "gp": 30,
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-09T12:50:05Z",
- "gp": 29
+ "written": "2026-12-11T22:55:54Z"
 }

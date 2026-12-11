@@ -1,9 +1,8 @@
 {
- "text": "Quinton Byfield has a bigger job this season and a smaller point total. He is on the ice for 82% of the Kings' power-play time, up from 44%, and his own chances are up to 1.13 expected goals per 60 from 0.82. Yet he has 11 points in 25 games, 0.44 a game against 0.62 last season.\n\nThe gap is mostly luck, and it should close. He has 7 goals on 9.2 expected goals, and Los Angeles has scored 9.6 fewer goals than its chances deserve with him on the ice. On-ice luck like that tends to swing back into assists.\n\nHe drives play when it's working. Evolving-Hockey had him at 1.8 wins above replacement last season, with his team creating 0.19 more expected goals per 60 with him on (90th percentile among forwards), and he drew more penalties than he took. Corey Sznajder's All Three Zones tracking had him leaving the zone with possession on 62% of his exits. His power-play goal against Vegas on Dec. 1 is the template for what the new role is supposed to bring.",
- "headline": "Byfield's bigger role hasn't shown up in points yet",
+ "text": "Quinton Byfield's role has grown faster than his point total. He is on the ice for 82% of the Kings' power-play chances, up from 44%, and his own chances have jumped to 1.12 expected goals per 60 from 0.82. That's why he shows up as a breakout even though his 14 points in 26 games are a step below last season's pace.\n\nThe gap is mostly luck. Los Angeles has scored 8.5 fewer goals than its chances deserve with him on the ice, while taking 55% of the expected goals at five on five. His own finishing is normal (9 goals on 9.6 expected). Those on-ice numbers usually swing back, and his last ten games (7 points) are already a little ahead of what we'd expect.\n\nEvolving-Hockey liked him more than his box score last season: 1.8 wins above replacement, with his team creating more with him on the ice than 90% of forwards. Corey Sznajder's All Three Zones tracking had 62% of his exits leaving the zone with the puck. Watch him on the power play.",
+ "gp": 26,
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-09T12:50:05Z",
- "gp": 25
+ "written": "2026-12-11T22:55:54Z"
 }
