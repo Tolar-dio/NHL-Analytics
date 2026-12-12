@@ -1,8 +1,8 @@
 {
- "text": "Jordan Eberle is 36, the Kraken's captain, and still doing the thing he has done for 16 seasons: scoring when the puck finds him. He reached 800 career points on Dec. 1 against Dallas, then scored again two nights later in the rematch. He has 10 goals in 28 games and five in his last 10.\n\nOur numbers say he has earned most of it. His 10 goals come from 9.0 expected, so the finishing is only slightly hot, and half his 19 points have come on the power play, which is where a veteran with his hands earns his ice time now. The harder part is five on five: Seattle takes 41% of the expected goals (the quality of chances) with him on the ice, four points worse than when he sits. He is not the one driving play anymore, and nobody should expect him to.\n\nThe comparison our model draws is interesting: he plays most like Igor Chernyshov, a Sharks rookie, and Jason Zucker. Our range has him finishing with 20 to 32 goals, which would be a fine season for anyone, never mind someone in his 17th year.",
+ "text": "Jordan Eberle is 36, 1,140 games into a career that started in Edmonton in 2010, and he's still producing like a top-six winger: 10 goals and 20 points in 30 games for Seattle, 11 of them on the power play. His 2.41 points per 60 sits above the league rate, and the finishing (17.5% shooting) is a touch hot but not wildly so; his own expected goals say ten is about right.\n\nThe worry is what happens at five on five. The Kraken get only about 40% of the expected goals with him on the ice, and they're worse with him than without. That's a lot of defending for a winger whose value lives in the offensive zone, and it means his points lean on the power play staying sharp.\n\nHe has four goals in his last ten games, mostly from the doorstep, which is still where he does his work. The skating numbers show the age (his top speed ranks in the 26th percentile), but the hands haven't left. Watch the even-strength share: if it climbs toward even, this is a fine veteran season. If not, it's a power-play specialist season.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-08T22:51:35Z",
- "gp": 28
+ "written": "2026-12-12T12:46:44Z",
+ "gp": 30
 }

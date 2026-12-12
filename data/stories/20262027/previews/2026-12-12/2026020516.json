@@ -1,0 +1,12 @@
+{
+ "text": "Every Penguins game now comes with a question hanging over it: how many more of these will Sidney Crosby, Evgeni Malkin and Kris Letang play together? The three just set the NHL record for games skated together by a trio, and in the same weeks the headlines have filled with trade speculation about Malkin (with a Jan. 15 date and Florida ties in the rumors), Erik Karlsson (a possible Ottawa reunion) and, more quietly, Crosby himself. None of that is a done deal, and we won't treat it like one. But a team with 26 points and a 7% chance at the playoffs by our simulations is a team the league is watching for reasons beyond the score.\n\nThe frustrating part for Pittsburgh is that the play has been fine. The Penguins have taken half of the expected goals (the quality of chances each side creates) and still sit at -17 in goal difference, because they have finished 8.7 goals below what their chances usually produce and their goaltending has allowed 6.3 more than expected. Sergei Murashov (-3.4) starts tonight. Malkin, still producing at 40, has moved up beside Ben Kindel and Tommy Novak with Egor Chinakhov out. Declan Carlile returns to Tampa for the first time since leaving the Lightning.\n\nTampa Bay's problem is bodies. Nikita Kucherov (33 points in 26 games), Brandon Hagel and Anthony Cirelli are all out, with Kucherov and Hagel listed for a possible return Sunday. Gage Goncalves has gone from 13 minutes a night to 19 and onto the first power-play unit, and Brayden Point is playing far more. The Lightning are winless in three and outscored 12-3, but they had half the chances in those games; that is mostly bad luck, not collapse.\n\nTwo scorers are owed. Jake Guentzel, facing his old team, has no goals in five games on 2.6 expected, and Point has none in 13 on 4.2 expected. Andrei Vasilevskiy (+3.2 saved above expected) is in goal for Tampa.",
+ "headline": "Penguins play on while the trade talk gets louder",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-12T12:47:05Z",
+ "goalies": [
+  8483703,
+  8476883
+ ]
+}

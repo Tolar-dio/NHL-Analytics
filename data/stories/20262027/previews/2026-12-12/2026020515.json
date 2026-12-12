@@ -1,0 +1,12 @@
+{
+ "text": "Here are two teams whose records are telling opposite fibs. The Blue Jackets have won five straight, outscoring teams 20-12, yet they got only 41% of the expected goals (the quality of chances each side creates) in those games. The Canadiens are winless in three while taking 56% of them. One team has been bailed out, the other has been robbed, and tonight they meet in Columbus.\n\nColumbus' bailout has a name: Cam Talbot. He is at +9.4 goals saved above expected this season and +3.5 over his last five starts, and the goaltending saved 7.7 goals above expected across the streak. Boone Jenner has scored in three straight and five of his last six, already up to 14 goals after scoring 13 in 67 games last season. Mathieu Olivier is one goal from 50 for his career and has gone nine games without one on 2.8 expected goals. Around all of it hums the Zach Werenski trade chatter, with outlets urging Carolina and Toronto to chase him, and Rick Bowness, back behind the bench for another season, trying to keep a .500 team pointed at the race.\n\nMontreal's season has a different weight on it. Dylan Larkin arrived from Detroit in a November blockbuster and has his first goal as a Canadien, but the team around him is thin: Ivan Demidov, Kaiden Guhle and Chris Kreider are all out, and Alexandre Texier and Juraj Slafkovsky are filling Demidov's spots. Cole Caufield has gone 14 games without a goal on 3.9 expected goals, the kind of drought that gets written about every day in Montreal, and it has been. Lane Hutson plays his 200th game.\n\nThe worry for the Canadiens is in net. Jakub Dobes starts over Jacob Fowler, who has 21 of 33 starts, and Dobes sits at -5.7 goals saved above expected after a strong +17.3 last season. Montreal also takes 4.7 penalties a game. Our sleeper is Oliver Kapanen, a fourth-liner whose shots have been more dangerous than nearly anyone's in a depth role: we have him at 17% to score.",
+ "headline": "A lucky streak in Columbus, an unlucky slide in Montreal",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-12T12:46:49Z",
+ "goalies": [
+  8482487,
+  8475660
+ ]
+}

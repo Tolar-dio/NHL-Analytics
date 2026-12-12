@@ -1,9 +1,8 @@
 {
- "text": "Miro Heiskanen plays 25:35 a night and has 20 points in 24 games, including 7 goals. NHL.com called him the straw that stirs the Stars' drink, and the numbers agree: Dallas takes 58% of the expected goals at 5v5 with him on the ice, nine points better than without him. His best night came against Utah on Nov. 28, a goal and four assists.\n\nThe goals are the part to treat carefully. Seven goals on 2.9 expected goals means he is shooting 17%, against 6% last season, and our form check calls his hot run only partly earned. Defensemen almost never sustain that. The playmaking and the minutes are what's real.\n\nEvolving-Hockey had him at 2.7 wins above replacement last season, 12th among defensemen, while noting his results then also ran ahead of his chances. Corey Sznajder's All Three Zones tracking adds the habit to watch: he shoots a lot (89th percentile in attempts) but fewer come from the slot than the volume suggests. If the goals slow down, the question is whether he starts getting inside more or the assists carry the load.",
- "headline": "Heiskanen is scoring like never before",
+ "text": "Miro Heiskanen is playing more than 25 minutes a night and the Stars are winning those minutes comfortably. At 5v5 Dallas gets 58% of the expected goals with him on the ice, ten points better than without him. That is the part of his season that is very much real, and it's what Evolving-Hockey saw last year too: 12th among defensemen in wins above replacement.\n\nThe scoring is a bit louder than the process. Seven goals already, on 2.9 expected, and he's shooting 16% after 6% last season. His team has also scored 4.6 more goals than expected with him on the ice. Both of those will settle. Over his last ten games he has nine points, roughly what we'd expect, but the finishing is doing more of the work than new chances.\n\nWhat we like: the five-point night against Utah, goals that have mattered (by our win probability they've added about a win more than his chances would explain), and the speed, 95th percentile. Watch the shooting cool and the points move back toward assists. The minutes and the control shouldn't move.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-09T12:50:05Z",
- "gp": 24
+ "written": "2026-12-12T12:46:55Z",
+ "gp": 25
 }
