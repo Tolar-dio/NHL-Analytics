@@ -1,9 +1,8 @@
 {
- "text": "Thomas Harley plays 25:04 a night for Dallas and has 17 points in 29 games, 3 goals and 14 assists, with 63 blocked shots. After 36 points in 70 games last season, the pace is up, and he played for Canada at the Olympics in February.\n\nNothing in his numbers this season looks lucky. He has 3 goals on 4.0 expected, and the Stars' on-ice goals with him are close to what the chances deserve. Dallas takes 53% of the expected goals at 5v5 when he plays, about three points better than without him.\n\nThe question mark is the defensive side. Evolving-Hockey had him around replacement level in 2025-26, with opponents getting 0.13 more expected goals per 60 with him on the ice, bottom 10% of defensemen. Corey Sznajder's All Three Zones tracking of nine games this season shows nothing far from the typical defenseman, a small sample. His job is to win his own minutes, and so far the share says he is.",
- "headline": "Harley is carrying big minutes on the Dallas blue line",
+ "text": "Thomas Harley is playing 25 minutes a night for Dallas, and the Stars are winning with him on the ice: 53% of the expected goals, our measure of chance quality, at five on five, almost four points better than without him. That's a big improvement on last season, when Evolving-Hockey had opponents creating more with him on the ice than with nearly any other defenseman.\n\nThe points have been slow. He has 17 in 30 games, and only three in his last ten against 5.3 expected. His own shooting is a little cold (three goals on 4.1 expected), and there's no on-ice luck either way, so what you see is close to what he is right now: a defenseman whose game has improved more than his scoring line shows.\n\nCorey Sznajder's All Three Zones tracking this season doesn't single out any one strength or weakness, which for a 25-year-old playing top-pair minutes is not a bad thing. His ice time has dipped about a minute and a half over the last ten games. Our range has him around 45 points.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-09T12:50:05Z",
- "gp": 29
+ "written": "2026-12-12T22:55:52Z",
+ "gp": 30
 }

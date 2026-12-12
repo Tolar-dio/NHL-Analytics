@@ -1,9 +1,8 @@
 {
- "text": "Tyler Seguin is 34, playing 15:01 a night, and has 11 points in 29 games for Dallas. After only 27 games last season, being in the lineup every night is its own small win. He came into the year with 1,016 career games and 367 goals, and a Stanley Cup from his rookie season in Boston.\n\nHis numbers carry some bad luck. He has 4 goals on 7.0 expected goals, shooting 6.5%, and Dallas has scored 8.2 fewer goals than expected with him on the ice. Goals tend to follow chances, so a better stretch is likely if the chances hold. His last ten games (five points) were right at what our numbers expected.\n\nThe concern is play. The Stars get 48% of the expected goals at 5v5 with him on, about five points worse than without him, on a team that usually wins its minutes. Corey Sznajder's All Three Zones tracking, over six games last season, had him as a setup man (82nd percentile in primary shot assists). In a smaller role, the finishing is what will make his season.",
- "headline": "Seguin is a depth player now, with unlucky numbers",
+ "text": "Tyler Seguin is back from injury and playing a smaller role in Dallas, 14:59 a night on a deep team. Before facing his hometown Maple Leafs this week he told TSN he was \"excited to see these guys tonight,\" and he scored in that game, one of two goals in his last ten.\n\nThe scoring line (five goals, 12 points in 30 games) undersells how he's played. Five goals on 7.2 expected goals, our measure of chance quality, is a shortfall, and Dallas has scored 7.2 fewer goals than its chances deserved with him on the ice. Players who keep getting looks tend to start converting them.\n\nThe five-on-five numbers are below even, 48% of the expected goals with him on, and Evolving-Hockey's read of last season is limited by injury (450 minutes). Corey Sznajder's All Three Zones tracking still had him as an 82nd-percentile setup man who gets fed the dangerous passes across the slot. At 34, after an injury-shortened year, a healthy and useful middle-six Seguin is a good outcome for the Stars. Our range has him around 16 goals.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-09T12:50:05Z",
- "gp": 29
+ "written": "2026-12-12T22:56:54Z",
+ "gp": 30
 }

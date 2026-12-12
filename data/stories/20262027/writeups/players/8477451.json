@@ -1,8 +1,8 @@
 {
- "text": "Ryan Hartman is the agitator on a Wild team that has won three straight, and his offense has gone quiet: four goals and 12 points in 32 games, one goal in his last 10. He scored off a Quinn Hughes pass against Los Angeles last week, and Joseph Woll stopped him twice in Saturday's win over the Flyers.\n\nHis four goals come from 4.5 expected, so this isn't bad luck. His chances have thinned, 1.2 expected goals over his last 10 against 1.8 his usual rate would give, and he is playing 13:24 a night, a depth role for a player who scored 34 goals a few seasons ago.\n\nThe real worry is five on five. Minnesota takes 44% of the expected goals (the quality of chances) with him on, 11 points worse than without him. Evolving-Hockey liked him last season, with the Wild creating more with him on (89th percentile) and him drawing more penalties than he takes, so this is a big fall. Our range has him finishing with 11 to 20 goals.",
+ "text": "Ryan Hartman is a depth forward on a first-place team, and this season the depth role has been hard on him. He has four goals and 14 points in 34 games on 13:31 a night, and the Wild get only 43% of the expected goals, our measure of chance quality, with him on at five on five, almost 13 points worse than when he sits.\n\nIt's a strange turn, because Evolving-Hockey had his team creating far more with him on the ice than his teammates explained last season (89th percentile among forwards), and Corey Sznajder's All Three Zones tracking had him carrying the puck in on 57% of his entries. His own shooting is about fair this year, four goals on 4.5 expected.\n\nWith Kirill Kaprizov on injured reserve, Minnesota's forwards all move up a rung, and Hartman's minutes are up about a minute a night lately. Seven points in his last ten games, ahead of the 4.5 we'd expect, is a sign of life. Our range has him around 15 goals.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-08T22:57:04Z",
- "gp": 32
+ "written": "2026-12-12T22:56:27Z",
+ "gp": 34
 }

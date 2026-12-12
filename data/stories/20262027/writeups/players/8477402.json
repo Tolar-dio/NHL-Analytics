@@ -1,9 +1,8 @@
 {
- "text": "Pavel Buchnevich returned Tuesday against Colorado after missing time (STLtoday.com and CBS Sports both had him back for that game), and the Blues will be glad of it. He's been one of their more reliable producers: 15 points in 27 games and eight in his last ten.\n\nThe numbers mostly hold up. His expected-goal rate (0.83 per 60) is right where it was last season, and his scoring pace (1.94 points per 60) is almost a copy of last year's. The goals are a touch ahead of the chances: 7 on 6.4 expected, with a 17.5% shooting rate against a likely range around 14%. And the Blues have scored 4.4 more goals than expected with him on the ice, which flatters his line.\n\nLast season wasn't kind to him by Evolving-Hockey's measure (about replacement level), and his NHL EDGE skating is in the 12th percentile for top speed, so this is a player who wins with hands and reads, not legs. Corey Sznajder's All Three Zones tracking had 19% of his setups coming from behind the net. Our projection lands him around 44 points.",
- "headline": "Buchnevich is back, and so is the steady version",
+ "text": "Pavel Buchnevich missed a couple of games with an injury early this month and came back on Dec. 8 against Colorado. He's been one of St. Louis's steadier forwards when healthy: 16 points in 28 games, and nine in his last ten games played, ahead of the 5.9 we'd expect.\n\nThe numbers say he's about what he looks like. Seven goals on 6.4 expected goals, our measure of chance quality, and the Blues are slightly better at five on five with him on (51% of the expected goals) than without. St. Louis has scored four more goals than expected with him on the ice, so the recent points run a bit hot.\n\nEvolving-Hockey had him around replacement level last season, a long way from his best years, and his minutes have slipped by about a minute a night lately. Corey Sznajder's All Three Zones tracking gives him a signature: 19% of his setups come from behind the net, more than double a typical forward. Our range has him around 18 goals and 44 points.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-10T12:51:51Z",
- "gp": 27
+ "written": "2026-12-12T22:56:27Z",
+ "gp": 28
 }
