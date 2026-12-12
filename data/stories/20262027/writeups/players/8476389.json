@@ -1,9 +1,8 @@
 {
- "text": "Vincent Trocheck passed 900 NHL games this month, in his first season in Utah after 313 games with the Rangers. He has fit the job he has always done: 21 points in 32 games, 81 hits and a role against the other team's best (Evolving-Hockey had his competition in the 99th percentile last season).\n\nHis night against Winnipeg on Dec. 2 summed him up: a short-handed goal, then the tying goal with 49 seconds left before Utah won in a shootout. Among wins added by goals this season, he ranks 33rd of 603 skaters.\n\nWe see nothing lucky here. No flag, his own shooting is near normal (9 goals on 9.73 expected, which measure chance quality), and the Mammoth get 56.7% of the 5v5 expected goals with him on, 1.8 points better than without him. His own chance rate is up to 0.95 per 60 from 0.68 last season, and his ice time has climbed nearly two minutes a night over his last ten games, with 5 goals and 10 points. Our talent range of 1.88 to 2.54 points per 60 brackets his 2.06. A steady number for a player in a hard role.",
- "headline": "Trocheck reached 900 games still taking the hard minutes",
+ "text": "Vincent Trocheck passed 900 NHL games in Utah this month, and he's settled in as the kind of veteran center a young team needs. He has 21 points in 33 games after coming over from the Rangers, including two goals and an assist in a shootout win over Winnipeg on Dec. 2, the second goal tying it with 49 seconds left.\n\nThe numbers are honest. Nine goals on 9.8 expected goals, our measure of chance quality, and no on-ice luck to speak of. Utah has 57% of the expected goals with him on at five on five, better than when he sits, and our numbers rank him 37th in the league in wins added by his goals: he scores when it matters.\n\nEvolving-Hockey's read of last season is a caution: most of his value came on the power play and his results ran ahead of his chances. This year he's earning it at even strength instead, which is the better sign at 33. Corey Sznajder's All Three Zones tracking says over half his shots come off the rush. Our range has him around 58 points.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-10T12:51:18Z",
- "gp": 32
+ "written": "2026-12-12T22:53:52Z",
+ "gp": 33
 }

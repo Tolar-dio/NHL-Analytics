@@ -1,9 +1,8 @@
 {
- "text": "The week's headlines about Brock Boeser had nothing to do with hockey: he and his wife Bella announced they are expecting their first child (Daily Hive, NDTV Sports and others). On the ice, the news has been harder for Vancouver.\n\nBoeser has 31 points in 33 games, 18 of them on the power play, but no goals in his last ten games on 3.0 expected goals (expected goals measure the quality of chances). That drought is the kind that ends: the looks are there. His season shooting is right at normal, 8 goals on 8.36 expected.\n\nThe worry is what happens at even strength. The Canucks get only 36.6% of the 5v5 expected goals with him on the ice, 4.7 points worse than without him, and the team has still scored 6.0 more goals than those chances deserve when he plays, which is propping up his assists. Evolving-Hockey had him around replacement level last season, playing with weak teammates. NHL EDGE still has his shot in the 94th percentile for speed, and our talent range has him at 1.97 to 2.64 points per 60. Watch for the goals to return before the assists cool.",
- "headline": "Boeser is setting up goals, just not scoring them",
+ "text": "Brock Boeser's week had the best news of his season off the ice: he and his wife Bella announced they're expecting their first child. On the ice, it's been harder. He hasn't scored in eleven games, on 3.1 expected goals, our measure of chance quality, and Vancouver has lost nearly all of them.\n\nThe drought is mostly bad luck. For the season he has eight goals on 8.5 expected, right where he should be, and 31 points in 34 games, 18 of them on the power play. He's still getting the puck in good spots, and goals tend to follow chances.\n\nThe harder truth is the team around him. The Canucks get 37% of the expected goals with him on at five on five, and Evolving-Hockey noted last season that he played with some of the weakest teammates in the league by impact, which drags his raw numbers down. Corey Sznajder's All Three Zones tracking says he rarely carries the puck in himself (24% of entries), so his line depends on the forecheck. With Elias Pettersson working back, Boeser's next ten games could look a lot different. Our range has him around 22 goals.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-10T12:51:18Z",
- "gp": 33
+ "written": "2026-12-12T22:53:34Z",
+ "gp": 34
 }

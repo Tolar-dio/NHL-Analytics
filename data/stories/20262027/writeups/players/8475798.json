@@ -1,9 +1,8 @@
 {
- "text": "Mikael Granlund is 34, wears the captain's letter in Anaheim and has 36 points through 31 games, 27 of them assists and 17 on the power play. He plays almost 21 minutes a night.\n\nThe question is how much of it he is driving. His own finishing is honest: 9 goals on 8.17 expected (expected goals measure the quality of his chances). The bigger number is around him: the Ducks have scored 16.2 more goals than their chances deserve with him on the ice, and at 5v5 they get only 43.8% of the expected goals when he plays. Over his last ten games he has 10 points but one goal and 1.9 expected goals of his own.\n\nHe is still a real playmaker. Evolving-Hockey had his team creating +0.19 expected goals per 60 with him on last season (90th percentile among forwards), and Corey Sznajder's All Three Zones tracking had 62% of his exits leaving the zone with the puck. Our talent range puts his scoring rate at 2.24 to 3.0 points per 60, below the 3.34 he is running now. We'd watch whether the assists hold up once the on-ice shooting cools.",
- "headline": "Granlund's assists, and the luck under them",
+ "text": "Mikael Granlund, 34, is scoring more than a point a game, 37 points in 32 games for Anaheim, mostly as a setup man: 28 assists and 17 power-play points. He's the veteran passing to the Ducks' young scorers.\n\nThe problem is how much of it is luck. Anaheim has scored 18.3 more goals than its chances deserved with him on the ice. At five on five the Ducks have only 44% of the expected goals, our measure of chance quality, with him on, and they're worse with him than without. His own shooting is honest (nine goals on 8.2 expected), but the assists depend on teammates who are shooting well above their norms, and that tends to fade.\n\nIt's already fading a little: one goal in his last ten, though the assists kept coming, with three against San Jose. Evolving-Hockey had him driving play well last season, so the even-strength numbers this year may be partly about who he plays with. Our range has him around 85 points, which would still be a fine year if the assists slow.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-10T12:51:18Z",
- "gp": 31
+ "written": "2026-12-12T22:53:08Z",
+ "gp": 32
 }

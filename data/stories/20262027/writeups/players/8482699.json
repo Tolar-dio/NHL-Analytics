@@ -1,9 +1,8 @@
 {
- "text": "Dylan Guenther scored 40 goals last season. This season he has 7 in 26 games, one in his last ten. His biggest moment lately was the shootout winner against Winnipeg on Dec. 2.\n\nOur numbers say patience. His own chance rate is 1.14 expected goals per 60 (expected goals measure chance quality), the same as his usual and close to last season's 1.18. He is shooting 10.4% against a talent range of 12.2 to 16.4%. Utah has scored 6.1 fewer goals than its chances deserve with him on the ice, which has cost him points too; that usually swings back. Corey Sznajder's All Three Zones tracking had him getting 7.2 slot chances per 60 last season, 92nd percentile.\n\nThe flag we would watch is relative: the Mammoth's share of 5v5 expected goals is 4.7 points lower with him on than off, even though they get 51.8% with him. He also missed two weeks in November. Our projection still has him at 22 to 36 goals by season's end, which tells you how much of the shortfall we think is bad luck.",
- "headline": "Guenther's chances are fine; the goals aren't there",
+ "text": "Dylan Guenther is a 40-goal scorer from last season having a quieter year, and our numbers say quieter, not worse. He has eight goals and 20 points in 27 games, after 40 goals and 73 points in 79 games last season.\n\nThe chances are still there: eight goals on 9.0 expected goals, our measure of chance quality, almost exactly what he should have. Utah has scored 4.7 fewer goals than its chances deserved with him on the ice, which has cost him assists. Corey Sznajder's All Three Zones tracking had him in the 92nd percentile among forwards for chances from the slot last season, and Evolving-Hockey had him 53rd among 401 forwards in wins above replacement.\n\nWhat's different is the deployment. He's down to 17:28 a night, and the Mammoth are worse with him on at five on five than off it. He did win the shootout against Winnipeg on Dec. 2 and has a goal and an assist in his last three games. Our range has him around 29 goals, below last season, but the gap is mostly bounces and ice time, not a slipping player.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-10T12:51:18Z",
- "gp": 26
+ "written": "2026-12-12T22:53:34Z",
+ "gp": 27
 }
