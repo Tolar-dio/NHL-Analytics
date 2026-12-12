@@ -1,9 +1,8 @@
 {
- "text": "Dylan Strome is the Capitals' passer in a season full of Washington shooters. He has 23 points in 28 games, 16 of them assists, and Corey Sznajder's All Three Zones tracking had him at 11.2 primary shot assists per 60 last season, 98th percentile among forwards. Our similarity model puts Sidney Crosby among the closest matches to his style.\n\nThe ice time tells a different story. He is down to 14:20 a night over his last ten games, 3:08 below his season average, and Washington's share of 5v5 expected goals (the quality of chances) is 5.7 points lower with him on the ice than off it. Evolving-Hockey had opponents getting more with him on last season too, bottom 4% of forwards.\n\nThere is a luck case in his favour. Washington has scored 5.1 fewer goals than its chances deserve with him on the ice, which has cost him points, and that usually swings back. His own shooting is near normal (7 goals on 7.94 expected). He scored twice in the 10-3 rout of Calgary on Dec. 5. We'd watch the minutes: if they keep falling, the points will too, luck or not.",
- "headline": "Strome's minutes are shrinking faster than his game",
+ "text": "Dylan Strome is still Washington's playmaker, but his role is shrinking. He's down to 16:17 a night for the season and about three minutes below that over his last ten games, and the Capitals are worse at five on five with him on the ice than off it, by almost six points of expected-goal share.\n\nHis points are fine for those minutes: 24 in 29 games, and eight in his last ten, including two goals and an assist in Calgary on Dec. 5. If anything he's been unlucky. Washington has scored 4.8 fewer goals than its chances deserved with him on the ice, and his own seven goals came on 8.0 expected goals, our measure of chance quality.\n\nThe tension in his game is the same as ever. Corey Sznajder's All Three Zones tracking had him as a 98th-percentile setup man among forwards last season, and he carries the puck in on over half his entries. But Evolving-Hockey had opponents creating a lot more with him on the ice (bottom 4% of forwards), and the Capitals' coaches seem to be leaning on others for the hard minutes. Our range has him around 57 points.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-10T12:51:18Z",
- "gp": 28
+ "written": "2026-12-12T22:54:18Z",
+ "gp": 29
 }

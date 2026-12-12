@@ -1,9 +1,8 @@
 {
- "text": "Kaapo Kakko's minutes are climbing in Seattle: over his last ten games he is playing 17 a night, up 2:40 from his season norm. The second overall pick from 2019 has 19 points in 29 games, a scoring rate (2.58 points per 60) right in line with last season's 40-point year.\n\nThe goals are the part to treat carefully. He has 7 on 4.23 expected, shooting 20.6% against a talent range we center near 15%, and Seattle has scored 4.97 more goals than its chances predicted with him on the ice. The streak already looks like it is evening out: four goals in a five-game stretch in late November, then none in the six since.\n\nThe quieter work is what we'd watch. Corey Sznajder's All Three Zones tracking had 67% of his exits leaving the zone with possession last season, and 19% of his setups coming from behind the net (8% for a typical forward), while Evolving-Hockey had him at 1.7 wins above replacement despite teammates in the bottom 8% by impact. The Kraken are getting 44.6% of expected goals at five on five with him on. Our range has him at 48 to 69 points.",
- "headline": "Kaapo Kakko's goals are running ahead of his chances",
+ "text": "Kaapo Kakko has found a home in Seattle as a useful middle-six winger, and this season's numbers flatter him a little. He has seven goals and 20 points in 30 games on 15:13 a night, but the goals came on 4.2 expected goals, our measure of chance quality, shooting 21%, and the Kraken have scored 5.4 more goals than expected with him on the ice. Both of those tend to fade.\n\nThe five-on-five picture is a team problem more than his: Seattle has only 44% of the expected goals with him on, about the same as without him. Evolving-Hockey noted last season that he played with some of the weakest teammates in the league by impact, and still came out 73rd among 401 forwards in wins above replacement.\n\nWhat he does well is quiet. Corey Sznajder's All Three Zones tracking had him leaving his zone with possession 67% of the time and making 19% of his setups from behind the net, more than double a typical forward. His minutes are up about two and a half a night over the last ten games. Our range has him around 18 goals.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-10T12:49:51Z",
- "gp": 29
+ "written": "2026-12-12T22:54:39Z",
+ "gp": 30
 }

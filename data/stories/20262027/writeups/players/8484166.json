@@ -1,9 +1,8 @@
 {
- "text": "Adam Fantilli's season has a strange shape. Through his first stretch he was a 20-minute-a-night centre; over the last ten games that's down by more than two minutes, and in the last four (all Columbus wins) he played about 15. The Blue Jackets are winning, and their third overall pick from 2023 is watching more of it from the bench.\n\nThe process says he deserves better. He has 7 goals on 9.3 expected, shooting 9.1% against a likely range near 11.8%, and he has 77 shots in 28 games. Corey Sznajder's All Three Zones tracking had him among the league's best at getting to the home-plate area last season (7.4 chances per 60, 93rd percentile) and carrying the puck in on 58% of his entries. Our projection still has him around 23 goals.\n\nThe catch is the other end. Columbus gets 52% of shot attempts but only 47% of the expected goals with him on at 5v5, and Evolving-Hockey had him in the bottom 6% of forwards at limiting chances against last season. That, more than the goal total, is probably what decides whether those minutes come back.",
- "headline": "Fantilli's minutes are sliding while the chances keep coming",
+ "text": "Adam Fantilli's season is a puzzle. He's getting the chances of a top-line center: 10.4 expected goals, our measure of chance quality, on 84 shots, and Corey Sznajder's All Three Zones tracking had him in the 93rd percentile among forwards for chances from the slot last season. Yet he has 15 points in 30 games, after 59 last season.\n\nThe goals are close to fair (nine on 10.4 expected). The assists are where it's gone missing: six all season. Columbus has scored 3.6 fewer goals than its chances deserved with him on the ice, and his time is down 1:40 a night over the last ten games as Luca Del Bel Belluz took over his spot between Kent Johnson and Matthew Knies. That line, with Del Bel Belluz, has been much better than Fantilli's version of it.\n\nThe concern is defensive. Evolving-Hockey had opponents creating more with him on the ice than nearly any forward last season, and Columbus has 46% of the expected goals with him on now. Two goals against Minnesota on Thursday were a reminder of what he can do. Our range has him around 26 goals.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-10T12:51:51Z",
- "gp": 28
+ "written": "2026-12-12T22:54:18Z",
+ "gp": 30
 }
