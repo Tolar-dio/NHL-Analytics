@@ -1,0 +1,12 @@
+{
+ "text": "Toronto's December conversation has been about tearing things down. The headlines this week floated trades involving Auston Matthews and William Nylander and a \"major reset,\" and the standings explain why people are asking: 29 points, a projected 78, and our playoff odds at about 4%. Saturday night gave the Leafs a breather. Nylander snapped a career-long 14-game goal drought, and John Tavares won it in overtime against Vegas to end a three-game winless run. Tavares now sits one point from 1,200 for his career, and Gavin McKenna is back after missing two games with an injury, with his ice time pointing up.\n\nAnaheim arrives with a different problem: a team that keeps scoring and can't stop the puck. Cutter Gauthier has 26 goals, second in the league, and Beckett Sennecke, coming home to the Toronto area, has been one of the reasons the Ducks are in the race (35% playoff odds in our numbers). In net, though, Lukas Dostal is at .847 and almost 13 goals worse than expected this season, and .817 over his last five starts. That's the season's biggest worry in Anaheim, and he is projected to start again.\n\nBoth teams played last night, both went to overtime, and both sit at 47% of the five-on-five expected goals (the quality of chances), so neither has been driving play. The Ducks lost 3-2 in Buffalo on Owen Power's overtime goal and are without Troy Terry, with Sam Colangelo moving up beside Gauthier and Mikhail Nesterenko. Toronto is missing Chris Tanev and Oliver Ekman-Larsson, and Darren Raddysh has gone from 23:20 a night to 26:25 to cover for them.\n\nOur numbers can barely separate these teams: 3.27 expected goals for Anaheim, 3.23 for Toronto. Sergei Bobrovsky (.879, -3.3) is projected for the Leafs, so neither crease brings much comfort. The Ducks take 4.2 penalties a game, which hands a struggling power play its chances. McKenna is our sleeper here, at 54% for a point because his line has been creating chances (3.77 expected goals per 60 with him on the ice).",
+ "headline": "Leafs talk reset as Gauthier's Ducks come to town",
+ "goalies": [
+  8480843,
+  8475683
+ ],
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-13T13:20:00Z"
+}

@@ -1,0 +1,12 @@
+{
+ "text": "Boston's December has turned into a casualty list. Elias Lindholm is gone for around four months after wrist surgery, Nikita Zadorov will be re-evaluated in two months after forearm surgery, and David Pastrnak (33 points in 27 games) sits on injured reserve with a lower-body injury and an estimated return of Dec 17. Casey Mittelstadt has slid in beside Morgan Geekie, and Fraser Minten is up to 17:44 a night. Now they get the league's most complete team on the second night of a back-to-back, a day after a 5-3 home loss to the Devils.\n\nThe standings flatter the play. The Bruins are +16 in goal difference on chances that say they should be slightly underwater, with 49% of the expected goals (the quality of chances) in their games. Finishing (11.5 goals above what their chances usually produce) and goaltending (9.1 goals saved above expected) are carrying the load. Michael DiPietro, projected in net, is at .924 and +7.4. Geekie is the face of the finishing: 16 points in his last ten, a run our numbers flag as hotter than his chances.\n\nCarolina has no such questions. The Hurricanes have won three straight, the last two in overtime (Sebastian Aho and Seth Jarvis set each other up for the tying goal and the winner against the Islanders), and they have out-chanced every one of their last five opponents, taking 65% of the expected goals. At five on five they own 59% of the chances. Pyotr Kochetkov (.913, +11.2) gets the start while Brandon Bussi, the fastest goalie to 40 career wins, takes the headlines. Jackson Blake carries a nine-game point streak, Jarvis is two points from 300 for his career, and Nikolaj Ehlers is off the out list and day-to-day.\n\nOur numbers have Carolina at 4.25 expected goals to Boston's 2.35. Keep an eye on Logan Stankoven: no goals in twelve games on 5.0 expected goals, and the chances have been there all along. And watch the penalty box. Boston takes five penalties a night, and Carolina's power play creates close to a goal of expected value per game.",
+ "headline": "Short-handed Bruins meet a Carolina team that never blinks",
+ "goalies": [
+  8480022,
+  8481611
+ ],
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-13T13:20:00Z"
+}
