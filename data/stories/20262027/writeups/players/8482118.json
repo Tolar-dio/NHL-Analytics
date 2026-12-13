@@ -1,9 +1,1 @@
-{
- "text": "The assists are the surprise. Sam Colangelo came into the season with 12 goals and two assists in 44 NHL games, a pure shooter's line. This year he has five assists and two goals in 19 games, and his scoring rate, 2.1 points per 60 minutes, is right at the league level for forwards.\n\nThe trouble is that his ice time keeps getting smaller. He is down to about nine minutes a night over his last ten games, more than two and a half minutes below his season average, and he has been in and out of the Anaheim lineup. The five-on-five picture is split: the Ducks narrowly win the shot-attempt count with him on, but the quality is lopsided against them, with only about 41% of the expected goals (the quality of chances at both ends). His finishing has been quiet too, two goals on 2.73 expected. Evolving-Hockey noted in 2024-25 that he played with some of the weakest teammates in the league. Our numbers project about 23 points if he plays every game, and the minutes are the thing to watch.",
- "headline": "Sam Colangelo's assists arrive as his minutes shrink",
- "by": "session",
- "model": "claude-session",
- "v": 2,
- "written": "2026-12-04T22:54:21Z",
- "gp": 19
-}
+{"text": "Sam Colangelo has a scorer's habits in a depth role. In 21 games at about 10:34 a night he has 2.9 expected goals (the quality of his chances), a rate of 0.79 per 60 that most fourth-liners never touch, plus 40 hits. Only two have gone in, so his finishing is behind his looks this season, after he scored 12 goals in his first 44 NHL games.\n\nThe rest of the picture is harder for Anaheim. The Ducks have 52% of the shot attempts at five on five with him on the ice but only 39% of the expected goals, so the volume isn't turning into danger at that end, and the other end gets loose. His minutes have also slipped to about 9:35 over his last ten. Evolving-Hockey liked his even-strength offense in a small 2024-25 sample, with weak teammates around him. The second-round pick from 2020 is 24 and still earning a regular spot; we'd watch whether the shot quality buys him more ice.", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-13T22:51:20Z", "gp": 21}
