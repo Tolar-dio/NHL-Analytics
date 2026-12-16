@@ -1,8 +1,9 @@
 {
- "text": "Marcus Pettersson was fined the maximum $5,000 this week for elbowing New Jersey's Nico Hischier, with no suspension. It's an unusual headline for a defenseman whose game is usually invisible in the best way.\n\nHis first season in New York has been tough on paper. He plays 21:13 a night with 7 points in 31 games, and the Rangers take only 47% of the expected goals at five on five with him on the ice, nearly seven points below the team without him. He ranks near the bottom of the league in wins added by goals, which is no surprise for a defenseman who barely shoots.\n\nThe context matters more than usual. Evolving-Hockey had opponents getting 0.23 fewer expected goals per 60 with him on the ice last season in Vancouver (98th percentile), while playing with some of the weakest teammates in the league (bottom 3% by their impact). Raw on-ice numbers have undersold him before. Our projection has him around 20 points, and points were never the point.",
- "gp": 31,
+ "text": "Marcus Pettersson's whole appeal is that you forget he's there. Then in one week he was fined $5,000, the maximum, for elbowing Nico Hischier, and dropped the gloves with J.T. Compher in Detroit. The Rangers won that game, and the two after it.\n\nHis minutes tell you how much they need him. With Braden Schneider traded to Buffalo last week, Pettersson has played around 25 in each of the last two. He's blocked 59 shots.\n\nIt's been a harder job than his last one. New York gets 46% of the five-on-five expected goals (the quality of chances) with him on the ice, more than eight points worse than without him. It's a surprising number for a defenseman Evolving-Hockey placed in the 98th percentile at taking chances away last season, when he was playing with weaker teammates in Vancouver.\n\nSeven points in 34 games is nobody's concern. He's scored once, on a night the Rangers scored ten. What New York needs is for him to be the dull, correct player he was before, because the two young defensemen taking Schneider's minutes will need a safe place to send the puck. The share of the ice has to follow, or the goalies will be busy.",
+ "headline": "Marcus Pettersson has had a loud month for him",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-11T22:55:54Z"
+ "written": "2026-12-16T22:57:56Z",
+ "gp": 34
 }
