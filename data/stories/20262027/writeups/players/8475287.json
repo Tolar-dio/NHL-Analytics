@@ -1,8 +1,9 @@
 {
- "text": "Erik Haula joined the Kings this season on his ninth NHL stop, carrying an Olympic bronze from Finland's run in February, and has filled a depth role: 12 points in 28 games at 15:33 a night. His finishing is right on his chances (5 goals on 5.4 expected), and his last ten games (5 points) are a little ahead of what we'd expect.\n\nThe worry is at the other end. Los Angeles takes only 43% of the expected goals at five on five with him on the ice, nearly 10 points below the team without him. It fits last season, when Evolving-Hockey had opponents getting 0.14 more expected goals per 60 with him on the ice (bottom 12% of forwards) and penalties costing him 3.6 goals.\n\nAt 35, he gives a contending lineup experience and a heavy shot. He also gives up chances. Our projection has him around 37 points.",
- "gp": 28,
+ "text": "Los Angeles is Erik Haula's eighth NHL team, and he's been useful to nearly all of them in the same way: a center who skates and takes the shifts nobody else wants. The Kings signed up for that. So far they're getting the shifts and not much of the reward.\n\nHaula has five goals and seven assists in 31 games, with only one point on the power play, and one goal in his last ten. His chances have been worth 5.8 goals, so it's not bad luck. What stands out is the traffic the other way. At five on five the Kings get only 44% of the expected goals, our measure of chance quality, with Haula on the ice, about eight points worse than when he's off it.\n\nSome of that is the job. Depth centers start a lot of shifts in bad places. But Evolving-Hockey had him below replacement level last season in Nashville, with opponents creating more than usual against him and too many penalties, so the pattern isn't new. He's 35. Los Angeles has lost three straight and scored four goals doing it.",
+ "headline": "Haula and the Kings are both waiting for a goal",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-11T22:55:54Z"
+ "written": "2026-12-17T12:56:25+00:00",
+ "gp": 31
 }
