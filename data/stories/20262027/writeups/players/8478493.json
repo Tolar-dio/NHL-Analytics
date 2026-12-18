@@ -1,8 +1,8 @@
 {
- "text": "Joel Eriksson Ek scored on Saturday, 39 seconds apart from a teammate's goal, and the Wild rallied past Winnipeg. It was his first since Nov 27. That's the thing about his season: he's had more good chances than almost anyone in Minnesota, and they've been going in at a frustrating rate.\n\nHe has 13 goals on 17.0 expected. He keeps getting to good ice, and his looks have improved a lot from last season, when he finished with 19. Our range lands on 30 goals and 68 points, which would both be comfortably better than last year.\n\nThe rest is what you'd want from a top-six center. He plays over 19 minutes, sees the other team's best most nights (98th percentile in competition last season, by Evolving-Hockey), and the Wild get 56% of the expected goals with him at five on five. It hasn't all been tidy: he and his linemates didn't record a single shot in the 5-1 loss to Edmonton last week.\n\nKirill Kaprizov's injury puts more on him and Matt Boldy, with Blake Coleman joining them. Without the league's most dangerous left wing next to him, it'll be harder to find those spots in front.",
- "gp": 35,
+ "text": "Joel Eriksson Ek is doing the hard part and not getting paid for it. His own chances are up to 1.47 expected goals per 60 minutes from 1.16 last season (expected goals measure the quality of chances), and he has 112 shots in 36 games. But he has 13 goals on 17.1 expected, and over his last ten games just 4 points where we'd expect about 8.\n\nIt's close to the reverse of last season, when Evolving-Hockey found his results ran ahead of his chances (1.5 wins against 0.4 expected). This year the chances are there and the finishing isn't. Goals tend to follow chances.\n\nThe role hasn't changed. He plays about 20 minutes against the other team's best (Evolving-Hockey had his competition in the 98th percentile), and Minnesota gets 57% of the five-on-five expected goals with him out there. The worst night was the 5-1 loss to Edmonton, when Michael Russo of The Athletic noted that Kirill Kaprizov, Eriksson Ek and Matt Boldy \"combined for zero shots on goal.\" Our range has him around 30 goals.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-15T12:58:05Z"
+ "written": "2026-12-18T12:51:25Z",
+ "gp": 36
 }

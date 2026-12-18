@@ -1,0 +1,12 @@
+{
+ "text": "Nathan MacKinnon is the absence that hangs over this one. Colorado's star has 30 points in 20 games and is out with a lower-body injury bad enough that Jared Bednar said he needed a wheelchair afterwards; the headlines now point to a return at the Winter Classic. Without him the Avalanche are 2-2-1 in their last five, outscored 14-11, though they still win 54% of the expected goals (the quality of chances). Brock Nelson has moved up beside Martin Necas and Artturi Lehkonen, and Gabriel Landeskog is playing about five more minutes a night.\n\nCarolina is the league's standard right now. The Hurricanes have 55 points, a +69 goal difference and 61% of the expected goals, and our race model treats their playoff spot as settled. Brandon Bussi became the fastest goalie in NHL history to 40 career wins, and he starts again. The asterisk: they lost 1-0 in Salt Lake City last night, ending a five-game winning streak, so they play on the second night of a back-to-back, and our numbers include that.\n\nThere is a pile of milestones within reach. Taylor Hall is one assist from 500, Seth Jarvis one point from 300, Cale Makar one assist from 400. Necas plays the team that traded him.\n\nScott Wedgewood, who was 23.6 goals better than expected last season, is 3.3 below it this year in 11 games, and he gets the start. Even with tired legs, Carolina comes out slightly ahead in our numbers, 3.1 expected goals to 3.0, which tells you how much MacKinnon's absence is costing the Avalanche. Both teams are above 99% to make the playoffs; this one is more about measuring than surviving.",
+ "headline": "Carolina in Denver, without MacKinnon",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-18T12:56:50Z",
+ "goalies": [
+  8483548,
+  8475809
+ ]
+}
