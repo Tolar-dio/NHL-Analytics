@@ -1,1 +1,9 @@
-{"text": "Brady Skjei reached 800 NHL games on Nov. 30 and marked it with his first goal of the season, against Ottawa, as NHL.com noted. At 32 he's still one of the quicker defensemen around (96th percentile in top speed) and plays about 20 minutes a night.\n\nThe points are running a little hot. He has 12 in 29 games, a rate of 1.24 per 60 minutes, just above the range we'd expect from him, and six of those came in his last ten. Nothing about it looks fluky on its own; his own shooting (1 goal, 3.1%) is if anything cold.\n\nThe bigger issue is at five on five. The Predators get 44.5% of the expected goals (the quality of chances) with him on, 4.7 points worse than without him, Evolving-Hockey had him around replacement level last season. Corey Sznajder's All Three Zones tracking gives a reason to watch his puck carrying: he carried it in on 41% of his entries last season, and carry-ins lead to chances far more often than dump-ins. What to watch: whether his pair can start keeping the puck at the right end. Our projection has him at 23 to 36 points.", "headline": "Skjei is producing; Nashville's chances against are the worry", "gp": 29, "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-06T12:49:21Z"}
+{
+ "text": "Brady Skjei plays 20 minutes a night for Nashville and has 13 points in 34 games, all but one of them assists. He scored against Ottawa and had two assists against Chicago in his last ten.\n\nAt 5-on-5 the Predators take about 45% of the expected goals (the quality of chances) with him on the ice, almost five points worse than without him. His own chances are modest, about 2.1 expected goals.\n\nHe had 26 points last season. Our projection has him around 29 this year. He is 32 and has played for three teams, and the steady minutes are what Nashville wanted from him. On a team that struggles to control play, his 5-on-5 numbers are the area to watch.",
+ "headline": "Skjei's season in Nashville",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-18T22:54:16Z",
+ "gp": 34
+}

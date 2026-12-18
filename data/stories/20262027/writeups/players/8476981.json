@@ -1,1 +1,9 @@
-{"text": "Josh Anderson opened the season scoring like the power forward Montreal knows: 8 goals in 25 games, on 6.84 expected goals. Lately it's gone quiet. He's pointless in seven straight, and the chances have thinned out with it, 2.8 expected points over the stretch.\n\nThe picture underneath is mixed. He's shooting 17.8%, above his talent estimate near 14.5%, so some of the early goals had help. At five on five Montreal has had only 45% of the expected goals (the quality of chances) with him on the ice, 7.8 points worse than without him, and Evolving-Hockey had him around replacement level last season.\n\nWhat he does well hasn't gone anywhere. Corey Sznajder's All Three Zones tracking credited him with 6.2 scoring chances per 60 from the home-plate area in front of the net last season, 81st percentile, and he's in the 93rd percentile for 20 mph bursts by NHL Edge. He rarely carries the puck in, so his line lives on dump-ins and the forecheck. Watch whether he gets back to the net front; that's where his goals come from.", "headline": "Josh Anderson's fast start has gone quiet", "by": "session", "model": "claude-session", "v": 2, "gp": 25, "written": "2026-12-14T12:49:20Z"}
+{
+ "text": "Josh Anderson is pointless in eight straight games, and the chances in those games have thinned out too, about 3.1 expected points. He has 12 points in 26 games, eight of them goals, which is on pace with what he usually does.\n\nThe 5-on-5 numbers are the concern. Montreal takes about 45% of the expected goals (the quality of chances) with him on the ice, almost eight points worse than without him. The Canadiens have scored about six more goals than expected with him out there, so his points were already a little generous.\n\nHe is 32 and plays a heavy game, which is what Montreal keeps him for. His ice time is down a minute over his last ten. Our projection has him around 18 goals. The goals tend to come in bunches for him; right now he is between bunches.",
+ "headline": "Anderson's quiet month",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-18T22:54:16Z",
+ "gp": 26
+}

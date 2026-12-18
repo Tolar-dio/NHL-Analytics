@@ -1,1 +1,9 @@
-{"text": "Connor Dewar had the best season of his career in Pittsburgh last year: 14 goals, 30 points, and Evolving-Hockey had him 42nd among 401 forwards in wins above replacement. They also warned his results ran ahead of his chances. He has 3 goals and 8 points in 29 games.\n\nHis finishing isn't the main problem (3 goals on 3.24 expected, a bit cold at 8.8% shooting). The bigger change is volume: he's generating 0.51 expected goals per 60 minutes, down from 0.85 last season, so fewer good looks are coming his way. His minutes have slipped too, to 12.3 over the last ten games, partly because of a small injury that limited him to eight minutes in St. Louis on Tuesday. He was back in the lineup against New Jersey on Saturday, per The Hockey News.\n\nThe line itself is doing its job. At five on five the Penguins take 57.1% of the expected goals with him on, 4.8 points better than without him, and he leans on dump-ins and the forecheck, per Corey Sznajder's All Three Zones tracking. What to watch: whether his own shot volume comes back with healthy minutes. Our projection has him at 20 to 33 points.", "headline": "Dewar's line is fine; his own chances have thinned out", "gp": 29, "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-06T12:49:21Z"}
+{
+ "text": "Connor Dewar is a depth center by role, playing 13 and a half minutes a night. He has 12 points in 35 games, and his value is mostly in the minutes he wins.\n\nAt 5-on-5 Pittsburgh takes almost 58% of the expected goals (the quality of chances) with him on the ice, almost seven points better than without him. That is excellent for a checking center. His own chances are modest, about 3.5 expected goals, and he has three.\n\nHis last ten games: six points on 3.6 expected, a warm stretch with one goal and five assists, including two assists against Chicago. Our projection has him around 31 points, close to last season's 30. The points will come and go; the play-driving is the reason he's in the lineup.",
+ "headline": "Dewar wins his minutes in Pittsburgh",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-18T22:54:16Z",
+ "gp": 35
+}

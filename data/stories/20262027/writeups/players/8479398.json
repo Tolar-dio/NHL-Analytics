@@ -1,1 +1,9 @@
-{"text": "Samuel Girard has already scored 4 goals for Pittsburgh this season, one more than he managed in 60 games last year; both of his points in the last ten games were goals. The Stanley Cup winner from Colorado's 2022 run is playing about 19 and a half minutes a night.\n\nTwo things are true at once. His own shooting is running hot, 14.3% against a 6.5% norm for defensemen, though his chances are genuinely up (0.37 expected goals per 60, from 0.13). And the goals around him are running cold: the Penguins have scored about 9.9 fewer goals than their chances deserve with him on the ice, which has cost him assists. The first should cool, the second should warm.\n\nThe process is solid. Pittsburgh gets 54.5% of the five-on-five expected goals (the quality of chances) with him out there. Corey Sznajder's All Three Zones tracking had him as a setup man last season (86th percentile in primary shot assists among defensemen), and Evolving-Hockey ranked him 34th of 215 defensemen, with the caveat that strong teammates flattered him. Our projection: about 30 points (range 23 to 38).", "headline": "Samuel Girard's goals and his bad luck", "gp": 26, "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-06T12:49:19Z"}
+{
+ "text": "Samuel Girard has 11 points in 32 games since coming to Pittsburgh from Colorado, and he is playing over 21 minutes a night recently, more than two minutes up.\n\nHe has earned more points than he has. The Penguins have scored about 8.3 fewer goals than their chances with him on the ice, and at 5-on-5 they take 54% of the expected goals (the quality of chances) with him out there, three points better than without him. His own shooting has been fine: five goals on 3.4 expected.\n\nHe had 19 points in 60 games last season. Our projection has him around 29 points this year. A puck-moving defenseman whose team is getting unlucky with him on is usually a good bet to see his assists climb.",
+ "headline": "Girard's luck should turn in Pittsburgh",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-18T22:54:16Z",
+ "gp": 32
+}
