@@ -1,9 +1,9 @@
 {
- "text": "The goals have left Jean-Gabriel Pageau almost completely. He has two in 30 games, after 17 last season, and one in his last ten. He missed the net on a two-on-one in Utah last night, which is how it's been going.\n\nSome relief is due. He has 4.5 expected goals (the quality of his own chances), so a couple of those should already be in. He's also been sent into more minutes with Kyle Palmieri out, up around 16 a night, and he's 34.\n\nThe part that concerns us is the rest of the sheet. The Islanders get 43% of the five-on-five chances with Pageau on the ice, eight points worse than without him. They've scored 11 more goals than they deserved in those minutes, too, so even the results are flattered. Evolving-Hockey had him below replacement level last season, though it said his chances were better than that.\n\nWhat the numbers miss is the assignment. He takes defensive draws, kills penalties, and plays against people who are better than he is so that Bo Horvat and Mathew Barzal don't have to. He's done it on Long Island for most of seven seasons.",
- "headline": "Jean-Gabriel Pageau keeps getting the hard jobs",
- "gp": 30,
+ "text": "Jean-Gabriel Pageau has been a fixture in the Islanders' middle six for years, the hard-checking center who kills penalties. At 34 he still has the hits (67) and the shot blocks (31), and he still gets the coach's trust in big spots: he started overtime on the 4-on-3 against Vegas on Dec 19.\n\nThe finishing has gone missing. He has 3 goals on 5.03 expected goals (the quality of his chances) and is shooting 6.8%, about half our estimate of his true rate. He scored 17 last season, so this looks like bad luck more than decline.\n\nThe worrying part is at the other end. New York has 43% of the five-on-five expected goals with him on the ice, 7.5 points worse than without him, and Evolving-Hockey found the same last season: opponents got 0.19 more expected goals per 60 with him out there, bottom 4% of forwards. The Islanders have scored 11.2 more goals than their chances deserve during his minutes, which has kept the damage down. Corey Sznajder's All Three Zones tracking still credits him with clean breakouts: 73% of his exits leave the zone with possession.",
+ "headline": "Pageau's shots are not falling",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-16T12:58:31Z"
+ "written": "2026-12-20T12:48:34Z",
+ "gp": 32
 }

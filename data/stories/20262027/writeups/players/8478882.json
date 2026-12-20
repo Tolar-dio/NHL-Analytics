@@ -1,9 +1,9 @@
 {
- "text": "The Rangers lost 9-2 and 6-0 on consecutive nights last week, then won three straight, and Vladislav Gavrikov had a point in each of the wins. The truth about him lives in the dull middle of all that, and it's good.\n\nGavrikov and Adam Fox have played more than 460 minutes together and taken 57% of the expected goals (the quality of chances for both sides). Their actual goals are tied at 21. If you only watch results, they've been fine. If you watch the game, they've been the best thing New York has.\n\nFox gets the attention, and he should. Gavrikov lets him roam. He plays 21 minutes a night, blocks shots, and has been on the right side of the chances in his own right, four points better than when he sits. He won't match last year's 14 goals, as the New York Post pointed out recently. Three on 2.5 expected is about where he ought to be, and the 14 were the odd part.\n\nHe's 31, a sixth-round pick who took the long route through the KHL. On a team where everything else seems to swing between disaster and delight, he plays the same game every night.",
- "headline": "Vladislav Gavrikov is the calm half of a great pair",
- "gp": 34,
+ "text": "Vladislav Gavrikov scored 14 goals for the Rangers last season, a big number for a defenseman known first for defense. He has 3 this season, on 2.58 expected goals (the quality of his chances). His chance rate is close to last season's (0.20 expected goals per 60 against 0.25), so last year's 14 looks like the outlier, not this.\n\nThe rest of his game is holding up. New York has 53.9% of the five-on-five expected goals with him on the ice, 4.6 points better than without him, in 21 minutes a night. Evolving-Hockey rated last season the same way: he came out around replacement level on actual goals but above it on expected ones, meaning the chances were there and the finishing or goaltending behind him wasn't.\n\nHis best moment lately was Dec 11 against Detroit, when he pinballed one home from the blue line and added an assist in a 5-4 win. The Rangers won the next two, then lost two straight, the last 5-1 in Nashville on Dec 18. For a 2015 sixth-round pick who came through Columbus and Los Angeles, 21 minutes a night in New York is a long way up.",
+ "headline": "Gavrikov's chances are fine, the goals are not",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-16T12:58:31Z"
+ "written": "2026-12-20T12:50:10Z",
+ "gp": 36
 }

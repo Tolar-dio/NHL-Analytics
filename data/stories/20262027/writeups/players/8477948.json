@@ -1,9 +1,9 @@
 {
- "text": "When the Flyers had to protect a vanishing lead on Monday, Travis Sanheim played 27 minutes. That's the job. He averages 24:16 a night, draws the toughest matchups, and gets noticed mostly when something goes wrong.\n\nNot much has, by his standards. The Flyers get 49% of the five-on-five expected goals (the quality of chances) with him on the ice, four points better than without him. Evolving-Hockey ranked him 23rd of 215 defensemen last season for value, and Canada took him to the Olympics.\n\nThe points are what's missing. Sanheim has 12 in 35 games after 37 in 81 last season, and just two in his last ten. Some of it is luck, since Philadelphia has scored 5.6 fewer goals than it should have with him out there. Some of it is choice. Corey Sznajder's All Three Zones tracking had a third of his shots coming off the rush last season, about double the usual for a defenseman, and he doesn't get to play that way as often when he's defending all night.\n\nFour goals on 4.9 expected says the shot is fine. If the Flyers' mini recovery lasts, watch whether he starts joining the attack again.",
- "headline": "Sanheim carries the heaviest load in Philadelphia",
+ "text": "Travis Sanheim plays 24 minutes a night for Philadelphia, against the other team's best, and his point total undersells him. He has 12 points in 37 games and only 2 in his last ten, but the Flyers have won four straight anyway, with Sanheim playing 26 and 27 minutes in two of them.\n\nThe process numbers are better than the points. Philadelphia has 49.7% of the five-on-five expected goals (the quality of chances for and against) with him on the ice, 4.3 points better than without him, and the team has scored 4 fewer goals than those chances deserve while he is out there. Evolving-Hockey had him 23rd among 215 defensemen by wins above replacement last season, with opponents getting fewer chances against him (88th percentile).\n\nWhat makes him fun to watch is how much ice he covers: his skating distance is in the 96th percentile. Corey Sznajder's All Three Zones tracking had 33% of his shots coming off the rush last season, about double a typical defenseman. The Flyers drafted him 17th in 2014, and all 697 of his NHL games have come in orange and black.",
+ "headline": "Sanheim's points are quiet, his game is not",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-16T22:57:56Z",
- "gp": 35
+ "written": "2026-12-20T12:48:34Z",
+ "gp": 37
 }
