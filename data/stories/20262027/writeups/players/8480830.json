@@ -1,9 +1,9 @@
 {
- "text": "Andrei Svechnikov is playing on the best team in hockey and is somehow having a slightly quiet year. He has 15 goals in 31 games, which is plenty. It's the 12 assists that look odd next to the 39 he had last season, and the six points in his last ten while everybody around him feasts.\n\nSome of it is opportunity. His ice time has slipped by more than a minute lately, down to about 16 and a half, as Jackson Blake and Logan Stankoven have grown into bigger parts. Some of it is simply the bounce of a puck. Carolina gets 61% of the expected goals (the quality of chances) when he's out there at five on five, so it's not as if his shifts are going badly.\n\nThe goals are well earned, 15 on 12.7 expected, and he scored against both New York teams last week. At 26 he's still the Hurricanes' most physical scorer, the one who makes their skill uncomfortable to play against. Our projection has him finishing with 28 to 40 goals. On a lesser team we'd be talking about him every week. On this one, he's a luxury.",
- "headline": "Svechnikov's goals are there, the assists aren't",
+ "text": "Andrei Svechnikov is the least lucky-looking player on a Carolina team full of hot streaks. He has 15 goals and 28 points in 33 games on 13.2 expected goals; his team has scored almost exactly what its chances deserve with him on the ice. What you see is what he is.\n\nThat is a good player. He gets to dangerous ice at 1.40 expected goals per 60, the Hurricanes hold 60.5% of the expected goals at five on five with him out there, and he plays heavy, with 64 hits. Evolving-Hockey made a similar case last season: he was worth 0.4 wins above replacement but 1.5 expected wins built from chance quality, and his adjusted offensive impact ranked in the 94th percentile. The same model flagged the defensive cost, bottom 6% of forwards.\n\nThe recent trend is the worry. In his last ten games he has 5 points against an expected 7.9, his ice time is down 1.2 minutes a night, and his own chances dropped to 2.7 expected goals from a usual 3.6. Corey Sznajder's All Three Zones tracking had him carrying the puck in on 56% of his entries. We project 66 points and 33 goals.",
+ "headline": "Svechnikov's numbers are honest, his minutes are slipping",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-17T12:56:25+00:00",
- "gp": 31
+ "written": "2026-12-21T12:49:46Z",
+ "gp": 33
 }

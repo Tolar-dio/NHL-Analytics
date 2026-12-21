@@ -1,9 +1,9 @@
 {
- "text": "Jack Eichel is doing what Vegas pays him to do: 42 points in 35 games, 21 of them on the power play, in 21 minutes a night. He is on pace for something like 100 points by our projection, which would put him in the territory of his best seasons.\n\nThere is a little air in it. He has 13 goals on chances worth about 10, shooting 13% against 10% last season, and the Golden Knights have scored about 11 more goals than expected with him on the ice. Some of that will come back to earth. His last ten games show it starting: 11 points on 12.7 expected, and only four goals.\n\nWhat is not luck is the skating. By NHL EDGE tracking he is in the top 4% for top speed and the very top of the league in 20-mph bursts, at 30. Vegas has lost three straight, two of them in overtime, and he has one assist in the three. His chances in that stretch have been thin too, which is the part we'd watch.",
- "headline": "Still the engine in Vegas",
+ "text": "Jack Eichel has 43 points in 36 games, 22 of them on the power play, and on the surface nothing is wrong. He plays 21:14 a night, more lately, and his skating numbers are elite: no forward in the league logs more bursts over 20 mph, and his distance skated sits in the 99th percentile.\n\nLook closer and the cushion shows. Vegas has scored 10.6 more goals than its chances deserve with Eichel on the ice, which is propping up the point total. At five on five the Golden Knights hold only 51.3% of the expected goals with him out there, a shade below their rate without him. His last ten games brought 10 points where we would expect about 13, and the team lost four straight in overtime along the way.\n\nHis track record says the play driving should return. Evolving-Hockey had him 6th among 401 forwards last season at 3.5 wins above replacement, with his team creating far more with him on the ice. Corey Sznajder's All Three Zones tracking had him at 11.0 primary shot assists per 60, 98th percentile. We project 102 points.",
+ "headline": "Eichel's points look fine; how he got them doesn't",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-18T22:54:16Z",
- "gp": 35
+ "written": "2026-12-21T12:49:46Z",
+ "gp": 36
 }

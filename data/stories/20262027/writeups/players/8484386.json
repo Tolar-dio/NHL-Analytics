@@ -1,8 +1,9 @@
 {
- "text": "Dmitri Simashev is the breakout on Utah's blue line. The sixth overall pick in 2023 had one point in 28 NHL games last season; this season he has 11 in 34, seven of them goals, and over his last ten games he's playing almost 23 minutes a night, up from about 15 last season. Coaches don't hand a 21-year-old that kind of ice by accident.\n\nThe goals are ahead of the chances. Seven on 3.3 expected is a 15.6% shooting rate, and defensemen don't keep that. His own chances are up, though, to 0.32 expected goals per 60 from 0.14, so the scoring isn't empty. His goals have also been timely: our wins-added numbers rank him 112th of 614 skaters.\n\nThe five-on-five share is fine, 51.8% of the expected goals with him on the ice, a bit worse than without him. Corey Sznajder's All Three Zones tracking, from only seven games last season, had 44% of his shots coming off the rush. Watch the minutes more than the goals: the goals will slow, and the role is the real story.",
+ "text": "Dmitri Simashev was the sixth pick in 2023, taken between David Reinbacher and Matvei Michkov, and his second NHL season is the one where Utah started leaning on him. He's playing 18:43 a night, up from 15:06,, close to 23 over his last ten. He has 13 points in 38 games after 1 point in 28 last season.\n\nThe goals are the headline: 9 of them, including two in an overtime win over Colorado last week. They also need a caveat. He's scored those 9 on 3.7 expected goals, shooting 17% against a normal range around 8% for him. The chances are real (his own expected goals per 60 are up to 0.31 from 0.14), but the finishing should come back toward earth.\n\nWhat makes him interesting is the motor. His top speed is in the 98th percentile and his bursts over 20 mph in the 97th, and in a small sample of Corey Sznajder's All Three Zones tracking last season, 44% of his shots came off the rush. Among defensemen picked fourth to eighth since 2005, the median first full season was 0.30 points a game. He's at 0.34, and we project about 28 points.",
+ "headline": "Simashev's breakout is real, the goal pace less so",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-14T22:52:12Z",
- "gp": 34
+ "written": "2026-12-21T12:50:15Z",
+ "gp": 38
 }

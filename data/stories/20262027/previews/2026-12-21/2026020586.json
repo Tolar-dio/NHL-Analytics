@@ -1,0 +1,12 @@
+{
+ "text": "The goalie story in St. Louis isn't about who plays tonight. Joel Hofer, projected to start in Sunrise, is at .918 and 17.3 goals saved above expected this season, and it's hard not to connect that to Jordan Binnington's name spending two weeks in trade-rumor columns from Daily Faceoff to The Hockey News. The Blues come in off two road wins, 5-3 in Boston and 5-2 in Washington, where Robert Thomas scored the go-ahead power-play goal. Thomas is one point from 500 for his career, and Pavel Buchnevich is off the out list and day-to-day.\n\nFlorida's week was about family. Matthew Tkachuk came back from injury against his old team on Saturday and had a goal and an assist, the setup on the winner being his 450th NHL assist. His brother Brady is two points from 500 career points. Aleksander Barkov carries a seven-game point streak (2 goals, 7 assists), and the Panthers have points in six straight (4-0-2).\n\nOur numbers say the record runs ahead of the play. Florida is +17 in goal difference on +3.7 expected, with 51% of the expected goals at five on five, and goaltending is doing the lifting. Jacob Markstrom has been the reason lately: 5.1 goals saved above expected over his last five starts (4-0-1) and .923 against hard shots. The other thing to watch is the penalty box. Florida takes 4.9 penalties a game and draws 4.7, and its power play produces 0.92 expected goals a game, almost double the Blues' 0.48.\n\nThe last meeting, Nov. 14, went 4-1 Florida in a game the Panthers deserved to win 40% of the time, meaning that share of replays of every shot. Our model has this one close: 3.07 expected goals for St. Louis, 3.23 for Florida. The Blues sit at 38% for the playoffs, the Panthers at 88%.",
+ "headline": "Hofer's season, Binnington's future, and two Tkachuks",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-21T12:47:11Z",
+ "goalies": [
+  8480981,
+  8474593
+ ]
+}

@@ -1,8 +1,9 @@
 {
- "text": "Jack McBain is Utah's heavy third-line center, and the numbers say exactly that: 131 hits in 34 games, about 13 minutes a night, no power-play time, and 12 points with four goals. He's scored a little below his chances (four on 5.3 expected), nothing alarming.\n\nThe concern is the five-on-five share. The Mammoth get 49.6% of the expected goals with him out there, but 7.1 points better without him, and Evolving-Hockey had him around replacement level last season, with opponents getting more chances than expected when he played.\n\nThere's more skill in the game than the hit count suggests. Corey Sznajder's All Three Zones tracking has 71% of his exits leaving the zone with possession, and he gets 1.6 shots per 60 off passes across the slot or from behind the net, the most dangerous kind. He rarely carries the puck in, so his line lives on dump-ins and the forecheck. The team's own show gave him a \"McBain Train\" segment this month. Watch whether the chances against settle down.",
+ "text": "Jack McBain has 146 hits in 38 games, which tells you most of what you need to know about his role. He's Utah's heavy bottom-six center: 13 minutes a night, no power-play time, and the forechecking game of a player who carries the puck in on only 19% of his entries, per Corey Sznajder's All Three Zones tracking. He's also been one of the Mammoth faces of the lead-up to the Winter Classic, which Utah hosts against Colorado.\n\nHis points have held up better than his shot. He has six assists in his last ten games and no goals, with only 0.5 expected goals of his own in that stretch, well below his usual. For the season he's at 0.66 expected goals per 60, after 1.04 last season.\n\nThe concern is defense. At five on five Utah gets 49% of the expected goals with him on the ice and seven points more without him. Evolving-Hockey put him around replacement level last season, with opponents getting more chances when he played. The tracking does credit his exits: 71% leave the zone with possession. We project 30 points.",
+ "headline": "McBain hits everything, and the chances leak",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-14T22:51:26Z",
- "gp": 34
+ "written": "2026-12-21T12:49:47Z",
+ "gp": 38
 }

@@ -1,0 +1,12 @@
+{
+ "text": "The standings say Vancouver has 16 points in 38 games and no path to the playoffs in our simulations. The trade-rumor pages have already moved on to what comes next, with Brock Boeser and Marco Rossi both linked to other teams this week. Boeser's slump is part of that story: no goals in 15 games on 4.3 expected goals (the quality of chances), which reads more like bad luck than a player who has stopped getting there.\n\nThe Canucks lost 2-1 to San Jose on Saturday, their third straight loss, and the infirmary keeps growing. Jake DeBrusk, Filip Chytil and Zeev Buium are out, and center Elias Pettersson missed the San Jose game too, according to Canucks Army and the Vancouver Sun. Without DeBrusk, Paul Cotter has moved beside Boeser and Rossi, and Liam Ohgren, flagged as a breakout, is up to 17:51 a night. The deeper problem is in net and in their own end: a -68 goal difference, 41% of the expected goals at five on five, and goaltending 23.2 goals worse than the shots deserved. Leevi Meriläinen projects to start at .877.\n\nUtah is the opposite case. The Mammoth have points in six straight (4-0-2) and won the chance battle in all of their last five, yet their goal difference is -2 on +16.2 expected. Finishing and goaltending have cost them, and Karel Vejmelka (-1.7) is in net. Saturday's 3-2 overtime loss in Edmonton came on Connor McDavid's 1,300th career point. Logan Cooley is off the out list and day-to-day; if he plays, he's our model's likeliest Mammoth scorer at 40%. Clayton Keller has eight points in four career games against Vancouver, and Barrett Hayton, newly on the power play, is our sleeper for a point.\n\nThe one meeting so far, Nov. 16, went 3-2 Vancouver in a game the Canucks deserved to win 12% of the time. Our model has 3.87 expected goals for Utah and 2.54 for Vancouver.",
+ "headline": "Canucks' long winter meets the unlucky Mammoth",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-21T12:47:43Z",
+ "goalies": [
+  8478872,
+  8482447
+ ]
+}
