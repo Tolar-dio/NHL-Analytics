@@ -805,9 +805,9 @@ def main():
                                                                              grp.time_in_period)]
     dump("shots.json", shots)   # the writers read this; the site loads one player's or one team's shots instead
     tshots = {}
-    for r in sk_rows:
-        for x in shots.get(str(r["id"]), []):
-            tshots.setdefault(r["team"], []).append(x[:8] + [r["id"]])
+    for row_ in sk_rows:   # not "r": that name is main()'s rounding helper
+        for x in shots.get(str(row_["id"]), []):
+            tshots.setdefault(row_["team"], []).append(x[:8] + [row_["id"]])
     os.makedirs(os.path.join(OUTD, "team_shots"), exist_ok=True)
     for t, rows_ in tshots.items():
         with open(os.path.join(OUTD, "team_shots", f"{t}.json"), "w") as f:
