@@ -803,7 +803,15 @@ def main():
                                 for x, y, v, e, gid, sec, t, per, tip in zip(grp.nx, grp.ny, grp.xgv, grp.event, grp.game_id,
                                                                              grp.game_seconds, grp.shot_type, grp.period,
                                                                              grp.time_in_period)]
-    dump("shots.json", shots)
+    dump("shots.json", shots)   # the writers read this; the site loads one player's or one team's shots instead
+    tshots = {}
+    for r in sk_rows:
+        for x in shots.get(str(r["id"]), []):
+            tshots.setdefault(r["team"], []).append(x[:8] + [r["id"]])
+    os.makedirs(os.path.join(OUTD, "team_shots"), exist_ok=True)
+    for t, rows_ in tshots.items():
+        with open(os.path.join(OUTD, "team_shots", f"{t}.json"), "w") as f:
+            json.dump(rows_, f, separators=(",", ":"))
 
     # ---- goalie pages (site/goalies.py): danger bands, rebounds, shots-against map, start log, EDGE areas, EH history
     try:
@@ -989,7 +997,8 @@ def main():
                                o55=r(dist[k >= 6].sum(), 3), o65=r(dist[k >= 7].sum(), 3)))
         try:   # All Three Zones playmaking nudge on the points means (models.A3Z_B); off when the tables aren't here
             import a3z as A3
-            M.A3Z_Z, M.A3Z_NORM = A3.current_z(CUR, PREV)
+            _pg = cur["pg"][(cur["pg"].game_type == "regular") & (cur["pg"].pos != "G")] if "pos" in cur["pg"] else cur["pg"]
+            M.A3Z_Z, M.A3Z_NORM = A3.current_z(CUR, PREV, toi=_pg.groupby("player_id").toi.sum().to_dict())
             if M.A3Z_Z:
                 print(f"  a3z: points nudge for {len(M.A3Z_Z)} skaters (league mean factor {M.A3Z_NORM:.3f})")
         except Exception as e:
@@ -1160,7 +1169,7 @@ def main():
             except Exception as e:
                 print(f"  ! dossier {pid}: {e!r}")
                 dos = None
-            json.dump(dict(log=rows, edge=edge["player"].get(pid), story=story or None, range=rng_sk.get(pid), wins=wins_of(pid), threat=threat_cards.get(pid), like=sim.get(pid), a3z=a3z_cards.get(pid), eh=eh_cards.get(pid), defense=def_cards.get(pid),
+            json.dump(dict(log=rows, shots=shots.get(str(pid)), edge=edge["player"].get(pid), story=story or None, range=rng_sk.get(pid), wins=wins_of(pid), threat=threat_cards.get(pid), like=sim.get(pid), a3z=a3z_cards.get(pid), eh=eh_cards.get(pid), defense=def_cards.get(pid),
                            dossier=dos,
                            reel=sorted(reel.get(pid, []), key=lambda r: (r["date"], r["period"], r["t"]), reverse=True)), f, separators=(",", ":"),
                       default=lambda o: o.item() if hasattr(o, "item") else str(o))

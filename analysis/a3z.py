@@ -389,9 +389,15 @@ def walk_rates(season, prev):
     return daily.sort_values("date")
 
 
-def current_z(season, prev):
+def current_z(season, prev, toi=None):
     """{player_id: {chance_assists, chances, carries}} as of every tracked game so far (plus half of last season), and the
-    TOI-weighted league mean of the multiplier, for models.A3Z_Z / A3Z_NORM."""
+    league mean of the multiplier, for models.A3Z_Z / A3Z_NORM.
+
+    toi: {player_id: all-situation minutes this season}. The mean is taken over that ice time, so the nudge averages to 1
+    across the minutes actually priced. Weighting by tracked 5v5 minutes instead (the old way) let players with a big
+    tracked sample and little NHL ice time set the level: Dec 22, 2026 it read 1.004 while the priced players averaged
+    1.026, which raised every points price about 2.6% (live 2+ points ran 8.6% high on 16,489 player-games, the
+    walk-forward backtest without the nudge 1.3%)."""
     import models as M
     if not available(season) and not available(prev):
         return {}, 1.0
@@ -408,8 +414,13 @@ def current_z(season, prev):
     z = {}
     for pid, x in last.iterrows():
         z[int(pid)] = {k: float(np.clip(x[k + "_z"], -1, 3)) for k in M.A3Z_B if pd.notna(x.get(k + "_z"))}
-    w = last.toi5.clip(lower=0)
     f = np.exp(sum(b * last[k + "_z"].clip(-1, 3).fillna(0) for k, b in M.A3Z_B.items()))
+    if toi:
+        # every skater with NHL minutes counts; untracked ones carry no nudge (factor 1)
+        w = pd.Series(toi, dtype=float).clip(lower=0)
+        fa = f.reindex(w.index).fillna(1.0)
+        return z, float((fa * w).sum() / w.sum()) if w.sum() else 1.0
+    w = last.toi5.clip(lower=0)
     return z, float((f * w).sum() / w.sum()) if w.sum() else 1.0
 
 

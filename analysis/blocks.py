@@ -14,6 +14,10 @@ Fit Nov 12, 2026 on 2025-26 (44k player-games): mean 0.79 predicted vs 0.79 actu
 -1.113 vs -1.138 for a flat position average; 1+ 48.9% vs 48.8%, 2+ 19.3% vs 19.1%, 3+ 7.1% vs 7.1%. Checked on
 2026-27 with priors (9.4k): -1.106 vs -1.131; 1+ 47.7% vs 48.5%, 2+ 18.6% vs 18.7%, 3+ 6.8% vs 6.8%. KO 3 and
 SIZE 10 scored the same within noise.
+
+Dec 22, 2026: SCALE 0.98 -> 0.97. Both seasons ran high at 0.98 (2025-26 0.792 vs 0.785; 2026-27 walk-forward 0.766
+vs 0.753, the live record 7,533 expected vs 7,331). NB log likelihood at 0.97: 2025-26 -1.11327 (0.98: -1.11328),
+2026-27 -1.09654 (-1.09661). A bigger K (500) helped 2026-27 and hurt 2025-26 more, so K stays.
 """
 import os
 import sys
@@ -22,7 +26,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import nbinom
 
-K, KO, SCALE, SIZE = 300, 5, 0.98, 12
+K, KO, SCALE, SIZE = 300, 5, 0.97, 12
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 

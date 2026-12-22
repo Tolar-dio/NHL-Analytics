@@ -616,6 +616,12 @@ function bindWelcome(view) {
     else w.remove();
   });
 }
+// one line on how our numbers have held up, linking to the full Track record (which lives in the footer now)
+function recordLine() {
+  const L = D.model && D.model.live;
+  if (!L || !L.goal || !L.games) return "";
+  return `<p class="record-line"><b>How we've done:</b> across ${L.games.toLocaleString()} games this season we expected ${Math.round(L.goal.pred).toLocaleString()} goal scorers and ${L.goal.act.toLocaleString()} scored, and our scoring chances beat a simple baseline on ${L.goal.nights_beat} of ${L.nights} nights. <a href="#model">Our full track record</a></p>`;
+}
 function renderTonight(view) {
   const T = D.tonight, mine = myTeam(), followed = follows.list();
   if (!T.games.length) {
@@ -652,14 +658,10 @@ function renderTonight(view) {
       <h1>${esc(new Date(T.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }))}: ${games.length} game${games.length === 1 ? "" : "s"}</h1>
       <p class="lede">Each bar is how many goals we expect that team to score tonight, based on the chances both teams create and allow and who's in net. Choose a different goalie and every number on this page updates. Scores update live once the puck drops.</p>
       <div class="slate">${games.map(gameCard).join("")}</div>
+      ${recordLine()}
     </section>
     ${sleeperSection(games)}
     ${linkSection(games, T.props)}
-    ${(T.headlines || []).length ? `<section class="zone">
-      <h2>Tonight's storylines</h2>
-      <p class="lede">What's happening around tonight's games. Tap one for the full preview, which also says whether each storyline is factored into our numbers. More on the <a href="#pulse">Pulse</a> page.</p>
-      ${storyList(T.headlines.slice(0, 6), { game: true, compact: true })}
-    </section>` : ""}
     <section class="zone">
       <h2>Who scores, who stacks points</h2>
       <p class="lede">Every skater's chance to score, to reach 1, 2 or 3+ points, to put 2, 3 or 4+ shots on goal, or to block 1, 2 or 3+ shots tonight, plus each starting goalie's expected saves, with the fair odds each chance works out to. Have a sportsbook price? Type it in and we'll show the expected return. Positive means the book pays more than our number says it should.</p>
@@ -792,48 +794,62 @@ function renderTonight(view) {
 }
 
 // ------------------------------------------------------------------ LEAGUE
-function renderLeague(view) {
+function renderLeague(view, sub) {
   const teams = D.teams, fav = myTeam();
-  const goalies = D.goalies.filter((g) => g.sa >= 60).sort((a, b) => b.gsax - a.gsax);
-  const sorted = sortRows(teams.map((t) => ({ ...t, id: t.team })), S.lSort ||= { key: "pts", dir: -1 });
-  view.innerHTML = `
-    <section class="zone">
-      <h1>Who's actually good</h1>
-      <p class="lede">Records can flatter a team for a while. Chances don't lie for long. Every team is placed by the quality of the chances it creates (left to right) and allows (fewer is higher), per 60 minutes. Up and to the right is where you want to be. ${fav ? `${esc(teamName(fav))}, your team, is the dark dot.` : `<button type="button" class="linkish" data-pickteam>Pick your team</button> to highlight it.`} Tap any team to open it.</p>
-      <div class="figure">${scatterTeams(teams, fav)}</div>
-    </section>
-    <section class="zone">
-      <h2>Standings, with the luck shown</h2>
-      <p class="lede">The standings, plus the two things that make a record misleading. Finishing is goals scored minus what the team's chances usually produce. Goaltending is the chances against minus goals allowed, so positive means the goalies are stealing games. Both swing hard over a few weeks and usually drift back toward zero; a team winning on both is due for a cooler stretch.</p>
-      <div id="standings"></div>
-    </section>
-    <section class="zone" id="lRace" hidden></section>
-    <section class="zone">
-      <h2>Goalies: saves above expected</h2>
-      <p class="lede">How many goals each goalie has saved compared with an average goalie facing the same shots. Goalies with at least 60 shots against (blocked shots excluded). Tap one for his full page: save rate by shot danger, rebounds and every shot he has faced.</p>
-      <div class="figure">${divergingBars(goalies, "gsax", (g) => `${g.name} ${g.team}`,
-        (g) => `<b>${esc(g.name)}</b> ${g.team}<br>${g.gp} GP, ${pct(g.sv_pct, 1)} save rate<br>Allowed ${g.ga} on ${num(g.xga, 1)} expected${g.prev_gsax != null ? `<br>Last season ${signed(g.prev_gsax)}` : ""}<br><span class="dim">Tap for his page</span>`,
-        (g) => `#goalie/${g.id}`)}</div>
-    </section>
-    <section class="zone" id="lClutch" hidden></section>
-    <section class="zone" id="lThreat" hidden></section>`;
-  const draw = () => {
-    const rows = sortRows(teams.map((t) => ({ ...t, id: t.team, rec: `${t.w}-${t.l}-${t.otl}`, gaLuck: t.xga - t.ga })), S.lSort);
-    $("#standings").innerHTML = table(rows, [
-      { key: "team", label: "Team", fmt: (r) => `<a class="who" href="#teams/${r.team}">${r.team}</a>` },
-      { key: "gp", label: "GP" }, { key: "rec", label: "Record", nosort: true }, { key: "pts", label: "Pts" },
-      { key: "xg_pct", label: "xG share", fmt: (r) => pct(r.xg_pct / 100, 1) },
-      { key: "gf", label: "GF" }, { key: "ga", label: "GA" },
-      { key: "g_minus_xg", label: "Finishing", fmt: (r) => divCell(r.g_minus_xg, 8) },
-      { key: "gaLuck", label: "Goaltending", fmt: (r) => divCell(r.gaLuck, 8) },
-    ], S.lSort, "standings-t");
-    if (fav) $(`#standings tr[data-id="${fav}"]`)?.classList.add("is-mine");
-    bindSort($("#standings"), S.lSort, draw);
-  };
-  draw();
-  renderRace($("#lRace")).catch(() => {});
-  renderClutch($("#lClutch")).catch(() => {});
-  renderThreatBoard($("#lThreat")).catch(() => {});
+  S.lSort ||= { key: "pts", dir: -1 };
+  view.innerHTML = `<section class="zone page-head"><h1>League</h1>
+    <p class="lede">Who's actually good, who's hot and whether it's real, the goalies, and the plays that win games. Every number here is judged against the chances behind it.</p></section>`;
+  subTabs(view, "league", [
+    ["standings", "Standings", (el) => {
+      el.innerHTML = `
+        <section class="zone">
+          <h2>Who's actually good</h2>
+          <p class="lede">Records can flatter a team for a while. Chances don't lie for long. Every team is placed by the quality of the chances it creates (left to right) and allows (fewer is higher), per 60 minutes. Up and to the right is where you want to be. ${fav ? `${esc(teamName(fav))}, your team, is the dark dot.` : `<button type="button" class="linkish" data-pickteam>Pick your team</button> to highlight it.`} Tap any team to open it.</p>
+          <div class="figure">${scatterTeams(teams, fav)}</div>
+        </section>
+        <section class="zone">
+          <h2>Standings, with the luck shown</h2>
+          <p class="lede">The standings, plus the two things that make a record misleading. Finishing is goals scored minus what the team's chances usually produce. Goaltending is the chances against minus goals allowed, so positive means the goalies are stealing games. Both swing hard over a few weeks and usually drift back toward zero; a team winning on both is due for a cooler stretch.</p>
+          <div id="standings"></div>
+        </section>
+        <section class="zone" id="lRace" hidden></section>`;
+      const draw = () => {
+        const rows = sortRows(teams.map((t) => ({ ...t, id: t.team, rec: `${t.w}-${t.l}-${t.otl}`, gaLuck: t.xga - t.ga })), S.lSort);
+        $("#standings", el).innerHTML = table(rows, [
+          { key: "team", label: "Team", fmt: (r) => `<a class="who" href="#teams/${r.team}">${r.team}</a>` },
+          { key: "gp", label: "GP" }, { key: "rec", label: "Record", nosort: true }, { key: "pts", label: "Pts" },
+          { key: "xg_pct", label: "xG share", fmt: (r) => pct(r.xg_pct / 100, 1) },
+          { key: "gf", label: "GF" }, { key: "ga", label: "GA" },
+          { key: "g_minus_xg", label: "Finishing", fmt: (r) => divCell(r.g_minus_xg, 8) },
+          { key: "gaLuck", label: "Goaltending", fmt: (r) => divCell(r.gaLuck, 8) },
+        ], S.lSort, "standings-t");
+        if (fav) $(`#standings tr[data-id="${fav}"]`, el)?.classList.add("is-mine");
+        bindSort($("#standings", el), S.lSort, draw);
+      };
+      draw();
+      return renderRace($("#lRace", el)).catch(() => {});
+    }],
+    ["form", "Form", (el) => leagueForm(el)],
+    ["goalies", "Goalies", async (el) => {
+      const goalies = D.goalies.filter((g) => g.sa >= 60).sort((a, b) => b.gsax - a.gsax);
+      el.innerHTML = `<section class="zone">
+          <h2>Saves above expected</h2>
+          <p class="lede">How many goals each goalie has saved compared with an average goalie facing the same shots. Goalies with at least 60 shots against (blocked shots excluded). Tap one for his full page: save rate by shot danger, rebounds and every shot he has faced.</p>
+          <div class="figure">${divergingBars(goalies, "gsax", (g) => `${g.name} ${g.team}`,
+            (g) => `<b>${esc(g.name)}</b> ${g.team}<br>${g.gp} GP, ${pct(g.sv_pct, 1)} save rate<br>Allowed ${g.ga} on ${num(g.xga, 1)} expected${g.prev_gsax != null ? `<br>Last season ${signed(g.prev_gsax)}` : ""}<br><span class="dim">Tap for his page</span>`,
+            (g) => `#goalie/${g.id}`)}</div>
+        </section>
+        <section class="zone" id="gForm"><h2>Lately</h2><p class="note">Loading…</p></section>`;
+      const P = await getJSON("data/pulse.json").catch(() => null);
+      const box = $("#gForm", el);
+      if (box) box.innerHTML = P ? `<h2>Lately</h2>${goalieFormBlock(P)}` : "";
+    }],
+    ["impact", "Impact", async (el) => {
+      el.innerHTML = `<section class="zone" id="lClutch" hidden></section><section class="zone" id="lThreat" hidden></section>`;
+      await Promise.all([renderClutch($("#lClutch", el)).catch(() => {}), renderThreatBoard($("#lThreat", el)).catch(() => {})]);
+    }],
+    ["stories", "Stories", (el) => leagueStories(el)],
+  ], sub);
 }
 
 // ------------------------------------------------------------------ TEAMS
@@ -894,7 +910,7 @@ function renderTeamsHome(view) {
       <div class="tgrid">${DIVISIONS.map(([d, ts]) => `<div><h3>${d}</h3>${[...ts].sort((a, b) => (by[b]?.pts ?? 0) - (by[a]?.pts ?? 0) || (by[a]?.gp ?? 0) - (by[b]?.gp ?? 0)).map(card).join("")}</div>`).join("")}</div>
     </section>`;
 }
-function renderTeams(view, param) {
+function renderTeams(view, param, sub) {
   if (!param || param === "all" || !TEAM_NAME[param.toUpperCase()]) {
     if (!param && myTeam()) { history.replaceState(null, "", "#teams/" + myTeam()); param = myTeam(); }
     else return renderTeamsHome(view);
@@ -903,7 +919,6 @@ function renderTeams(view, param) {
   const t = D.teams.find((x) => x.team === team);
   const abbrs = D.teams.map((x) => x.team).sort();
   const sk = D.skaters.filter((s) => s.team === team);
-  const shots = sk.flatMap((s) => (D.shots[s.id] || []).map((x) => [...x.slice(0, 7), x[7] || 0, s.id]));
   const gl = D.goalies.filter((g) => g.team === team);
   const rank = [...D.teams].sort((a, b) => b.pts - a.pts || a.gp - b.gp).findIndex((x) => x.team === team) + 1;
   const finishing = t ? t.g_minus_xg : 0, keeping = t ? t.xga - t.ga : 0;
@@ -914,74 +929,90 @@ function renderTeams(view, param) {
   ].join(" ");
   S.tSort ||= { key: "pts", dir: -1 };
   view.innerHTML = `
-    <section class="zone tcol team-head" style="${tc(team)}">
+    <section class="zone tcol team-head page-head" style="${tc(team)}">
       <div class="controls"><a class="crumbs-a" href="#teams/all">All teams</a>
         <select id="teamPick" aria-label="Team">${abbrs.map((a) => `<option value="${a}" ${a === team ? "selected" : ""}>${esc(teamName(a))}</option>`).join("")}</select>
         ${mine === team ? `<span class="tag tag-mine">Your team</span>` : `<button type="button" class="follow" data-setteam="${team}">Make this my team</button>`}</div>
       <h1>${esc(teamName(team))}</h1>
       <p class="lede">${t ? `<b>${t.w}-${t.l}-${t.otl}, ${t.pts} points</b>, ${ordinal(rank)} in the league. ` : ""}${story}</p>
-      <div id="teamTake"></div>
-      <div id="teamStory"></div>
-      <div class="stat-row" id="teamTiles"></div>
-    </section>
-    <section class="zone grid-2">
-      <div class="figure"><h3>Every unblocked shot this season</h3><p class="note">Bigger dots were better chances. Red dots went in. Tap one for who, when and how.</p>
-        ${shotMap(rinkSVG(shots, { label: `${team} shot map`, scale: 0.7 }), shots, { kind: "team", team, names: Object.fromEntries(sk.map((s) => [s.id, s.name])) })}
-        <div class="legend"><span><i style="background:var(--blue);opacity:.5"></i>Shot or miss</span><span><i style="background:var(--red)"></i>Goal</span></div></div>
-      <div><h3>Game by game</h3><p class="note">Chances created above the line, chances allowed below, every game in order. Hover or tap a game for the score.</p>
-        <div id="teamTrend" class="figure trend-fig"></div>
-        <h3 style="margin-top:20px">Goalies</h3>
-        ${gl.length ? table(gl.map((g) => ({ ...g })), [
-          { key: "name", label: "Goalie", nosort: true, fmt: (g) => goalieLink(g.id, g.name) },
-          { key: "gp", label: "GP", nosort: true }, { key: "sv_pct", label: "Save rate", nosort: true, fmt: (g) => pct(g.sv_pct, 1) },
-          { key: "gsax", label: "Saves above expected", nosort: true, fmt: (g) => divCell(g.gsax, 8) },
-        ], null, "tg") : `<p class="empty">No goalie data yet.</p>`}
-      </div>
-    </section>
-    <section class="zone buzz" id="teamRoom" hidden></section>
-    <section class="zone" id="teamTactics" hidden></section>
-    <section class="zone"><h2>Skaters</h2><p class="lede">Tap a column to sort. xG is the expected goals from a player's own shots. "Team better with him" compares the team's share of five-on-five chances with him on the ice to its share without him: +5 means five points better.</p><div id="teamSk"></div></section>
-    <div id="teamNews"></div>`;
-  const draw = () => { $("#teamSk").innerHTML = table(sortRows(sk, S.tSort), skaterCols(), S.tSort, "tsk"); bindSort($("#teamSk"), S.tSort, draw); };
-  draw();
-  const here = location.hash;
-  Promise.all([getJSON("data/team_profiles.json").catch(() => ({})), getJSON("data/games/index.json")]).then(([prof, idx]) => {
-    if (location.hash !== here) return;
-    const P = prof[team] || {}, tile = (v, label, sub) => `<div class="stat"><b>${v}</b><span>${label}</span>${sub ? `<small>${sub}</small>` : ""}</div>`;
-    const lg = (k) => { const v = Object.values(prof).map((x) => x[k]).filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
-    const vsLg = (k, hib) => { const a = lg(k); if (a == null || P[k] == null) return ""; const d = P[k] - a; return `${hib ? (d >= 0 ? "better" : "worse") : (d <= 0 ? "better" : "worse")} than average (${num(a, 2)})`; };
-    $("#teamTiles").innerHTML = t ? [
-      tile(pct(t.xg_pct / 100), "Share of expected goals", "all situations"),
-      tile(P.xg5_share == null ? "–" : pct(P.xg5_share), "At five on five"),
-      tile(num(P.pp_xg_pg, 2), "Power play xG a game", vsLg("pp_xg_pg", true)),
-      tile(num(P.pk_xga_pg, 2), "Penalty kill xG allowed", vsLg("pk_xga_pg", false)),
-      tile(`${num(P.pen_taken_pg, 1)} / ${num(P.pen_drawn_pg, 1)}`, "Penalties taken / drawn", "per game"),
-      tile(signed(t.g_minus_xg), "Finishing", "goals minus expected"),
-      tile(signed(t.xga - t.ga), "Goaltending", "goals saved above expected"),
-    ].join("") : "";
-    $("#teamTrend").innerHTML = trendChart(team, idx);
-    writerInto($("#teamTake"), `writeups/teams/${team}.json`, { kicker: "Our take" });
-    if ((P.story || []).length) $("#teamStory").innerHTML = `<h3 class="kicker">Storylines</h3><ul class="notes team-notes">${P.story.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
-    getJSON("data/features.json").then((fs) => {   // the latest deep dive on this team
-      const f = (fs || []).find((x) => x.kind === "team" && x.subject && x.subject.team === team);
-      if (f && location.hash === here && $("#teamStory")) $("#teamStory").insertAdjacentHTML("beforeend", featureLink(f));
-    }).catch(() => {});
-  }).catch(() => {});
-  teamNews(team).then((r) => {
-    const el = $("#teamNews");
-    if (location.hash !== here || !el) return;
-    el.outerHTML = r ? r.html : "";
-    const blk = view.querySelector(".media-block"); if (r && blk) bindMedia(blk, r.listen);
-  }).catch(() => {});
-  teamLog(team).then((html) => { if (location.hash === here) view.insertAdjacentHTML("beforeend", html); }).catch(() => {});
-  renderTactics($("#teamTactics"), team).catch(() => {});
-  renderRoom($("#teamRoom"), team).catch(() => {});
-  getJSON("data/depth.json").then((dj) => {   // injured regulars and who's getting their minutes (site/depthchart.py)
-    const outs = Object.values(dj.players || {}).filter((x) => x.team === team && x.status && x.text);
-    if (!outs.length || location.hash !== here || !$("#teamStory")) return;
-    $("#teamStory").insertAdjacentHTML("afterend", `<div class="ripples"><h3 class="kicker">Who's out, and who's filling in</h3>
-      <ul class="notes">${outs.map((x) => `<li><b>${playerLink(x.id, x.name)}</b> <span class="dim">(${esc(x.status)}; ${esc(x.role)})</span>. ${esc(x.text)}</li>`).join("")}</ul></div>`);
-  }).catch(() => {});
+    </section>`;
+  const here = location.hash.split("/").slice(0, 2).join("/");
+  const still = () => location.hash.split("/").slice(0, 2).join("/") === here;
+  subTabs(view, `teams/${team}`, [
+    ["overview", "Overview", async (el) => {
+      el.innerHTML = `<div class="zone"><div id="teamTake"></div><div id="teamStory"></div><div class="stat-row" id="teamTiles"></div></div>
+        <section class="zone grid-2">
+          <div class="figure"><h3>Every unblocked shot this season</h3><div id="teamShots"><p class="note">Loading shots…</p></div></div>
+          <div><h3>Game by game</h3><p class="note">Chances created above the line, chances allowed below, every game in order. Hover or tap a game for the score.</p>
+            <div id="teamTrend" class="figure trend-fig"></div>
+            <h3 style="margin-top:20px">Goalies</h3>
+            ${gl.length ? table(gl.map((g) => ({ ...g })), [
+              { key: "name", label: "Goalie", nosort: true, fmt: (g) => goalieLink(g.id, g.name) },
+              { key: "gp", label: "GP", nosort: true }, { key: "sv_pct", label: "Save rate", nosort: true, fmt: (g) => pct(g.sv_pct, 1) },
+              { key: "gsax", label: "Saves above expected", nosort: true, fmt: (g) => divCell(g.gsax, 8) },
+            ], null, "tg") : `<p class="empty">No goalie data yet.</p>`}
+          </div>
+        </section>`;
+      writerInto($("#teamTake", el), `writeups/teams/${team}.json`, { kicker: "Our take" });
+      getJSON(`data/team_shots/${team}.json`).catch(() => []).then((shots) => {
+        if (!still() || !$("#teamShots", el)) return;
+        $("#teamShots", el).innerHTML = `<p class="note">Bigger dots were better chances. Red dots went in. Tap one for who, when and how.</p>
+          ${shotMap(rinkSVG(shots, { label: `${team} shot map`, scale: 0.7 }), shots, { kind: "team", team, names: Object.fromEntries(D.skaters.map((s) => [s.id, s.name])) })}
+          <div class="legend"><span><i style="background:var(--blue);opacity:.5"></i>Shot or miss</span><span><i style="background:var(--red)"></i>Goal</span></div>`;
+      });
+      const [prof, idx] = await Promise.all([getJSON("data/team_profiles.json").catch(() => ({})), getJSON("data/games/index.json")]);
+      if (!still()) return;
+      const P = prof[team] || {};
+      const lg = (k) => { const v = Object.values(prof).map((x) => x[k]).filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+      const vsLg = (k, hib) => { const a = lg(k); if (a == null || P[k] == null) return ""; const d = P[k] - a; return `${hib ? (d >= 0 ? "better" : "worse") : (d <= 0 ? "better" : "worse")} than average (${num(a, 2)})`; };
+      const tile = (v, label, s_) => `<div class="stat"><b>${v}</b><span>${label}</span>${s_ ? `<small>${s_}</small>` : ""}</div>`;
+      $("#teamTiles", el).innerHTML = t ? [
+        tile(pct(t.xg_pct / 100), "Share of expected goals", "all situations"),
+        tile(P.xg5_share == null ? "–" : pct(P.xg5_share), "At five on five"),
+        tile(num(P.pp_xg_pg, 2), "Power play xG a game", vsLg("pp_xg_pg", true)),
+        tile(num(P.pk_xga_pg, 2), "Penalty kill xG allowed", vsLg("pk_xga_pg", false)),
+        tile(`${num(P.pen_taken_pg, 1)} / ${num(P.pen_drawn_pg, 1)}`, "Penalties taken / drawn", "per game"),
+        tile(signed(t.g_minus_xg), "Finishing", "goals minus expected"),
+        tile(signed(t.xga - t.ga), "Goaltending", "goals saved above expected"),
+      ].join("") : "";
+      $("#teamTrend", el).innerHTML = trendChart(team, idx);
+      if ((P.story || []).length) $("#teamStory", el).innerHTML = `<h3 class="kicker">Storylines</h3><ul class="notes team-notes">${P.story.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+      getJSON("data/features.json").then((fs) => {   // the latest deep dive on this team
+        const f = (fs || []).find((x) => x.kind === "team" && x.subject && x.subject.team === team);
+        if (f && still() && $("#teamStory", el)) $("#teamStory", el).insertAdjacentHTML("beforeend", featureLink(f));
+      }).catch(() => {});
+      getJSON("data/depth.json").then((dj) => {   // injured regulars and who's getting their minutes (site/depthchart.py)
+        const outs = Object.values(dj.players || {}).filter((x) => x.team === team && x.status && x.text);
+        if (!outs.length || !still() || !$("#teamStory", el)) return;
+        $("#teamStory", el).insertAdjacentHTML("afterend", `<div class="ripples"><h3 class="kicker">Who's out, and who's filling in</h3>
+          <ul class="notes">${outs.map((x) => `<li><b>${playerLink(x.id, x.name)}</b> <span class="dim">(${esc(x.status)}; ${esc(x.role)})</span>. ${esc(x.text)}</li>`).join("")}</ul></div>`);
+      }).catch(() => {});
+    }],
+    ["lines", "Lines", async (el) => {
+      el.innerHTML = `<section class="zone" id="teamTactics"><p class="note">Loading lines and deployment…</p></section>`;
+      await renderTactics($("#teamTactics", el), team);
+      if (/Loading lines/.test($("#teamTactics", el).textContent)) $("#teamTactics", el).innerHTML = `<p class="empty">No line data for ${team} yet.</p>`;
+      $("#teamTactics", el).hidden = false;
+    }],
+    ["players", "Players", (el) => {
+      el.innerHTML = `<section class="zone"><h2>Skaters</h2><p class="lede">Tap a column to sort. xG is the expected goals from a player's own shots. "Team better with him" compares the team's share of five-on-five chances with him on the ice to its share without him: +5 means five points better.</p><div id="teamSk"></div></section>`;
+      const draw = () => { $("#teamSk", el).innerHTML = table(sortRows(sk, S.tSort), skaterCols(), S.tSort, "tsk"); bindSort($("#teamSk", el), S.tSort, draw); };
+      draw();
+    }],
+    ["games", "Games", async (el) => {
+      el.innerHTML = `<p class="note">Loading the season…</p>`;
+      const html = await teamLog(team);
+      if (still()) el.innerHTML = html;
+    }],
+    ["news", "News", async (el) => {
+      el.innerHTML = `<section class="zone buzz" id="teamRoom" hidden></section><div id="teamNews"></div><p class="empty" id="tNoNews" hidden>Nothing new on ${team} in the last few days.</p>`;
+      const [, r] = await Promise.all([renderRoom($("#teamRoom", el), team).catch(() => {}), teamNews(team).catch(() => null)]);
+      if (!still()) return;
+      const n = $("#teamNews", el);
+      if (n) { n.outerHTML = r ? r.html : ""; const blk = el.querySelector(".media-block"); if (r && blk) bindMedia(blk, r.listen); }
+      if ($("#teamRoom", el).hidden && !r) $("#tNoNews", el).hidden = false;
+    }],
+  ], sub);
   $("#teamPick").addEventListener("change", (e) => (location.hash = "#teams/" + e.target.value));
   $("[data-setteam]", view)?.addEventListener("click", (e) => { setMyTeam(e.target.dataset.setteam); route(); });
 }
@@ -1083,7 +1114,7 @@ function renderPlayersHome(view) {
   $("#pMin").addEventListener("input", (e) => { S.pMin = +e.target.value || 0; draw(); });
   bindPlayerSearch(view);
 }
-function renderPlayers(view, param) {
+function renderPlayers(view, param, sub) {
   if (!param) return renderPlayersHome(view);
   const p = D.skaters.find((s) => s.id === +param);
   if (!p) {
@@ -1091,16 +1122,15 @@ function renderPlayers(view, param) {
     view.innerHTML = `<section class="zone"><p class="crumbs"><a href="#players">Players</a></p><h1>Player not found</h1><p class="lede">He hasn't played an NHL game this season. Try the search on the <a href="#players">Players</a> page.</p></section>`;
     return;
   }
-  const shots = D.shots[p.id] || [];
-  const tile = (v, label, sub) => `<div class="stat"><b>${v}</b><span>${label}</span>${sub ? `<small>${sub}</small>` : ""}</div>`;
+  const tile = (v, label, sub_) => `<div class="stat"><b>${v}</b><span>${label}</span>${sub_ ? `<small>${sub_}</small>` : ""}</div>`;
   const meter = (label, pctl, val) => pctl == null ? "" : `<div class="meter"><span>${label}</span><span class="bar-track" data-tip="${esc(`${Math.round(100 * pctl)}th percentile in the league`)}"><span class="bar-fill" style="width:${100 * pctl}%"></span></span><span class="val">${val}</span></div>`;
   const last = p.p_gp ? `Last season${p.p_team && p.p_team !== p.team ? ` with ${p.p_team}` : ""}: ${p.p_g} G, ${p.p_pts} P in ${p.p_gp} GP` : "No NHL games last season";
   view.innerHTML = `
-    <section class="zone">
+    <section class="zone page-head">
       <p class="crumbs"><a href="#players">Players</a></p>
       ${searchBox()}
       <div class="phead tcol" style="${tc(p.team)}">
-        <div class="ph-photo"><img src="https://assets.nhle.com/mugs/nhl/${esc(D.meta.season)}/${esc(p.team)}/${p.id}.png" alt="" width="128" height="128"
+        <div class="ph-photo"><img src="${mugUrl(p.team, p.id)}" alt="" width="128" height="128" decoding="async"
           onerror="this.parentNode.classList.add('ph-none'); this.remove()">${p.num != null ? `<span class="ph-num">${p.num}</span>` : ""}</div>
         <div class="ph-text"><h1>${esc(p.name)}</h1>
           <div class="meta"><a href="#teams/${p.team}">${esc(teamName(p.team))}</a>, ${p.pos === "D" ? "defense" : "forward"}, ${p.gp} games, ${num(p.toi_pg, 1)} minutes a night</div>
@@ -1113,86 +1143,101 @@ function renderPlayers(view, param) {
         ${tile(p.sog, "Shots", `${p.hits} hits, ${p.blk} blocks`)}
       </div>
       <p class="verdict">${esc(verdictFor(p))}</p>
-      <div id="pTake"></div>
-      <div id="pStory"></div>
-    </section>
-    <section class="zone buzz" id="pBuzz" hidden></section>
-    <section class="zone grid-2 grid-top">
-      <div class="figure"><h3>Shot map</h3><p class="note">${shots.length} unblocked shots this season. Bigger dots were better chances; red went in. Tap one for the details.</p>
+    </section>`;
+  const here = location.hash.split("/").slice(0, 2).join("/");
+  const still = () => location.hash.split("/").slice(0, 2).join("/") === here;
+  const fileP = getJSON(`data/players/${p.id}.json`).then((f) => (Array.isArray(f) ? { log: f } : f));
+  fileP.then((f) => { if (still() && f.story && $("#pBio")) $("#pBio").innerHTML = playerBio(f.story); }).catch(() => {});
+  subTabs(view, `players/${p.id}`, [
+    ["overview", "Overview", async (el) => {
+      el.innerHTML = `<div class="zone"><div id="pTake"></div><div id="pStory"></div></div>
+        <section class="zone grid-2 grid-top">
+          <div class="figure"><h3>Shot map</h3><div id="pShots"><p class="note">Loading his shots…</p></div></div>
+          <div>
+            <h3>What we expect from him</h3>
+            <p class="note">${esc(last)}.</p>
+            ${meter("Our estimate", Math.min(1, (p.m_ixg60 || 0) / 1.6), `${num(p.m_ixg60, 2)} xG/60`)}
+            ${meter("This season", Math.min(1, (p.ixg60 || 0) / 1.6), `${num(p.ixg60, 2)} xG/60`)}
+            ${meter("Last season", p.p_ixg60 == null ? null : Math.min(1, p.p_ixg60 / 1.6), `${num(p.p_ixg60, 2)} xG/60`)}
+            <p class="note">Expected goals from his own shots per 60 minutes. Our estimate is what tonight's odds use: this season's rate, pulled toward last season and his role, because a few weeks of games is too few to trust on their own.</p>
+            <h3 style="margin-top:22px">Skating and shooting, tracked</h3>
+            ${p.max_speed_pctile == null ? `<p class="note">No NHL Edge tracking for him yet.</p>` : `
+              ${meter("Top speed", p.max_speed_pctile, `${num(p.max_speed_mph, 1)} mph`)}
+              ${meter("20+ mph bursts", p.bursts_pctile, `${p.bursts_20mph}`)}
+              ${meter("Hardest shot", p.top_shot_pctile, `${num(p.top_shot_mph, 1)} mph`)}
+              ${meter("Distance skated", p.distance_pctile, `${Math.round(100 * p.distance_pctile)}th pct`)}
+              <p class="note">From the NHL's player tracking (EDGE). Bars show his percentile among all NHL skaters this season.</p>`}
+            <div id="pEdge"></div>
+          </div>
+        </section>
+        <section class="zone plays" id="pRange" hidden></section>`;
+      writerInto($("#pTake", el), `writeups/players/${p.id}.json`, { kicker: "Our take" });
+      const f = await fileP;
+      if (!still()) return;
+      const shots = f.shots || [];
+      $("#pShots", el).innerHTML = `<p class="note">${shots.length} unblocked shots this season. Bigger dots were better chances; red went in. Tap one for the details.</p>
         ${shotMap(rinkSVG(shots, { label: `${p.name} shot map` }), shots, { kind: "player", id: p.id, name: p.name })}
-        <div class="legend"><span><i style="background:var(--blue);opacity:.5"></i>Shot or miss</span><span><i style="background:var(--red)"></i>Goal</span></div></div>
-      <div>
-        <h3>What we expect from him</h3>
-        <p class="note">${esc(last)}.</p>
-        ${meter("Our estimate", Math.min(1, (p.m_ixg60 || 0) / 1.6), `${num(p.m_ixg60, 2)} xG/60`)}
-        ${meter("This season", Math.min(1, (p.ixg60 || 0) / 1.6), `${num(p.ixg60, 2)} xG/60`)}
-        ${meter("Last season", p.p_ixg60 == null ? null : Math.min(1, p.p_ixg60 / 1.6), `${num(p.p_ixg60, 2)} xG/60`)}
-        <p class="note">Expected goals from his own shots per 60 minutes. Our estimate is what tonight's odds use: this season's rate, pulled toward last season and his role, because a few weeks of games is too few to trust on their own.</p>
-        <h3 style="margin-top:22px">Skating and shooting, tracked</h3>
-        ${p.max_speed_pctile == null ? `<p class="note">No NHL Edge tracking for him yet.</p>` : `
-          ${meter("Top speed", p.max_speed_pctile, `${num(p.max_speed_mph, 1)} mph`)}
-          ${meter("20+ mph bursts", p.bursts_pctile, `${p.bursts_20mph}`)}
-          ${meter("Hardest shot", p.top_shot_pctile, `${num(p.top_shot_mph, 1)} mph`)}
-          ${meter("Distance skated", p.distance_pctile, `${Math.round(100 * p.distance_pctile)}th pct`)}
-          <p class="note">From the NHL's player tracking (EDGE). Bars show his percentile among all NHL skaters this season.</p>`}
-        <div id="pEdge"></div>
-      </div>
-    </section>
-    <section class="zone plays" id="pRange" hidden></section>
-    <section class="zone plays" id="pThreat" hidden></section>
-    <section class="zone path" id="pPath" hidden></section>
-    <section class="zone plays" id="pValue" hidden></section>
-    <section class="zone plays" id="pDef" hidden></section>
-    <section class="zone plays" id="pPlays" hidden></section>
-    <section class="zone" id="pLike" hidden></section>
-    <section class="zone" id="pReel" hidden></section>
-    <section class="zone"><h2>Game by game</h2><p class="lede">Every game this season, newest first. xG is the expected goals from his own shots; on-ice xG ± is chances for minus chances against while he was on the ice. Tap a game to open it.</p>
-      <div id="pLog"><p class="note">Loading his games…</p></div></section>
-    <div id="pMedia"></div>`;
-
-  const here = location.hash;
-  getJSON(`data/players/${p.id}.json`).then((file) => {
-    if (location.hash !== here || !$("#pLog")) return;
-    const rows = Array.isArray(file) ? file : file.log || [], ed = Array.isArray(file) ? null : file.edge;
-    if (ed && $("#pEdge")) $("#pEdge").innerHTML = edgeBlock(ed, rows);
-    if (!Array.isArray(file) && file.story && $("#pBio")) $("#pBio").innerHTML = playerBio(file.story);
-    if (!Array.isArray(file) && $("#pRange")) renderRange($("#pRange"), file, p);
-    if (!Array.isArray(file) && $("#pThreat")) renderThreat($("#pThreat"), file, p);
-    if (!Array.isArray(file) && file.like && $("#pLike")) renderLike($("#pLike"), file.like, p.name);
-    if (!Array.isArray(file) && file.dossier && $("#pPath")) renderPath($("#pPath"), file.dossier, p.name);
-    if (!Array.isArray(file) && file.eh && $("#pValue")) renderValue($("#pValue"), file.eh, p.id).catch(() => {});
-    if (!Array.isArray(file) && file.defense && $("#pDef")) renderDefense($("#pDef"), { ...file.defense, name: p.name }, p.id, { eh: file.eh, a3z: file.a3z }).catch(() => {});
-    if (!Array.isArray(file) && file.a3z && $("#pPlays")) renderPlays($("#pPlays"), file.a3z, p.id, p.name).catch(() => {});
-    if ($("#pReel")) renderReel($("#pReel"), Array.isArray(file) ? [] : file.reel, rows, p.name).catch(() => {});
-    writerInto($("#pTake"), `writeups/players/${p.id}.json`, { kicker: "Our take" });
-    if (!Array.isArray(file) && file.story && $("#pStory")) $("#pStory").innerHTML = playerStory(file.story);
-    getJSON("data/features.json").then((fs) => {   // a deep dive on him, if there is one
-      const f = (fs || []).find((x) => x.kind === "player" && x.subject && x.subject.id === p.id);
-      if (f && location.hash === here && $("#pStory")) $("#pStory").insertAdjacentHTML("beforeend", featureLink(f));
-    }).catch(() => {});
-    const anyMiles = rows.some((x) => x.miles != null), anyMph = rows.some((x) => x.mph);
-    const res = (x) => `<b class="res res-${x.res}">${x.res}</b>`;
-    $("#pLog").innerHTML = rows.length ? table([...rows].reverse().map((x) => ({ ...x, pm: (x.xgf ?? 0) - (x.xga ?? 0), pts: x.g + x.a })), [
-      { key: "date", label: "Game", nosort: true, fmt: (x) => `<a href="#game/${x.id}">${shortDate(x.date)} ${x.home ? "vs" : "@"} ${x.opp}</a>` },
-      { key: "res", label: "Result", nosort: true, fmt: (x) => `${res(x)} <span class="sub">${x.gf}-${x.ga}</span>` },
-      { key: "toi", label: "TOI", nosort: true, fmt: (x) => num(x.toi, 1) },
-      { key: "g", label: "G", nosort: true }, { key: "a", label: "A", nosort: true },
-      { key: "sog", label: "Shots", nosort: true },
-      { key: "ixg", label: "xG", nosort: true, fmt: (x) => num(x.ixg, 2) },
-      { key: "pm", label: "On-ice xG ±", nosort: true, fmt: (x) => divCell(x.pm, 1.5, 2), cls: "hide-sm" },
-      ...(anyMiles ? [{ key: "miles", label: "Miles", nosort: true, fmt: (x) => (x.miles == null ? `<span class="dim">–</span>` : num(x.miles, 2)), cls: "hide-sm" }] : []),
-      ...(anyMph ? [{ key: "mph", label: "Top shot", nosort: true, fmt: (x) => (x.mph ? `${num(x.mph, 1)}` : `<span class="dim">–</span>`), cls: "hide-sm" }] : []),
-    ], null, "plog") + (anyMiles || anyMph ? `<p class="note hide-sm">Miles skated and shot speeds are NHL EDGE tracking. The public feed only covers each player's last ten games and his ten hardest shots, so earlier games and slower shots show a dash.</p>` : "")
-      : `<p class="note">No games yet this season.</p>`;
-  }).catch(() => { const el = $("#pLog"); if (el) el.innerHTML = `<p class="note">Game log unavailable.</p>`; });
-  renderBuzz($("#pBuzz"), p.id, p.name).catch(() => {});
-  relatedMedia(null, p.id, `${p.name} in the news`).then((r) => {
-    const el = $("#pMedia");
-    if (location.hash !== here || !el) return;
-    el.outerHTML = r ? r.html : "";
-    const blk = view.querySelector(".media-block"); if (r && blk) bindMedia(blk, r.listen);
-  }).catch(() => {});
+        <div class="legend"><span><i style="background:var(--blue);opacity:.5"></i>Shot or miss</span><span><i style="background:var(--red)"></i>Goal</span></div>`;
+      if (f.edge) $("#pEdge", el).innerHTML = edgeBlock(f.edge, f.log || []);
+      if (f.story) $("#pStory", el).innerHTML = playerStory(f.story);
+      renderRange($("#pRange", el), f, p);
+      getJSON("data/features.json").then((fs) => {   // a deep dive on him, if there is one
+        const ft = (fs || []).find((x) => x.kind === "player" && x.subject && x.subject.id === p.id);
+        if (ft && still() && $("#pStory", el)) $("#pStory", el).insertAdjacentHTML("beforeend", featureLink(ft));
+      }).catch(() => {});
+    }],
+    ["plays", "How he plays", async (el) => {
+      el.innerHTML = `<p class="note">Loading…</p>`;
+      const f = await fileP;
+      if (still()) renderHowHePlays(el, f, p);
+    }],
+    ["career", "Career", async (el) => {
+      el.innerHTML = `<section class="zone path" id="pPath"><p class="note">Loading his path to the NHL…</p></section>`;
+      const f = await fileP;
+      if (!still()) return;
+      if (f.dossier) renderPath($("#pPath", el), f.dossier, p.name);
+      else $("#pPath", el).innerHTML = `<p class="empty">No career record for him yet.</p>`;
+    }],
+    ["games", "Games", async (el) => {
+      el.innerHTML = `<section class="zone"><h2>Game by game</h2><p class="lede">Every game this season, newest first. xG is the expected goals from his own shots; on-ice xG ± is chances for minus chances against while he was on the ice. Tap a game to open it.</p>
+        <div id="pLog"><p class="note">Loading his games…</p></div></section><section class="zone" id="pReel" hidden></section>`;
+      const f = await fileP;
+      if (!still()) return;
+      $("#pLog", el).innerHTML = playerLogTable(f.log || []);
+      renderReel($("#pReel", el), f.reel, f.log || [], p.name).catch(() => {});
+    }],
+    ["news", "News", (el) => playerNews(el, p, still)],
+  ], sub);
   bindPlayerSearch(view);
+}
+// his game log as a table (the Games sub-tab)
+function playerLogTable(rows) {
+  if (!rows.length) return `<p class="note">No games yet this season.</p>`;
+  const anyMiles = rows.some((x) => x.miles != null), anyMph = rows.some((x) => x.mph);
+  const res = (x) => `<b class="res res-${x.res}">${x.res}</b>`;
+  return table([...rows].reverse().map((x) => ({ ...x, pm: (x.xgf ?? 0) - (x.xga ?? 0), pts: x.g + x.a })), [
+    { key: "date", label: "Game", nosort: true, fmt: (x) => `<a href="#game/${x.id}">${shortDate(x.date)} ${x.home ? "vs" : "@"} ${x.opp}</a>` },
+    { key: "res", label: "Result", nosort: true, fmt: (x) => `${res(x)} <span class="sub">${x.gf}-${x.ga}</span>` },
+    { key: "toi", label: "TOI", nosort: true, fmt: (x) => num(x.toi, 1) },
+    { key: "g", label: "G", nosort: true }, { key: "a", label: "A", nosort: true },
+    { key: "sog", label: "Shots", nosort: true },
+    { key: "ixg", label: "xG", nosort: true, fmt: (x) => num(x.ixg, 2) },
+    { key: "pm", label: "On-ice xG ±", nosort: true, fmt: (x) => divCell(x.pm, 1.5, 2), cls: "hide-sm" },
+    ...(anyMiles ? [{ key: "miles", label: "Miles", nosort: true, fmt: (x) => (x.miles == null ? `<span class="dim">–</span>` : num(x.miles, 2)), cls: "hide-sm" }] : []),
+    ...(anyMph ? [{ key: "mph", label: "Top shot", nosort: true, fmt: (x) => (x.mph ? `${num(x.mph, 1)}` : `<span class="dim">–</span>`), cls: "hide-sm" }] : []),
+  ], null, "plog") + (anyMiles || anyMph ? `<p class="note hide-sm">Miles skated and shot speeds are NHL EDGE tracking. The public feed only covers each player's last ten games and his ten hardest shots, so earlier games and slower shots show a dash.</p>` : "");
+}
+// one News tab: what reporters and outlets are saying (the buzz) and the stories and media that mention him
+async function playerNews(el, p, still) {
+  el.innerHTML = `<section class="zone buzz" id="pBuzz" hidden></section><div id="pMedia"></div><p class="empty" id="pNoNews" hidden>Nothing about him in the last few days.</p>`;
+  const [, r] = await Promise.all([
+    renderBuzz($("#pBuzz", el), p.id, p.name).catch(() => {}),
+    relatedMedia(null, p.id, `${p.name} in the news`).catch(() => null),
+  ]);
+  if (!still()) return;
+  const m = $("#pMedia", el);
+  if (m) { m.outerHTML = r ? r.html : ""; const blk = el.querySelector(".media-block"); if (r && blk) bindMedia(blk, r.listen); }
+  if ($("#pBuzz", el).hidden && !r) $("#pNoNews", el).hidden = false;
 }
 
 // ------------------------------------------------------------------ FANTASY
@@ -1383,9 +1428,51 @@ function renderModel(view) {
 }
 
 // ------------------------------------------------------------------ router
-const ROUTES = { tonight: renderTonight, games: renderGames, game: renderGame, preview: renderPreview, goals: renderGoals, live: renderLive, news: renderNews, feature: renderFeature, pulse: renderPulse, league: renderLeague,
+const ROUTES = { tonight: renderTonight, games: renderGames, game: renderGame, preview: renderPreview, goals: renderGoals, live: renderLive, news: renderNews, feature: renderFeature, league: (v, p) => renderLeague(v, p),
   teams: renderTeams, players: renderPlayers, goalie: renderGoalie, fantasy: renderFantasy, model: renderModel, about: renderAbout };
-const TAB_OF = { game: "games", goals: "games", preview: "tonight", live: "tonight", feature: "news", goalie: "players" };
+const TAB_OF = { game: "games", goals: "games", preview: "tonight", live: "tonight", feature: "news", goalie: "players", model: "", about: "" };
+// old addresses that still arrive from shared links: the Pulse now lives inside League
+const MOVED = { pulse: (p) => `league/${p === "tonight" ? "stories" : p === "league" ? "goalies" : "form"}` };
+
+// Sub-tabs inside a page (player, goalie, team, League). Each panel renders the first time it's opened, so a page
+// only fetches and draws what the visitor looks at. The choice goes in the address (#players/<id>/career) without
+// adding a history entry, so Back still leaves the page.
+function subTabs(root, base, tabs, current) {
+  const first = tabs.some((t) => t[0] === current) ? current : tabs[0][0];
+  root.insertAdjacentHTML("beforeend", `<div class="subtabs-wrap"><div class="subtabs" role="tablist" aria-label="Sections">${tabs.map(([k, l]) =>
+    `<button type="button" role="tab" id="st-${k}" aria-controls="sp-${k}" aria-selected="${k === first}" tabindex="${k === first ? 0 : -1}" data-stab="${k}">${l}</button>`).join("")}</div></div>
+    ${tabs.map(([k]) => `<div class="subpanel" role="tabpanel" id="sp-${k}" aria-labelledby="st-${k}" ${k === first ? "" : "hidden"}></div>`).join("")}`);
+  const bar = root.querySelector(".subtabs-wrap"), m = $(".masthead"), done = new Set();
+  bar.style.top = m && getComputedStyle(m).position === "sticky" ? `${m.offsetHeight}px` : "0px";
+  const show = (k, focus, user) => {
+    bar.querySelectorAll("[data-stab]").forEach((b) => { const on = b.dataset.stab === k; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); if (on && user) b.scrollIntoView({ block: "nearest", inline: "nearest" }); });
+    root.querySelectorAll(":scope > .subpanel").forEach((p) => (p.hidden = p.id !== `sp-${k}`));
+    const panel = root.querySelector(`#sp-${k}`);
+    if (!done.has(k)) {
+      done.add(k);
+      try {
+        const r = tabs.find((t) => t[0] === k)[2](panel);
+        if (r && r.catch) r.catch((e) => (panel.innerHTML = `<p class="empty">This section didn't load (${esc(e.message)}).</p>`));
+        Promise.resolve(r).then(() => countUp(panel));
+      } catch (e) { panel.innerHTML = `<p class="empty">This section didn't load (${esc(e.message)}).</p>`; }
+    }
+    if (user) {
+      history.replaceState(null, "", `#${base}/${k}`);
+      const stick = parseFloat(bar.style.top || 0);
+      if (bar.getBoundingClientRect().top <= stick + 1) scrollTo(0, scrollY + bar.getBoundingClientRect().top - stick);
+    }
+  };
+  bar.addEventListener("click", (e) => { const t = e.target.closest("[data-stab]"); if (t) show(t.dataset.stab, false, true); });
+  bar.addEventListener("keydown", (e) => {
+    if (!e.target.matches("[data-stab]") || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    e.preventDefault();
+    const i = tabs.findIndex((t) => t[0] === e.target.dataset.stab), n = tabs.length;
+    const j = e.key === "Home" ? 0 : e.key === "End" ? n - 1 : (i + (e.key === "ArrowRight" ? 1 : n - 1)) % n;
+    show(tabs[j][0], true, true);
+  });
+  show(first);
+  return (k) => show(k, false, true);
+}
 // page changes cross-fade where the browser supports it; numbers marked data-count tick up when they appear
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 function countUp(root) {
@@ -1396,20 +1483,29 @@ function countUp(root) {
     requestAnimationFrame(step);
   });
 }
+// Page changes cross-fade. A transition the browser skips or aborts (a second tap before the first finished, a
+// hidden tab) rejects its promises; that's expected, so they're caught here instead of surfacing as errors.
 function route(e) {
-  if (e !== "resize" && document.startViewTransition && !calm() && D.meta) return document.startViewTransition(() => routeNow(e));
+  if (e !== "resize" && document.startViewTransition && !calm() && D.meta && !document.hidden) {
+    try {
+      const vt = document.startViewTransition(() => routeNow(e));
+      for (const k of ["ready", "finished", "updateCallbackDone"]) vt[k]?.catch?.(() => {});
+      return vt;
+    } catch (err) { /* fall through to a plain page change */ }
+  }
   return routeNow(e);
 }
 function routeNow(e) {
   const rerender = e === "resize";
   const keepY = scrollY;
-  const [tab, param] = (location.hash.slice(1) || "tonight").split("/");
+  let [tab, param, sub] = (location.hash.slice(1) || "tonight").split("/");
+  if (MOVED[tab]) { history.replaceState(null, "", "#" + MOVED[tab](param)); [tab, param, sub] = location.hash.slice(1).split("/"); }
   const fn = ROUTES[tab] || renderTonight;
-  const active = TAB_OF[tab] || (ROUTES[tab] ? tab : "tonight");
+  const active = tab in TAB_OF ? TAB_OF[tab] : ROUTES[tab] ? tab : "tonight";
   $$(".tabs a").forEach((a) => (a.dataset.tab === active ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   const view = $("#view");
   view.onclick = view.onkeydown = view.onchange = null;   // pages that delegate events set these; start clean
-  const p = fn(view, param);
+  const p = fn(view, param, sub);
   countUp(view);
   if (p && p.catch) p.catch((e) => (view.innerHTML = `<p class="empty">This page didn't load (${esc(e.message)}). Reload to try again.</p>`));
   tip.hidden = true;
@@ -1446,7 +1542,7 @@ addEventListener("resize", () => {
 });
 async function boot() {
   applyThemeLabel();
-  const files = ["meta", "teams", "goalies", "skaters", "shots", "tonight", "model"];
+  const files = ["meta", "teams", "goalies", "skaters", "tonight", "model"];   // shots load per player or team, on their pages
   try {
     const got = await Promise.all(files.map((f) => fetch(`data/${f}.json`, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })));
     files.forEach((f, i) => (D[f] = got[i]));

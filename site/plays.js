@@ -328,3 +328,65 @@ async function renderReel(el, reel, log, name) {
     openTheater(g, b.dataset.re);
   });
 }
+
+// ------------------------------------------------------------------ "How he plays" sub-tab
+// One view for everything about his game beyond the box score: a short summary up top, then each model's full
+// card folded underneath, drawn the first time it's opened (the style maps need a visible box to size against).
+function renderHowHePlays(el, f, p) {
+  const posName = p.pos === "D" ? "defensemen" : "forwards";
+  const ord = (x) => ordinal(Math.min(99, Math.max(1, Math.round(100 * x))));
+  const rows = [];
+  const row = (label, pctl, value, text, fold) => rows.push({ label, pctl, value, text, fold });
+  const t = f.threat;
+  if (t && t.toi >= 200) row("Threat added", t.pct, `${signed(t.total60, 2)}/60`,
+    `Every play he makes, valued by what it did to his team's chances. ${t.pct != null ? `${ord(t.pct)} percentile among ${posName}.` : ""}`, "threat");
+  const eh = f.eh;
+  if (eh && eh.war != null) row("Value", eh.rank && eh.qual ? 1 - (eh.rank - 1) / eh.qual : null, `${num(eh.war, 1)} WAR`,
+    `Wins above a replacement-level player in ${eh.season}${eh.rank && eh.qual ? `, ${ordinal(eh.rank)} of ${eh.qual} ${posName}` : ""}. Evolving-Hockey's model.`, "value");
+  const dm = f.defense && f.defense[f.defense.main];
+  if (dm && dm.p && dm.p.xga60_rel != null) row("Defense", dm.p.xga60_rel, `${signed(dm.v.xga60_rel, 2)}/60`,
+    `Chances against with him on the ice compared with his team while he sits (${dm.season}). Negative is better.`, "defense");
+  const a = f.a3z;
+  if (a) {
+    const tv = a.value && (a.value.rows || []).find((r) => r.k === "total_v");
+    row("Puck moving", tv ? tv.pctile : null, tv ? `${signed(tv.v, 3)}/60` : "",
+      `${a.style ? a.style + " " : ""}Hand-tracked by All Three Zones${tv ? `; what his entries, exits and denials are worth in ${a.value.season}` : ""}.`, "a3z");
+  }
+  const lk = f.like && f.like.comps && f.like.comps[0];
+  if (lk) row("Plays like", null, `${lk.match}% match`, `Closest style: ${lk.name} (${lk.team})${lk.shared.length ? `. Both ${lk.shared.slice(0, 2).join(" and ")}` : ""}.`, "like");
+  if (!rows.length) { el.innerHTML = `<p class="empty">Not enough of his play tracked yet. These views fill in once he has a few hundred minutes this season or last.</p>`; return; }
+  const folds = {
+    threat: ["Threat added", "Every event he's part of, valued by what it did to the next 20 seconds", (box) => renderThreat(box, f, p)],
+    value: ["Value and impact", "Evolving-Hockey: wins above replacement, and what changes with him on the ice", (box) => renderValue(box, eh, p.id)],
+    defense: ["Defense", "Chances against, blocks, takeaways and how he's deployed", (box) => renderDefense(box, { ...f.defense, name: p.name }, p.id, { eh, a3z: a })],
+    a3z: ["Hand-tracked play", "All Three Zones: passes, zone entries and exits, and a style map of the league", (box) => renderPlays(box, a, p.id, p.name)],
+    like: ["Plays like", "The players whose game looks most like his", (box) => renderLike(box, f.like, p.name)],
+  };
+  el.innerHTML = `<section class="zone glance">
+      <h2>At a glance</h2>
+      <p class="lede">The short version of how ${esc(p.name)} plays. Bars are his percentile among ${posName}; open any line below for the full picture.</p>
+      <div class="glance-rows">${rows.map((r) => `<button type="button" class="glance-row" data-open="${r.fold}">
+        <span class="gl-l">${r.label}</span>
+        ${r.pctl == null ? `<span></span>` : `<span class="bar-track"><span class="bar-fill" style="width:${Math.round(100 * r.pctl)}%"></span></span>`}
+        <b class="gl-v">${esc(r.value)}</b>
+        <span class="gl-t">${esc(r.text)}</span></button>`).join("")}</div>
+    </section>
+    ${rows.map((r) => `<details class="fold" data-fold="${r.fold}"><summary><b>${folds[r.fold][0]}</b><span class="dim">${folds[r.fold][1]}</span></summary><section class="zone plays fold-body"></section></details>`).join("")}`;
+  const open = (d) => {
+    if (d.dataset.done) return;
+    d.dataset.done = "1";
+    const box = d.querySelector(".fold-body");
+    box.innerHTML = `<p class="note">Loading…</p>`;
+    Promise.resolve(folds[d.dataset.fold][2](box)).then(() => {
+      box.hidden = false;
+      if (/Loading…/.test(box.textContent) && box.children.length === 1) box.innerHTML = `<p class="empty">Not enough data for this view yet.</p>`;
+    }).catch(() => (box.innerHTML = `<p class="empty">This view didn't load.</p>`));
+  };
+  el.querySelectorAll("details.fold").forEach((d) => d.addEventListener("toggle", () => d.open && open(d)));
+  el.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => {
+    const d = el.querySelector(`details[data-fold="${b.dataset.open}"]`);
+    if (!d) return;
+    d.open = true;
+    d.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
+  }));
+}

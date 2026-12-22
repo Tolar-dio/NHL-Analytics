@@ -49,95 +49,98 @@ function watchBlock(watch, teams) {
   return `<div class="grid-2">${teams.map((t) => `<div><h3>${t}</h3><div class="wlist">${watchCards(watch[t], t)}</div></div>`).join("")}</div>`;
 }
 
-// one player card for the Pulse lists
-function pulseCard(x, kind) {
-  const v = VERDICT[x.verdict];
-  const head = `<div class="pc-head">${x.team ? mug(x.team, x.id, x.name, 40) : ""}${playerLink(x.id, x.name)}<span class="dim">${x.team}${x.pos ? ", " + x.pos : ""}</span>${v ? `<span class="tag tag-v tag-v-${x.verdict}" data-tip="${esc(v[1])}">${v[0]}</span>` : ""}</div>`;
-  if (kind === "form") {
-    return `<article class="pcard">${head}
-      <div class="pc-stat"><b>${x.pts}</b> points in his last ${x.n} <span class="dim">(${x.g} G); about ${num(x.xpts, 1)} expected</span></div>
-      <p class="pc-text">${esc(x.why || x.text)}</p></article>`;
-  }
-  if (kind === "rookie") {
-    return `<article class="pcard">${head}<div class="pc-stat"><b>${x.pts}</b> points in ${x.gp} <span class="dim">${x.age ? `age ${x.age}` : ""}</span></div>
-      <p class="pc-text">${esc(x.text)}</p></article>`;
-  }
-  return `<article class="pcard">${head}<p class="pc-text">${esc(x.text)}</p></article>`;
-}
-const pulseGrid = (items, kind, empty) => items && items.length ? `<div class="pgrid">${items.map((x) => pulseCard(x, kind)).join("")}</div>` : `<p class="empty">${empty}</p>`;
 const pulseRows = (items, empty) => items && items.length ? `<ul class="plist prow">${items.map((x) => `<li>${playerLink(x.id, x.name)} <span class="dim">${x.team}</span><span class="pr-text">${esc(x.text)}</span></li>`).join("")}</ul>` : `<p class="empty">${empty}</p>`;
 
-const PULSE_TABS = [["tonight", "Tonight", "Tonight"], ["form", "Hot and cold", "Form"], ["rising", "Breakouts", "Rising"], ["luck", "Luck", "Luck"], ["league", "Goalies, teams, milestones", "League"]];
-
-async function renderPulse(view, tab) {
-  view.innerHTML = `<p class="empty">Loading the pulse…</p>`;
-  const P = await getJSON("data/pulse.json");
-  S.pTab = PULSE_TABS.some(([k]) => k === tab) ? tab : S.pTab || (P.headlines && P.headlines.length ? "tonight" : "form");
-  const count = { tonight: (P.headlines || []).length, form: P.hot.length + P.cold.length, rising: P.breakouts.length + P.rookies.length,
-    luck: P.cooling.length + P.due.length, league: P.goalies_hot.length + P.goalies_cold.length + P.milestones.length };
-  const teamCard = (t) => `<article class="pcard"><div class="pc-head"><a class="who" href="#teams/${t.team}">${t.team}</a><span class="dim">${t.rec}${t.last10 && t.last10 !== t.rec ? `, last ten ${t.last10}` : ""}</span></div>
-      ${t.streak ? `<p class="pc-text">${esc(t.streak)}</p>` : ""}${t.luck_text ? `<p class="pc-text">${esc(t.luck_text)}</p>` : ""}</article>`;
-  const goalieCard = (g) => `<article class="pcard"><div class="pc-head"><b>${esc(g.name)}</b><span class="dim">${g.team}, ${g.rec} this season</span></div>
-      <div class="pc-stat"><b>${signed(g.gsax5, 1)}</b> goals saved above expected <span class="dim">in his last ${g.n5} starts (${g.rec5}), ${svPct(g.sv5)}</span></div></article>`;
-  const panels = {
-    tonight: () => (P.headlines || []).length ? `
-      <h2>Tonight's storylines</h2><p class="lede">The biggest storylines across tonight's games. "Factored in" means it moves our numbers (rest, injuries, goalies, special teams); "Story only" means it's worth knowing but doesn't.</p>
-      ${storyList(P.headlines, { game: true })}
-      <h2 class="mt">One to watch from each team</h2><p class="lede">One player per team: the likeliest producer, with the story around him (a streak, his old team, a milestone, chances that haven't gone in yet).</p>
-      <div class="wlist wgrid">${watchCards(P.watch)}</div>`
-      : `<p class="empty">No games tonight. Who's hot, who's rising and who's due are in the other tabs.</p>`,
-    form: () => `
-      <h2>Who's hot</h2><p class="lede">Points over the last ten games compared with what we'd expect at each player's ice time, and whether his chances back it up. "Earned" means they do; "Bounces" means the puck is going in more than the chances say it should.</p>
-      ${pulseGrid(P.hot, "form", "Nobody is far enough above expectation to call hot yet.")}
-      <h2 class="mt">Who's cold</h2><p class="lede">"Due" means the chances are still coming and the goals usually follow. "Real dip" means the chances have dried up too.</p>
-      ${pulseGrid(P.cold, "form", "Nobody is far enough below expectation to call cold yet.")}
-      <div class="grid-2 mt"><div><h3>Streaks</h3>${pulseRows(P.streaks, "No streaks of note.")}</div>
-        <div><h3>Droughts</h3>${pulseRows(P.droughts, "No droughts of note.")}</div></div>`,
-    rising: () => `
-      <h2>Breakouts to watch</h2><p class="lede">Young players whose role (ice time, power play) and chances have both stepped up from last season. Ice time settles within a couple of weeks; scoring takes months.</p>
-      ${pulseGrid(P.breakouts, "", "No breakouts that meet the bar yet.")}
-      <h2 class="mt">Rookie watch</h2><p class="lede">This season's rookies (the NHL's definition), by production and role.</p>
-      ${pulseGrid(P.rookies, "rookie", "No rookies with three games yet.")}`,
-    luck: () => `
-      <h2>Due to cool off</h2><p class="lede">Scoring well ahead of the chances, or riding unusual luck with them on the ice. The finishing rarely lasts; the chances might.</p>
-      ${pulseGrid(P.cooling, "", "Nobody far enough ahead of the chances yet.")}
-      <h2 class="mt">Due for more</h2><p class="lede">Getting the chances without the goals. Of everything on this page, this is the likeliest to turn.</p>
-      ${pulseGrid(P.due, "", "Nobody far enough behind the chances yet.")}`,
-    league: () => `
-      <div class="grid-2"><div><h2>Goalies on a heater</h2><p class="lede">Last five starts, goals saved above expected.</p>${P.goalies_hot.length ? `<div class="wlist">${P.goalies_hot.map(goalieCard).join("")}</div>` : `<p class="empty">None yet.</p>`}</div>
-        <div><h2>Goalies struggling</h2><p class="lede">Last five starts. Goalie form swings hard and barely carries over from one season to the next, so our projections lean on it only a little.</p>${P.goalies_cold.length ? `<div class="wlist">${P.goalies_cold.map(goalieCard).join("")}</div>` : `<p class="empty">None yet.</p>`}</div></div>
-      <h2 class="mt">Teams</h2><p class="lede">Streaks, and records that run ahead of or behind the chances.</p>
-      <div class="pgrid">${P.teams.filter((t) => t.streak || t.luck_text).map(teamCard).join("")}</div>
-      <h2 class="mt">Milestones in reach</h2><p class="lede">Career numbers before each player's next game.</p>
-      ${pulseRows(P.milestones, "Nothing within reach this week.")}
-      <div id="talked"></div>`,
-  };
-  view.innerHTML = `<section class="zone news-head"><h1>The pulse</h1>
-      <p class="lede">Who's hot, who's not, and whether it's real. We judge every streak against the chances behind it, so you can tell a player who's earning it from one riding the bounces. ${esc(P.note)}</p></section>
-    <div class="news-bar" id="pulseBar"><div class="news-tabs pulse-tabs" role="tablist" aria-label="Pulse sections">${PULSE_TABS.map(([k, l, sh]) => `<button type="button" role="tab" id="pt-${k}" aria-controls="pp-${k}"
-      aria-selected="${S.pTab === k}" tabindex="${S.pTab === k ? 0 : -1}" data-ptab="${k}"><span class="nt-long">${l}</span><span class="nt-short">${sh}</span><span class="nt-n">${count[k]}</span></button>`).join("")}</div></div>
-    ${PULSE_TABS.map(([k]) => `<section class="zone news-panel pulse-panel" role="tabpanel" id="pp-${k}" aria-labelledby="pt-${k}" ${S.pTab === k ? "" : "hidden"}>${panels[k]()}</section>`).join("")}
-    <p class="note">Updated every morning. Includes games through ${esc(new Date(P.through + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }))}.</p>`;
-  talkedAbout().then((h) => { const el = $("#talked"); if (el && h) el.outerHTML = h; }).catch(() => {});
-  const bar = $("#pulseBar"), m = $(".masthead");
-  bar.style.top = m && getComputedStyle(m).position === "sticky" ? `${m.offsetHeight}px` : "0px";
-  const pick = (k, focus) => {
-    S.pTab = k;
-    view.querySelectorAll("[data-ptab]").forEach((b) => { const on = b.dataset.ptab === k; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
-    view.querySelectorAll(".pulse-panel").forEach((p) => (p.hidden = p.id !== `pp-${k}`));
-    history.replaceState(null, "", `#pulse/${k}`);
-    const top = bar.getBoundingClientRect().top;
-    if (top <= parseFloat(bar.style.top || 0) + 1) scrollTo(0, scrollY + $(`#pp-${k}`).getBoundingClientRect().top - bar.offsetHeight - parseFloat(bar.style.top || 0));
-  };
-  view.onclick = (e) => { const t = e.target.closest("[data-ptab]"); if (t) pick(t.dataset.ptab); };
-  view.onkeydown = (e) => {
-    if (!e.target.matches("[data-ptab]") || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
-    e.preventDefault();
-    const i = PULSE_TABS.findIndex(([k]) => k === S.pTab), n = PULSE_TABS.length;
-    const j = e.key === "Home" ? 0 : e.key === "End" ? n - 1 : (i + (e.key === "ArrowRight" ? 1 : n - 1)) % n;
-    pick(PULSE_TABS[j][0], true);
-  };
+// ------------------------------------------------------------------ the pulse, inside League
+// Form: one table of every player in a streak, a slump, a breakout or a luck swing, with filters, in place of the
+// eight separate lists the Pulse used to have. Every row carries its verdict: is it backed by the chances or not.
+const FORM_KINDS = [
+  ["hot", "Hot", "Points well above what we'd expect at his ice time"],
+  ["cold", "Cold", "Points well below what we'd expect"],
+  ["due", "Due for more", "The chances are there; the goals aren't yet"],
+  ["cooling", "Due to cool", "Scoring well ahead of his chances"],
+  ["breakout", "Breakouts", "Young, a bigger role, and more chances than last season"],
+  ["rookie", "Rookies", "This season's rookies, by production"],
+  ["streak", "Streaks", "Point and goal streaks"],
+  ["drought", "Droughts", "Long runs without a goal or a point"],
+];
+const FORM_SRC = { hot: "hot", cold: "cold", due: "due", cooling: "cooling", breakout: "breakouts", rookie: "rookies", streak: "streaks", drought: "droughts" };
+function formRows(P) {
+  const by = new Map();
+  for (const [k] of FORM_KINDS) for (const x of P[FORM_SRC[k]] || []) {
+    const r = by.get(x.id) || by.set(x.id, { id: x.id, name: x.name, team: x.team, pos: x.pos, items: [] }).get(x.id);
+    r.items.push({ k, text: k === "hot" || k === "cold" ? x.why || x.text : x.text, verdict: x.verdict, x });
+  }
+  return [...by.values()];
 }
+async function leagueForm(el) {
+  el.innerHTML = `<p class="note">Loading…</p>`;
+  const P = await getJSON("data/pulse.json");
+  const rows = formRows(P);
+  S.formK ||= "all";
+  const counts = Object.fromEntries(FORM_KINDS.map(([k]) => [k, rows.filter((r) => r.items.some((i) => i.k === k)).length]));
+  el.innerHTML = `<section class="zone">
+      <h2>Who's hot, who's not, and whether it's real</h2>
+      <p class="lede">Every streak, slump and breakout we're tracking, judged against the chances behind it. "Earned" means his chances are up too; "Bounces" means the puck is going in more than the chances say it should. ${esc(P.note || "")}</p>
+      <div class="chips" role="group" aria-label="Show">
+        <button type="button" class="chip" data-fk="all" aria-pressed="${S.formK === "all"}">All <span class="dim">${rows.length}</span></button>
+        ${FORM_KINDS.filter(([k]) => counts[k]).map(([k, l, tip]) => `<button type="button" class="chip" data-fk="${k}" aria-pressed="${S.formK === k}" title="${esc(tip)}">${l} <span class="dim">${counts[k]}</span></button>`).join("")}
+      </div>
+      <p class="note" id="formTip"></p>
+      <ul class="form-list" id="formList"></ul>
+      <button type="button" class="chip" id="formMore" hidden></button>
+      <p class="note">Updated every morning, through ${esc(new Date(P.through + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }))}. Thresholds are strict early in the season, and every line names its sample.</p>
+    </section>`;
+  const label = Object.fromEntries(FORM_KINDS.map(([k, l]) => [k, l]));
+  const draw = () => {
+    const k = S.formK, list = rows.filter((r) => k === "all" || r.items.some((i) => i.k === k));
+    $("#formTip", el).textContent = k === "all" ? "" : FORM_KINDS.find((x) => x[0] === k)?.[2] || "";
+    const shown = list.slice(0, S.formN || 15);
+    $("#formMore", el).hidden = shown.length >= list.length;
+    $("#formMore", el).textContent = `Show ${Math.min(15, list.length - shown.length)} more of ${list.length - shown.length}`;
+    $("#formList", el).innerHTML = shown.length ? shown.map((r) => {
+      const main = (k === "all" ? r.items[0] : r.items.find((i) => i.k === k)) || r.items[0];
+      const v = VERDICT[main.verdict];
+      const stat = main.k === "hot" || main.k === "cold" ? `<b>${main.x.pts}</b> pts in ${main.x.n} <span class="dim">(${num(main.x.xpts, 1)} expected)</span>`
+        : main.k === "rookie" ? `<b>${main.x.pts}</b> pts in ${main.x.gp}` : "";
+      return `<li class="form-row">
+        <div class="fr-who">${r.team ? mug(r.team, r.id, r.name, 36) : ""}<div>${playerLink(r.id, r.name)}<span class="dim"> ${r.team}${r.pos ? ", " + r.pos : ""}</span>
+          <div class="fr-tags">${r.items.map((i) => `<span class="ftag ftag-${i.k}">${label[i.k]}</span>`).join("")}${v ? `<span class="tag tag-v tag-v-${main.verdict}" data-tip="${esc(v[1])}">${v[0]}</span>` : ""}</div></div></div>
+        <div class="fr-text">${stat ? `<div class="fr-stat">${stat}</div>` : ""}<p>${esc(main.text)}</p></div></li>`;
+    }).join("") : `<li class="empty">Nobody meets the bar for this one yet.</li>`;
+  };
+  el.querySelectorAll("[data-fk]").forEach((b) => b.addEventListener("click", () => {
+    S.formK = b.dataset.fk; S.formN = 15;
+    el.querySelectorAll("[data-fk]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.fk === S.formK));
+    draw();
+  }));
+  $("#formMore", el).addEventListener("click", () => { S.formN = (S.formN || 15) + 15; draw(); });
+  draw();
+}
+// Stories: tonight's storylines (with whether each one is in our numbers), milestones in reach, most talked about
+async function leagueStories(el) {
+  el.innerHTML = `<p class="note">Loading…</p>`;
+  const P = await getJSON("data/pulse.json");
+  el.innerHTML = `<section class="zone">
+      <h2>Tonight's storylines</h2>
+      ${(P.headlines || []).length ? `<p class="lede">The biggest storylines across tonight's games. "Factored in" means it moves our numbers (rest, injuries, goalies, special teams); "Story only" means it's worth knowing but doesn't. Tap a game for its preview.</p>
+      ${storyList(P.headlines, { game: true })}` : `<p class="empty">No games tonight.</p>`}
+    </section>
+    <section class="zone"><h2>Milestones in reach</h2><p class="lede">Career numbers before each player's next game.</p>
+      ${pulseRows(P.milestones, "Nothing within reach this week.")}</section>
+    <div id="talked"></div>`;
+  const h = await talkedAbout().catch(() => null);
+  const t = $("#talked", el); if (t && h) t.outerHTML = `<section class="zone">${h}</section>`;
+}
+// goalie form: last five starts, beside the season-long saves above expected on the Goalies sub-tab
+function goalieFormBlock(P) {
+  const card = (g) => `<article class="pcard"><div class="pc-head">${g.team ? mug(g.team, g.id, g.name, 36) : ""}${goalieLink(g.id, g.name)}<span class="dim">${g.team}, ${g.rec} this season</span></div>
+      <div class="pc-stat"><b>${signed(g.gsax5, 1)}</b> goals saved above expected <span class="dim">in his last ${g.n5} starts (${g.rec5}), ${svPct(g.sv5)}</span></div></article>`;
+  return `<div class="grid-2"><div><h3>On a heater</h3>${P.goalies_hot.length ? `<div class="wlist">${P.goalies_hot.map(card).join("")}</div>` : `<p class="empty">None yet.</p>`}</div>
+    <div><h3>Struggling</h3>${P.goalies_cold.length ? `<div class="wlist">${P.goalies_cold.map(card).join("")}</div>` : `<p class="empty">None yet.</p>`}</div></div>
+    <p class="note">Last five starts. Goalie form swings hard and barely carries over from one season to the next, so our projections lean on it only a little.</p>`;
+}
+
 const svPct = (x) => (x == null ? "–" : x.toFixed(3).replace(/^0/, ""));
 
 // the story block on a player page: who he is, his form, and what's around him
@@ -195,7 +198,7 @@ async function renderFeature(view, slug) {
   const body = f.text.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)
     .map((x) => (x.startsWith("## ") ? `<h3>${esc(x.slice(3))}</h3>` : `<p>${esc(x)}</p>`)).join("");
   const subj = f.kind === "player" && f.subject?.id ? `<a href="#players/${f.subject.id}">${esc(f.subject.name)}'s page</a>` :
-    f.kind === "team" ? `<a href="#teams/${esc(f.subject.team)}">the ${esc(f.subject.team)} page</a>` : `<a href="#pulse">the Pulse</a>`;
+    f.kind === "team" ? `<a href="#teams/${esc(f.subject.team)}">the ${esc(f.subject.team)} page</a>` : `<a href="#league/form">League form</a>`;
   view.innerHTML = `<article class="zone feature">
       <p class="crumbs"><a href="#news/features">Features</a></p>
       <p class="kicker">${FEATURE_KIND[f.kind] || "Feature"}</p>

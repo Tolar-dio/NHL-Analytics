@@ -140,6 +140,7 @@ jobs:
           cp -r site/icons _site/icons
           cp -r site/data _site/data
           rm -f _site/data/fantasy.json
+          rm -f _site/data/shots.json   # the writers read it in the build; the site loads per-player and per-team shots
 
       - uses: actions/configure-pages@v5
       # one artifact name per attempt: re-running a failed deploy otherwise finds two "github-pages"

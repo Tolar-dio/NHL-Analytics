@@ -24,6 +24,11 @@ MAE 4.95 vs 5.09, log likelihood -3.264 vs -3.287, 25+ 44.4% vs 45.2%, 30+ 20.7%
 spread is too wide (slope 0.69; top fifth 27.2 predicted vs 25.8 actual). Compressing it toward the mean helped
 2026-27 and hurt 2025-26, so it's left off until the live record says otherwise. Saves are hard: the best this
 can do is a modest edge on a flat average (correlation with actual saves about 0.25 to 0.30).
+
+Rechecked Dec 22, 2026 (942 walk-forward 2026-27 starts): mean 23.95 predicted vs 23.91, 20+ 683 vs 705, 30+ 191 vs
+178, but 25+ 412 vs 450; the live record (projected starters) ran 1.5% low on the mean, about half from shots
+(27.1 actual vs 26.7) and half from save rate (.897 vs .894). SCALE 0.985/0.99 and SIZE 60/120 all scored worse on
+both seasons' log likelihood, and none fixes 25+ without breaking 20+ and 30+, so nothing changed.
 """
 import os
 import sys

@@ -100,7 +100,7 @@ function bindMapTaps(box) {
 const svStr = (x) => (x == null ? "–" : x.toFixed(3).replace(/^0/, ""));
 const goalieLink = (id, name) => `<a class="who" href="#goalie/${id}">${esc(name)}</a>`;
 
-async function renderGoalie(view, param) {
+async function renderGoalie(view, param, sub) {
   const id = +param;
   const row = (D.goalies || []).find((g) => g.id === id);
   const G = await getJSON(`data/goalies/${id}.json`).catch(() => null);
@@ -118,7 +118,7 @@ async function renderGoalie(view, param) {
   const areas = (G.areas || []).filter((a) => a.sa >= 5).slice(0, 8).map((a) => `<tr><td>${esc(a.area)}</td><td class="tnum">${a.sa}</td><td class="tnum">${svStr(a.sv)}</td><td class="tnum dim">${svStr(a.lg)}</td></tr>`).join("");
   const eh = (G.eh || []).filter((x) => x.gsax != null || x.gar != null).map((x) => `<tr><td>${esc(x.season)}</td><td class="tnum">${x.gp ?? "–"}</td><td class="tnum">${x.gsax == null ? "–" : signed(x.gsax, 1)}</td><td class="tnum">${x.gar == null ? "–" : signed(x.gar, 1)}</td></tr>`).join("");
   view.innerHTML = `
-    <section class="zone">
+    <section class="zone page-head">
       <p class="crumbs"><a href="#players">Players</a></p>
       <div class="phead">
         <div class="ph-photo"><img src="https://assets.nhle.com/mugs/nhl/${esc(D.meta.season)}/${esc(G.team)}/${G.id}.png" alt="" width="128" height="128"
@@ -128,7 +128,6 @@ async function renderGoalie(view, param) {
           ${followBtn({ id: G.id, kind: "goalie", name: G.name, team: G.team })}</div>
         <div class="meta ph-bio"><a href="#league">Every goalie, ranked</a></div>
       </div>
-      <div id="gTake"></div>
       <div class="stat-row">
         ${tile(signed(G.gsax, 1), "Saves above expected", pctTxt(G.pct.gsax60) ? `${pctTxt(G.pct.gsax60)} per 60` : `${G.ga} allowed on ${num(G.xga, 1)} expected`)}
         ${tile(svStr(G.sv), "Save rate", `${G.sa} shots on goal`)}
@@ -139,7 +138,8 @@ async function renderGoalie(view, param) {
       </div>
       <div class="plays-notes">${(G.notes || []).map((n) => `<p>${esc(n)}</p>`).join("")}</div>
     </section>
-    <section class="zone buzz" id="gBuzz" hidden></section>
+`;
+  const overview = `<div class="zone"><div id="gTake"></div></div>
     <section class="zone grid-2 grid-top">
       <div class="figure"><h3>Every unblocked shot he has faced</h3><p class="note">Shots against him this season, all attacking the same net. Bigger dots were better chances; red went in. Tap one for the details.</p>
         ${shotMap(rinkSVG(G.map || [], { label: `${G.name} shots against` }), G.map || [], { kind: "goalie", name: null, id: null })}
@@ -151,8 +151,8 @@ async function renderGoalie(view, param) {
         ${areas ? `<h3 class="mix-h">By area (NHL EDGE)</h3><div class="table-wrap"><table class="mini"><thead><tr><th>Area</th><th class="tnum">Shots</th><th class="tnum">Save rate</th><th class="tnum">League</th></tr></thead><tbody>${areas}</tbody></table></div>` : ""}
       </div>
     </section>
-    <section class="zone plays" id="gRange" hidden></section>
-    <section class="zone">
+    <section class="zone plays" id="gRange" hidden></section>`;
+  const games = `<section class="zone">
       <h2>Start by start</h2>
       <p class="lede">Every appearance this season, newest first. Saves above expected per game swing hard; streaks of five or more starts say more.</p>
       <div class="table-wrap"><table class="mini"><thead><tr><th>Game</th><th class="tnum">Dec</th><th class="tnum">Shots</th><th class="tnum">GA</th><th class="tnum">xGA</th><th>Saves above expected</th></tr></thead><tbody>${log}</tbody></table></div>
@@ -160,12 +160,25 @@ async function renderGoalie(view, param) {
         <div class="table-wrap"><table class="mini"><thead><tr><th>Season</th><th class="tnum">GP</th><th class="tnum">GSAx</th><th class="tnum">GAR</th></tr></thead><tbody>${eh}</tbody></table></div>
         <p class="note">Goals saved above expected and goals above replacement from <a href="https://evolving-hockey.com" target="_blank" rel="noopener">Evolving-Hockey</a>'s models, used with permission. Their expected goals differ a little from ours.</p>` : ""}
       <p class="note">Shot data and expected goals courtesy of MoneyPuck.com. A goalie's season barely predicts his next one, so our projections pull goalie numbers hard toward average.</p>
-    </section>
-    <section class="zone path" id="gPath" hidden></section>`;
-  writerInto($("#gTake"), `writeups/players/${G.id}.json`, { kicker: "Our take" });
-  if (G.dossier) renderPath($("#gPath"), G.dossier, G.name);
-  renderGoalieRange($("#gRange"), G);
-  renderBuzz($("#gBuzz"), G.id, G.name).catch(() => {});
+    </section>`;
+  subTabs(view, `goalie/${G.id}`, [
+    ["overview", "Overview", (el) => {
+      el.innerHTML = overview;
+      writerInto($("#gTake", el), `writeups/players/${G.id}.json`, { kicker: "Our take" });
+      renderGoalieRange($("#gRange", el), G);
+    }],
+    ["career", "Career", (el) => {
+      el.innerHTML = `<section class="zone path" id="gPath"></section>`;
+      if (G.dossier) renderPath($("#gPath", el), G.dossier, G.name);
+      else el.innerHTML = `<p class="empty">No career record for him yet.</p>`;
+    }],
+    ["games", "Games", (el) => { el.innerHTML = games; }],
+    ["news", "News", async (el) => {
+      el.innerHTML = `<section class="zone buzz" id="gBuzz" hidden></section><p class="empty" id="gNoNews" hidden>Nothing about him in the last few days.</p>`;
+      await renderBuzz($("#gBuzz", el), G.id, G.name).catch(() => {});
+      if ($("#gBuzz", el).hidden) $("#gNoNews", el).hidden = false;
+    }],
+  ], sub);
 }
 
 function svDots(sv, lg, key) {

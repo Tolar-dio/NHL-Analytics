@@ -1035,3 +1035,63 @@ td .mug { vertical-align: middle; margin-right: 8px; }
 .link-card { background: var(--sheet); border: 1px solid var(--hair); border-left: 3px solid var(--blue); border-radius: 8px; padding: 12px 14px; }
 .link-card h3 { display: flex; align-items: center; gap: 6px; font-size: 16px; margin: 6px 0; flex-wrap: wrap; }
 .link-card p { margin: 4px 0; font-size: 14px; }
+
+/* ---- sub-tabs inside a page (player, goalie, team, League) */
+.page-head { padding-bottom: 12px; }
+.subtabs-wrap { position: sticky; top: 0; z-index: 4; background: var(--ice, var(--sheet)); border-bottom: 1px solid var(--hair); margin: 0 0 2px; }
+.subtabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.subtabs::-webkit-scrollbar { display: none; }
+.subtabs button { flex: 0 0 auto; min-height: 44px; padding: 8px 14px; border: 0; border-bottom: 3px solid transparent; background: none;
+  color: var(--muted); font: 600 15px/1 var(--body, inherit); cursor: pointer; white-space: nowrap; }
+.subtabs button:hover { color: var(--ink); }
+.subtabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--blue); }
+.subtabs button:focus-visible { outline: 2px solid var(--focus, var(--blue)); outline-offset: -2px; }
+.subpanel > .zone:first-child, .subpanel > section:first-child { border-top: 0; }
+.subpanel { min-height: 40vh; }
+@media (max-width: 640px) {
+  .subtabs-wrap { margin: 0 -16px 2px; padding: 0 8px; }
+  .subtabs button { padding: 8px 10px; font-size: 14px; }
+}
+
+/* ---- How he plays: summary rows and folded detail cards */
+.glance-rows { display: grid; gap: 2px; margin-top: 8px; }
+.glance-row { display: grid; grid-template-columns: 9.5em minmax(80px, 1fr) 6.5em; grid-template-areas: "l bar v" "t t t"; gap: 4px 12px; align-items: center;
+  text-align: left; padding: 10px 8px; border: 0; border-bottom: 1px solid var(--hair); background: none; color: var(--ink); font: inherit; cursor: pointer; }
+.glance-row:hover { background: color-mix(in srgb, var(--blue) 6%, transparent); }
+.glance-row .gl-l { grid-area: l; font-weight: 700; }
+.glance-row .bar-track { grid-area: bar; }
+.glance-row .gl-v { grid-area: v; text-align: right; font-variant-numeric: tabular-nums; }
+.glance-row .gl-t { grid-area: t; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+details.fold { border-top: 1px solid var(--hair); }
+details.fold > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 16px 28px 16px 0; position: relative; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font: 400 24px/1 var(--body, inherit); color: var(--muted); }
+details.fold[open] > summary::after { content: "−"; }
+details.fold > summary b { font: 700 19px/1.2 var(--display, inherit); }
+details.fold > summary .dim { font-size: 14px; }
+details.fold > summary:focus-visible { outline: 2px solid var(--focus, var(--blue)); outline-offset: 2px; }
+.fold-body { border-top: 0; padding-top: 4px; }
+.fold-body > h2:first-child { display: none; }   /* the summary already names it */
+
+/* ---- League > Form: one filterable list in place of eight */
+.form-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.form-row { display: grid; grid-template-columns: minmax(200px, 16em) minmax(0, 1fr); gap: 6px 18px; padding: 12px 0; border-bottom: 1px solid var(--hair); }
+.fr-who { display: flex; gap: 10px; align-items: flex-start; }
+.fr-who .mug { flex: 0 0 auto; }
+.fr-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.ftag { font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--hair); color: var(--ink-2); }
+.ftag-hot, .ftag-breakout, .ftag-streak { border-color: var(--blue); color: var(--blue); }
+.ftag-cold, .ftag-drought { border-color: var(--axis); }
+.fr-text p { margin: 0; color: var(--ink-2); line-height: 1.5; }
+.fr-stat { margin-bottom: 2px; }
+@media (max-width: 640px) { .form-row { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Tonight: one line on the track record */
+.record-line { margin: 16px 0 0; padding: 10px 14px; border-left: 3px solid var(--blue); background: var(--sheet); color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+.record-line a { white-space: nowrap; }
+/* six tabs fit across a phone without scrolling */
+@media (max-width: 640px) {
+  .tabs { gap: 0; padding: 0 6px; justify-content: space-between; }
+  .tabs a { padding: 8px 6px 9px; font-size: 14.5px; }
+}
+@media (max-width: 360px) { .tabs a { padding: 8px 4px 9px; font-size: 13.5px; } }
