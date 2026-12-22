@@ -1,9 +1,1 @@
-{
- "text": "Jonathan Marchessault has six goals in his last ten games, including goals in three straight at one point, and ten in 27 for the season. That is already close to last season's 12 in 62 for Nashville.\n\nThe catch is how. Those ten goals come on about 6.2 expected, and he is shooting 15% after 9% last season. The power play is doing a lot of it: eight of his 14 points have come with the extra man. At 5-on-5 the Predators take under 41% of the expected goals (the quality of chances) with him on the ice, nine points worse than without him.\n\nAt 35, he can still finish, and that has value on a team short of scoring. But this is the profile of a streak, not a revival. Our projection has him around 22 goals, which would still be a better year than his first in Nashville.",
- "headline": "Marchessault's goals are outrunning his chances",
- "by": "session",
- "model": "claude-session",
- "v": 2,
- "written": "2026-12-18T22:54:16Z",
- "gp": 27
-}
+{"text": "Jonathan Marchessault won the Conn Smythe in 2023 and is now 35 in Nashville, and he has found his shot again. He has 6 goals in his last ten games, all goals and no assists, against about 4.9 points we'd expect at his ice time. Our verdict: earned, because his own chances are up too (3.1 expected goals against 2.3 usual). The run started with 2 goals on 7 shots against Chicago on Dec. 3, and a power-play goal against Seattle followed on Dec. 15.\n\nHe's at 10 goals in 29 games, 8 of his 14 points on the power play. The finishing is running a bit hot: 10 goals on 6.6 expected, 14% shooting after 9% last season.\n\nThe rest of his game is the concern. Nashville takes only 41.17% of the expected goals (the quality of chances) at five on five with him on, 8.89 points worse than without him, and Evolving-Hockey had opponents creating 0.21 more expected goals per 60 with him on last season, bottom 3% of forwards. Our season projection lands around 22 goals. Watch whether he can keep scoring enough to cover the five-on-five gap.", "headline": "Marchessault, still scoring at 35", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-22T12:50:24Z", "gp": 29}

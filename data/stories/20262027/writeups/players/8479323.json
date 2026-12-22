@@ -1,9 +1,1 @@
-{
- "text": "Adam Fox is having one of the best 5-on-5 seasons of any defenseman in the league. The Rangers take 58% of the expected goals (the quality of chances) with him on the ice, 11 points better than without him. He has 36 points in 34 games, 33 of them assists.\n\nThe scoreboard has not given him full credit. He has three goals on about 5.4 expected, and New York has scored about five fewer goals than its chances with him out there. Those gaps usually close, and when they do the points come with them. Our projection has him near 80 for the season.\n\nHe also gave the Rangers a scare against the Devils, going head first into the boards, and the headlines had him back in that game wearing a full face shield. He has nine points in his last ten, right on what our numbers expect. Nothing about his game says anything other than a top defenseman doing top-defenseman things.",
- "headline": "Fox drives play even when the goals don't come",
- "by": "session",
- "model": "claude-session",
- "v": 2,
- "written": "2026-12-18T22:54:16Z",
- "gp": 34
-}
+{"text": "Adam Fox has 37 points in 36 games for the Rangers, and almost all of it is passing: 3 goals and 34 assists. Sports Illustrated argued this week that he \"Deserves More Credit Than He Is Given,\" and our numbers agree.\n\nWith Fox on the ice at five on five, New York takes 58.28% of the expected goals (the quality of chances for and against), and 11.92 points better than when he sits. Evolving-Hockey ranked him 9th among 215 defensemen in wins above replacement last season, with his team creating more and allowing less with him out there.\n\nThe results have lagged. His 3 goals come on 5.6 expected, and his team has scored 5.8 fewer goals than expected with him on the ice. That usually swings back, and when it does, the assists should come faster. One more thing: he isn't fast and doesn't shoot hard (16th percentile top shot speed). He wins with his head. Our numbers project about 78 points.", "headline": "Adam Fox is better than his goals", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-22T12:49:57Z", "gp": 36}

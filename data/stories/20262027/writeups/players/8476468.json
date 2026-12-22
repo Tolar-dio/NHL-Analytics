@@ -1,9 +1,1 @@
-{
- "text": "J.T. Miller's second run with the Rangers is going better than the scoreboard says. New York takes 58% of the expected goals (the quality of chances) with him on the ice at 5-on-5, 11 points better than without him. That is one of the best marks on the team.\n\nThe finishing has lagged. He has nine goals on about 12.1 expected, and the Rangers have scored about five fewer goals than their chances with him out there. Both of those usually swing back, and his last ten games suggest they already are: 12 points on 9.3 expected, with ice time up over 20 minutes.\n\nThe other headline around him is trade talk, with reports linking him to Minnesota. We'd note the data does not describe a player in decline. At 33, with 32 points in 35 games and the play-driving numbers he has, he looks like someone the Rangers would miss.",
- "headline": "Miller's chances are better than his goals",
- "by": "session",
- "model": "claude-session",
- "v": 2,
- "written": "2026-12-18T22:54:16Z",
- "gp": 35
-}
+{"text": "J.T. Miller is the Rangers' captain, and at five-on-five he's been their best forward. New York has 58% of the expected goals (the quality of chances) with him on the ice, about 11 percentage points better than without him.\n\nThe scoreboard hasn't followed. He has nine goals on 12.6 expected, and the Rangers have scored 7.4 fewer goals than their chances deserve with him out there. That combination usually swings back. He still has 33 points in 37 games and 13 in his last ten, so he isn't waiting on it.\n\nThis is also the story of last season, when Evolving-Hockey had him around replacement level in actual results but well above it in expected terms, with his team creating more with him on (86th percentile among forwards). Corey Sznajder's All Three Zones tracking had him at 8.6 primary shot assists per 60. His old trade still makes news: the Rangers and Canucks swapped another piece of it this month. Our numbers project about 71 points. Watch his finishing.", "headline": "Miller is winning his minutes, not the scoreboard", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-22T12:49:49Z", "gp": 37}
