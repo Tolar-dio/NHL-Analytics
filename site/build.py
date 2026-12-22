@@ -790,6 +790,8 @@ def main():
     for row in sk_rows:
         f = P["skater"].get(row["id"], {}).get("form", {})
         row["form"], row["fv"] = f.get("state"), f.get("verdict")
+        if P["skater"].get(row["id"], {}).get("own_level"):
+            row["own"] = 1   # finishing at his own level from last season, so the page doesn't call it luck
     dump("skaters.json", sk_rows)
 
     all_shots = s

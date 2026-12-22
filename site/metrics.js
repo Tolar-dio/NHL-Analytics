@@ -292,19 +292,31 @@ function wpModel(P) {
 // the page keeps whatever the build put there (the API writer's version, or nothing).
 const STORIES_RAW = "https://readtheice-api.vercel.app/api/data?path=stories/";
 const WRITER_LABEL = `<p class="ai-label">Written by Claude, an AI, from our data and the season's story. Opinions are labeled as ours. <a href="#about/ai">How we use AI</a></p>`;
+// opts: kicker; fold (long pieces show the first paragraph, the rest on tap); check(d) returns null, { hide: true }
+// for a piece the season has overtaken, or { note } to say what has changed since it was written
 async function writerInto(el, path, opts = {}) {
   if (!el) return;
-  const here = location.hash;
+  const page = () => location.hash.split("/").slice(0, 2).join("/"), here = page();   // sub-tabs change the rest
   let d;
   try {
     const r = await fetch(`${STORIES_RAW}${esc(D.meta.season)}/${path}`, { cache: "no-cache" });
     if (!r.ok) return;
     d = await r.json();
   } catch (e) { return; }
-  if (!d || d.by !== "session" || !d.text || location.hash !== here || !el.isConnected) return;
-  const paras = d.text.trim().split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("");
-  const h = "";   // hunches retired Nov 11, 2026 (Tolar); old files may still carry one, and it is never shown
+  if (!d || d.by !== "session" || !d.text || page() !== here || !el.isConnected) return;
+  const c = opts.check ? await Promise.resolve(opts.check(d)).catch(() => null) : null;
+  if ((c && c.hide) || !el.isConnected) return;
+  const paras = d.text.trim().split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`);
+  const when = d.written ? new Date(d.written).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "";
+  const body = opts.fold && paras.length > 1
+    ? `<div class="story">${paras[0]}</div><details class="more-story"><summary>Read the rest</summary><div class="story">${paras.slice(1).join("")}</div></details>`
+    : `<div class="story">${paras.join("")}</div>`;
   el.innerHTML = `${opts.kicker ? `<h3 class="kicker">${esc(opts.kicker)}</h3>` : ""}${d.headline ? `<h2 class="story-head">${esc(d.headline)}</h2>` : ""}
-    <div class="story">${paras}</div>${h}${WRITER_LABEL}`;
+    ${c && c.note ? `<p class="story-note">${esc(c.note)}</p>` : ""}${body}${WRITER_LABEL.replace("Written by Claude, an AI,", `Written${when ? ` ${when}` : ""} by Claude, an AI,`)}`;
   el.classList.add("writer");
+}
+// A player writeup from before he came back from a long absence still talks about the absence: don't show it.
+function writeupCheck(log) {
+  const ds = (log || []).map((x) => x.date).filter(Boolean).sort(), last = ds[ds.length - 1], prev = ds[ds.length - 2];
+  return (d) => (last && prev && d.written && d.written.slice(0, 10) <= last && (Date.parse(last) - Date.parse(prev)) / 864e5 >= 14 ? { hide: true } : null);
 }

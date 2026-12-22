@@ -5,7 +5,7 @@
 const D = {};                       // loaded data
 const S = {                         // UI state
   game: null, pos: "all", q: "", sleepOnly: false, mkt: "p_goal", sort: { key: "p_goal", dir: -1 },
-  goalies: {}, tLimit: 40, pSort: { key: "pts", dir: -1 }, pPos: "all", pTeam: "all", pMin: 3, pLimit: 60,
+  goalies: {}, tLimit: innerWidth < 700 ? 20 : 40, pSort: { key: "pts", dir: -1 }, pPos: "all", pTeam: "all", pMin: 3, pLimit: innerWidth < 700 ? 20 : 60,
 };
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -436,6 +436,7 @@ function divCell(v, scale, digits = 1) {
 }
 
 // sortable table: cols = [{key, label, fmt(row), num:true, nosort}]
+const lgSm = (long, short) => `<span class="lg">${long}</span><span class="sm">${short}</span>`;   // a shorter column header on phones
 function table(rows, cols, sort, id) {
   const head = cols.map((c) => `<th data-key="${c.key}" class="${c.nosort ? "nosort" : ""} ${c.cls || ""}" ${sort && sort.key === c.key ? `aria-sort="${sort.dir < 0 ? "descending" : "ascending"}"` : ""} scope="col">${c.label}</th>`).join("");
   const body = rows.map((r) => `<tr data-id="${r.id ?? ""}">${cols.map((c) => `<td class="${c.cls || ""}">${c.fmt ? c.fmt(r) : esc(r[c.key] ?? "–")}</td>`).join("")}</tr>`).join("");
@@ -539,13 +540,13 @@ function sleeperTag(r) {
   const x = sleeperOf(r.id);
   return `<span class="tag tag-sleeper" data-tip="${esc(`<b>${SLEEPER_KIND[r.sleeper] || "Sleeper"}</b><br>${x ? x.why : ""}`)}">Sleeper</span>`;
 }
-function sleeperCard(x, game) {
-  const p = x.kind === "depth" ? `<b>${pct(x.p_goal)}</b> to score <span class="dim">(fair ${x.fair_goal})</span> · ${pct(x.p_1pt)} for a point`
-    : `<b>${pct(x.p_1pt)}</b> for a point <span class="dim">(fair ${x.fair_point})</span> · ${pct(x.p_goal)} to score`;
-  return `<article class="sleeper"><div class="sl-top"><span class="sleeper-kind">${SLEEPER_KIND[x.kind] || "Sleeper"}</span>
-      ${game ? `<a class="sl-game" href="#preview/${game.id}">${game.away} at ${game.home}</a>` : ""}</div>
-    <h3 class="sl-name">${mug(x.team, x.id, x.name, 44)}<span>${playerLink(x.id, x.name)} <span class="dim">${x.team} vs ${x.opp}</span></span></h3>
-    <p>${esc(x.why.replace(/\s*We have him at [^.]*\.$/, ""))}</p><p class="sl-odds">${p}</p></article>`;
+function sleeperCard(x, game, open) {
+  const depth = x.kind === "depth", why = esc(x.why.replace(/\s*We have him at [^.]*\.$/, ""));
+  const odds = depth ? `${pct(x.p_goal)} to score (fair ${x.fair_goal}), ${pct(x.p_1pt)} for a point.` : `${pct(x.p_1pt)} for a point (fair ${x.fair_point}), ${pct(x.p_goal)} to score.`;
+  return `<details class="pick"${open ? " open" : ""}><summary>${mug(x.team, x.id, x.name, 40)}
+      <span class="pk-who"><b>${esc(x.name)}</b><small>${SLEEPER_KIND[x.kind] || "Sleeper"} · ${x.team} vs ${x.opp}</small></span>
+      <span class="pk-num"><b>${pct(depth ? x.p_goal : x.p_1pt)}</b><small>${depth ? "to score" : "for a point"}</small></span></summary>
+    <div class="pk-body"><p>${why}</p><p>${odds}</p><p>${playerLink(x.id, `${x.name}'s page`)}${game ? ` · <a href="#preview/${game.id}">${game.away} at ${game.home} preview</a>` : ""}</p></div></details>`;
 }
 // Lines that score together (analysis/sim.py): the game simulator's joint chances for linemates
 function linkSection(games, props) {
@@ -555,21 +556,22 @@ function linkSection(games, props) {
     .map((x) => ({ ...x, lift: x.p_both / (x.p_a * x.p_b), cond: x.p_both / x.p_a, other: (x.p_b - x.p_both) / (1 - x.p_a) }))
     .sort((a, b) => b.p_both - a.p_both).slice(0, 6);
   if (!all.length) return "";
+  const ln = (n) => esc(n.split(" ").slice(1).join(" ") || n);
   return `<section class="zone"><h2>Lines that score together</h2>
-    <p class="lede">Linemates' nights are tied together: when one gets a point, his linemates usually were on the ice for it. Our game simulator plays each game out second by second, lines and all, so it can say how often two linemates both get a point. Tested on this season's games so far, linemates both got a point 27% of the time, against 21% if their nights had been unrelated; the simulator said 30%, so we scale its links back by that much.</p>
-    <div class="links">${all.map((x) => `<article class="link-card">
-      <a class="sl-game" href="#preview/${x.g.id}">${x.g.away} at ${x.g.home}</a>
-      <h3>${mug(x.team, x.a, nm[x.a], 32)}${mug(x.team, x.b, nm[x.b], 32)} <span>${playerLink(x.a, nm[x.a])} &amp; ${playerLink(x.b, nm[x.b])}</span></h3>
-      <p><b>${pct(x.p_both)}</b> both get a point <span class="dim">(${pct(x.p_a * x.p_b)} if their nights were unrelated)</span></p>
-      <p class="dim">When ${esc(nm[x.a].split(" ").slice(-1)[0])} gets a point, ${esc(nm[x.b].split(" ").slice(-1)[0])} gets one ${pct(x.cond)} of the time, against ${pct(x.other)} when he doesn't.</p>
-    </article>`).join("")}</div></section>`;
+    <p class="lede">Linemates are usually on the ice for each other's goals, so their nights are tied together. These are tonight's likeliest pairs to both get a point.</p>
+    <div class="picks">${all.map((x) => `<details class="pick"><summary>${mug(x.team, x.a, nm[x.a], 40)}${mug(x.team, x.b, nm[x.b], 40)}
+      <span class="pk-who"><b>${ln(nm[x.a])} and ${ln(nm[x.b])}</b><small>${x.g.away} at ${x.g.home}</small></span>
+      <span class="pk-num"><b>${pct(x.p_both)}</b><small>both score a point</small></span></summary>
+      <div class="pk-body"><p>It would be ${pct(x.p_a * x.p_b)} if their nights were unrelated. When ${ln(nm[x.a])} gets a point, ${ln(nm[x.b])} gets one ${pct(x.cond)} of the time, against ${pct(x.other)} when he doesn't.</p>
+        <p>${playerLink(x.a, nm[x.a])} · ${playerLink(x.b, nm[x.b])} · <a href="#preview/${x.g.id}">Preview</a></p></div></details>`).join("")}</div>
+    <p class="note">From our game simulator, which plays each game out second by second. In testing, linemates both got a point 27% of the time, against 21% if their nights had been unrelated; the simulator said 30%, so we scale its links back by that much.</p></section>`;
 }
 function sleeperSection(games) {
   const all = games.flatMap((g) => (g.sleepers || []).map((x) => [x, g]));
   if (!all.length) return "";
   return `<section class="zone"><h2>Sleepers</h2>
-    <p class="lede">Our own under-the-radar picks: never "he's due", always something real. Depth scorers are third- and fourth-liners whose recent shots have been dangerous, facing a defense or goalie that gives chances up. Underrated point picks are players whose chance of a point tonight is clearly above what their season scoring suggests, because their role, line or matchup has changed. They're long shots by design, and we grade every one on the <a href="#model">Track record</a> page.</p>
-    <div class="sleepers">${all.map(([x, g]) => sleeperCard(x, g)).join("")}</div></section>`;
+    <p class="lede">Our under-the-radar picks: depth forwards whose recent shots have been dangerous, and players whose chance of a point is better than their season says. Tap one for the reasons. They're long shots by design, and we <a href="#model">grade every one</a>.</p>
+    <div class="picks">${all.sort((a, b) => (a[0].kind === b[0].kind ? 0 : a[0].kind === "depth" ? -1 : 1) || (b[0].kind === "depth" ? b[0].p_goal - a[0].p_goal : b[0].p_1pt - a[0].p_1pt)).map(([x, g]) => sleeperCard(x, g)).join("")}</div></section>`;
 }
 
 // the game of the night: your team's game, else the closest game with the most goals in it, among those still to start
@@ -645,44 +647,15 @@ function renderTonight(view) {
     const yours = mine && (g.away === mine || g.home === mine);
     const wh = winHome(g);
     return `<article class="game tcol ${S.game === g.id ? "is-picked" : ""} ${yours ? "is-mine" : ""}" style="${tc2(g.away, g.home)}" data-gid="${g.id}">
-      <div class="game-time"><span>${gameTime(g.start)}</span><span class="row" style="gap:12px"><a class="preview-link" href="#preview/${g.id}">Preview</a><button type="button" data-pick="${g.id}">${S.game === g.id ? "Show all games" : "Only this game"}</button></span></div>
+      <div class="game-time"><span>${gameTime(g.start)}</span><span class="row" style="gap:12px"><a class="preview-link" href="#preview/${g.id}">Preview</a><button type="button" data-pick="${g.id}">Player odds</button></span></div>
       ${side(g.away, g.away_xg, "away")}${side(g.home, g.home_xg, "home")}
       <div class="winsplit" data-tip="${esc(`Our chance to win: ${g.away} ${pct(1 - wh)}, ${g.home} ${pct(wh)}`)}"><span class="ws-a" style="width:${100 * (1 - wh)}%"><b>${pct(1 - wh)}</b></span><span class="ws-h"><b>${pct(wh)}</b></span></div>
       ${marketLine(g)}
       <div class="live-line" data-live="${g.id}"></div>
     </article>`;
   };
-  view.innerHTML = `${welcomeCard()}
-    ${heroGame(games, mine)}
-    <section class="zone">
-      <h1>${esc(new Date(T.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }))}: ${games.length} game${games.length === 1 ? "" : "s"}</h1>
-      <p class="lede">Each bar is how many goals we expect that team to score tonight, based on the chances both teams create and allow and who's in net. Choose a different goalie and every number on this page updates. Scores update live once the puck drops.</p>
-      <div class="slate">${games.map(gameCard).join("")}</div>
-      ${recordLine()}
-    </section>
-    ${sleeperSection(games)}
-    ${linkSection(games, T.props)}
-    <section class="zone">
-      <h2>Who scores, who stacks points</h2>
-      <p class="lede">Every skater's chance to score, to reach 1, 2 or 3+ points, to put 2, 3 or 4+ shots on goal, or to block 1, 2 or 3+ shots tonight, plus each starting goalie's expected saves, with the fair odds each chance works out to. Have a sportsbook price? Type it in and we'll show the expected return. Positive means the book pays more than our number says it should.</p>
-      <div class="controls">
-        <input type="search" id="q" placeholder="Find a player" value="${esc(S.q)}" aria-label="Find a player">
-        <div class="chips" role="group" aria-label="Position">
-          ${["all", "F", "D"].map((p) => `<button type="button" class="chip" data-pos="${p}" aria-pressed="${S.pos === p}">${p === "all" ? "All skaters" : p === "F" ? "Forwards" : "Defense"}</button>`).join("")}
-        </div>
-        <label class="check"><input type="checkbox" id="sleepOnly" ${S.sleepOnly ? "checked" : ""}> Sleepers only</label>
-        ${followed.length ? `<label class="check"><input type="checkbox" id="followOnly" ${S.followOnly ? "checked" : ""}> Players I follow</label>` : ""}
-      </div>
-      <div class="mkt-groups">${MARKET_GROUPS.map(([g, keys]) => `<div class="mkt-group"><span class="dim">${g}</span>
-        <div class="chips" role="group" aria-label="${g}">
-          ${keys.map((k) => `<button type="button" class="chip" data-mkt="${k}" aria-pressed="${S.mkt === k}">${MARKETS.find(([m]) => m === k)[1]}</button>`).join("")}
-        </div></div>`).join("")}</div>
-      <p class="note" id="mktNote"></p>
-      <div id="propsTable"></div>
-      <p class="note">Sleepers are our own under-the-radar picks, explained above. Lineups: everyone who dressed in any of the team's last three games, minus players listed as injured, plus players returning; anyone who missed the last game is tagged, and every number assumes the player dresses. ${esc(T.goalie_note)}</p>
-      <p class="note gamble-note">For information and entertainment, not betting advice. Odds you type stay in this browser. If you bet, do it only where it's legal and you're of age. Gambling problem? Call 1-800-GAMBLER.</p>
-    </section>`;
-
+  const date = new Date(T.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+  view.innerHTML = `<section class="zone page-head"><h1>${esc(date)}</h1></section>`;
   const startAt = Object.fromEntries(T.games.map((g) => [g.id, Date.parse(g.start)]));
   const started = (r) => (startAt[r.game] && Date.now() >= startAt[r.game] ? 1 : 0);
   const MKT_NOTE = {
@@ -703,7 +676,7 @@ function renderTonight(view) {
       if (!d || p == null) return `<span class="dim">–</span>`; const ev = p * d - 1; return `<span class="${ev >= 0 ? "pos" : "neg"}">${signed(100 * ev, 0)}%</span>`; };
     const overCell = (r) => { const p = overAt(r); return p == null ? `<span class="dim">Enter a line</span>` : `<b>${pct(p)}</b> <span class="dim">fair ${fair(p)}</span>`; };
     const cols = [
-      { key: "name", label: "Goalie", fmt: (r) => `${mug(r.team, r.id, r.name, 26)}<a class="who" href="#goalie/${r.id}">${esc(r.name)}</a><span class="sub">${r.team} vs ${r.opp}</span>${started({ game: r.gid }) ? `<span class="tag tag-started" data-tip="This game has started. These numbers were set before puck drop.">Started</span>` : ""}${injuryTag(r.name)}` },
+      { key: "name", label: "Goalie", fmt: (r) => `<div class="pcell">${mug(r.team, r.id, r.name, 32)}<div><a class="who" href="#goalie/${r.id}">${esc(r.name)}</a><span class="sub">${r.team} vs ${r.opp}</span>${started({ game: r.gid }) ? `<span class="tag tag-started" data-tip="This game has started. These numbers were set before puck drop.">Started</span>` : ""}${injuryTag(r.name)}</div></div>` },
       { key: "exp_sa", label: "Shots against", fmt: (r) => num(r.exp_sa, 1), cls: "hide-sm" },
       { key: "sv", label: "Save rate", fmt: (r) => `<span data-tip="${esc(`Our save rate for him: ${r.sv.toFixed(3).slice(1)}, his season ${r.sv_season != null ? r.sv_season.toFixed(3).slice(1) : "not started yet"}, leaned toward league average (about .900) because save rates swing a lot`)}">${r.sv.toFixed(3).slice(1)}<br><span class="dim">${r.sv_season != null ? r.sv_season.toFixed(3).slice(1) + " so far" : "no starts"}</span></span>`, cls: "hide-sm" },
       { key: "exp_saves", label: "Saves: we expect", fmt: (r) => `<b>${num(r.exp_saves, 1)}</b>${r.saves_pg != null ? `<br><span class="dim">${num(r.saves_pg, 1)} a game</span>` : ""}` },
@@ -752,14 +725,14 @@ function renderTonight(view) {
       : kind === "blk" ? { key: "exp_blk", label: "Blocks: we expect", fmt: (r) => `<b>${num(r.exp_blk, 1)}</b> <span class="dim">(${num(r.blk_pg, 1)} a game)</span>`, cls: "hide-sm" }
       : { key: "pts", label: "Points (GP)", fmt: (r) => `${r.pts} <span class="dim">(${r.gp})</span>`, cls: "hide-sm" };
     const cols = [
-      { key: "name", label: "Player", fmt: (r) => `${mug(r.team, r.id, r.name, 26)}${playerLink(r.id, r.name)}<span class="sub">${r.team} vs ${r.opp}</span>${started(r) ? `<span class="tag tag-started" data-tip="This game has started. These numbers were set before puck drop.">Started</span>` : ""}${sleeperTag(r)}${formTag(r)}${injuryTag(r.name)}${lineupTag(r)}` },
+      { key: "name", label: "Player", fmt: (r) => `<div class="pcell">${mug(r.team, r.id, r.name, 32)}<div>${playerLink(r.id, r.name)}<span class="sub">${r.team} vs ${r.opp}</span>${started(r) ? `<span class="tag tag-started" data-tip="This game has started. These numbers were set before puck drop.">Started</span>` : ""}${sleeperTag(r)}${formTag(r)}${injuryTag(r.name)}${lineupTag(r)}</div></div>` },
       { key: "pos", label: "Pos", cls: "hide-sm" },
       { key: "proj_toi", label: "Proj TOI", fmt: (r) => num(r.proj_toi, 1), cls: "hide-sm" },
       ctxCol,
-      { key: mk, label: mk === "p_goal" ? "Goal chance" : `${mkLabel} chance`, fmt: (r) => cellBar(r[mk], ["p_1pt", "p_sog2", "p_blk1"].includes(mk) ? 1 : 0.5) },
-      { key: "fair_m", label: "Fair odds", nosort: true, fmt: (r) => fair(r[mk]) },
-      { key: "odds", label: "Your odds", nosort: true, fmt: (r) => `<input class="odds-in" inputmode="text" data-id="${r.id}" placeholder="odds" value="${esc(store.get(oddsKey(r.id)) || "")}" aria-label="Book odds for ${esc(r.name)}, ${esc(mkLabel)}">` },
-      { key: "ev", label: "Return", nosort: true, fmt: evCell, cls: "ev" },
+      { key: mk, label: lgSm(mk === "p_goal" ? "Goal chance" : `${mkLabel} chance`, "Chance"), fmt: (r) => cellBar(r[mk], ["p_1pt", "p_sog2", "p_blk1"].includes(mk) ? 1 : 0.5) },
+      { key: "fair_m", label: lgSm("Fair odds", "Fair"), nosort: true, fmt: (r) => fair(r[mk]) },
+      { key: "odds", label: lgSm("Your odds", "Yours"), nosort: true, fmt: (r) => `<input class="odds-in" inputmode="text" data-id="${r.id}" placeholder="odds" value="${esc(store.get(oddsKey(r.id)) || "")}" aria-label="Book odds for ${esc(r.name)}, ${esc(mkLabel)}"><span class="ev ev-sm">${evCell(r)}</span>` },
+      { key: "ev", label: "Return", nosort: true, fmt: evCell, cls: "ev hide-sm" },
       { key: other[0], label: other[1], fmt: (r) => cellBar(r[other[0]], 0.5), cls: "hide-sm" },
     ];
     $("#propsTable").innerHTML = (rows.length ? table(rows, cols, S.sort, "props") : `<p class="empty">${S.followOnly ? "None of the players you follow are in tonight's games." : "No skaters match. Clear the search or change the filters."}</p>`) +
@@ -769,36 +742,84 @@ function renderTonight(view) {
     $$(".odds-in", view).forEach((inp) => inp.addEventListener("input", () => {
       store.set(oddsKey(inp.dataset.id), inp.value.trim());
       const r = rows.find((x) => String(x.id) === inp.dataset.id);
-      inp.closest("tr").querySelector(".ev").innerHTML = evCell(r);
+      inp.closest("tr").querySelectorAll(".ev").forEach((x) => (x.innerHTML = evCell(r)));
     }));
   };
-  drawTable();
-
-  $("#q").addEventListener("input", (e) => { S.q = e.target.value; drawTable(); });
-  $("#sleepOnly").addEventListener("change", (e) => { S.sleepOnly = e.target.checked; drawTable(); });
-  $("#followOnly")?.addEventListener("change", (e) => { S.followOnly = e.target.checked; drawTable(); });
-  bindWelcome(view);
-  $$("[data-pos]", view).forEach((b) => b.addEventListener("click", () => { S.pos = b.dataset.pos; renderTonight(view); }));
-  $$("[data-mkt]", view).forEach((b) => b.addEventListener("click", () => {
-    S.mkt = b.dataset.mkt; if (S.mkt !== "saves") S.sort = { key: S.mkt, dir: -1 };
-    $$("[data-mkt]", view).forEach((x) => x.setAttribute("aria-pressed", x.dataset.mkt === S.mkt));
-    drawTable();
-  }));
-  $$("[data-pick]", view).forEach((b) => b.addEventListener("click", () => { const id = +b.dataset.pick; S.game = S.game === id ? null : id; renderTonight(view); }));
-  fillLiveLines();
-  $$("select[data-game]", view).forEach((sel) => sel.addEventListener("change", () => {
-    (S.goalies[sel.dataset.game] ||= {})[sel.dataset.side] = +sel.value;
-    store.set("goalies:" + T.date, JSON.stringify(S.goalies));
-    renderTonight(view);
-  }));
+  // two short rows instead of eleven buttons: what to price, then how many
+  const drawPick = () => {
+    const box = $("#mktPick"), cur = MARKET_GROUPS.find(([, ks]) => ks.includes(S.mkt)) || MARKET_GROUPS[0];
+    const label = (k) => MARKETS.find(([m]) => m === k)[1];
+    box.innerHTML = `<div class="seg" role="group" aria-label="What to price">${MARKET_GROUPS.map(([g, ks]) => `<button type="button" data-mkt="${ks[0]}" aria-pressed="${g === cur[0]}">${{ "Shots on goal": "Shots", "Blocked shots": "Blocks", Goalies: "Saves" }[g] || g}</button>`).join("")}</div>
+      ${cur[1].length > 1 ? `<div class="chips" role="group" aria-label="${cur[0]}">${cur[1].map((k) => `<button type="button" class="chip" data-mkt="${k}" aria-pressed="${S.mkt === k}">${label(k)}</button>`).join("")}</div>` : ""}`;
+    $$("[data-mkt]", box).forEach((b) => b.addEventListener("click", () => {
+      S.mkt = b.dataset.mkt; if (S.mkt !== "saves") S.sort = { key: S.mkt, dir: -1 };
+      drawPick(); drawTable();
+    }));
+  };
+  const go = subTabs(view, "tonight", [
+    ["games", "Games", (el) => {
+      el.innerHTML = `${welcomeCard()}${heroGame(games, mine)}
+    <section class="zone">
+      <h2>${games.length} game${games.length === 1 ? "" : "s"} tonight</h2>
+      <p class="lede">Each bar is the goals we expect that team to score. Switch a goalie and every number updates. Scores go live at puck drop.</p>
+      <div class="slate">${games.map(gameCard).join("")}</div>
+      ${recordLine()}
+    </section>`;
+      $$("[data-pick]", el).forEach((b) => b.addEventListener("click", () => {
+        S.game = +b.dataset.pick;
+        const sel = $("#gPick", view); if (sel) { sel.value = S.game; drawTable(); }
+        go("odds");
+      }));
+      $$("select[data-game]", el).forEach((sel) => sel.addEventListener("change", () => {
+        (S.goalies[sel.dataset.game] ||= {})[sel.dataset.side] = +sel.value;
+        store.set("goalies:" + T.date, JSON.stringify(S.goalies));
+        const y = scrollY, x = $(".slate", el).scrollLeft;
+        renderTonight(view);
+        const sl = $(".slate", view); if (sl) sl.scrollLeft = x;
+        scrollTo(0, y);
+      }));
+      bindWelcome(el);
+      fillLiveLines();
+    }],
+    ["odds", "Player odds", (el) => {
+      el.innerHTML = `<section class="zone">
+      <h2>Who scores, who stacks points</h2>
+      <p class="lede">Every skater's chance to score, get points, put shots on goal or block them, and each starter's saves. Have a sportsbook price? Type it in to see the expected return.</p>
+      <div class="controls">
+        <select id="gPick" aria-label="Game"><option value="">All ${games.length} games</option>${games.map((g) => `<option value="${g.id}" ${S.game === g.id ? "selected" : ""}>${g.away} at ${g.home}</option>`).join("")}</select>
+        <input type="search" id="q" placeholder="Find a player" value="${esc(S.q)}" aria-label="Find a player">
+        <div class="chips" role="group" aria-label="Position">
+          ${["all", "F", "D"].map((p) => `<button type="button" class="chip" data-pos="${p}" aria-pressed="${S.pos === p}">${p === "all" ? "All skaters" : p === "F" ? "Forwards" : "Defense"}</button>`).join("")}
+        </div>
+        <label class="check"><input type="checkbox" id="sleepOnly" ${S.sleepOnly ? "checked" : ""}> Sleepers only</label>
+        ${followed.length ? `<label class="check"><input type="checkbox" id="followOnly" ${S.followOnly ? "checked" : ""}> Players I follow</label>` : ""}
+      </div>
+      <div class="mkt-pick" id="mktPick"></div>
+      <p class="note" id="mktNote"></p>
+      <div id="propsTable"></div>
+      <p class="note">Sleepers are our own under-the-radar picks, explained on the Sleepers tab. Lineups: everyone who dressed in any of the team's last three games, minus players listed as injured, plus players returning; anyone who missed the last game is tagged, and every number assumes the player dresses. ${esc(T.goalie_note)}</p>
+      <p class="note gamble-note">For information and entertainment, not betting advice. Odds you type stay in this browser. If you bet, do it only where it's legal and you're of age. Gambling problem? Call 1-800-GAMBLER.</p>
+    </section>`;
+      drawPick(); drawTable();
+      $("#gPick").addEventListener("change", (e) => { S.game = +e.target.value || null; drawTable(); });
+      $("#q").addEventListener("input", (e) => { S.q = e.target.value; drawTable(); });
+      $("#sleepOnly").addEventListener("change", (e) => { S.sleepOnly = e.target.checked; drawTable(); });
+      $("#followOnly")?.addEventListener("change", (e) => { S.followOnly = e.target.checked; drawTable(); });
+      $$("[data-pos]", el).forEach((b) => b.addEventListener("click", () => {
+        S.pos = b.dataset.pos; $$("[data-pos]", el).forEach((x) => x.setAttribute("aria-pressed", x === b)); drawTable();
+      }));
+    }],
+    ["sleepers", "Sleepers", (el) => {
+      el.innerHTML = `${sleeperSection(games)}${linkSection(games, T.props)}` || `<p class="empty">No sleepers tonight. We only pick one when there's a real reason.</p>`;
+    }],
+  ], location.hash.split("/")[1]);
 }
 
 // ------------------------------------------------------------------ LEAGUE
 function renderLeague(view, sub) {
   const teams = D.teams, fav = myTeam();
   S.lSort ||= { key: "pts", dir: -1 };
-  view.innerHTML = `<section class="zone page-head"><h1>League</h1>
-    <p class="lede">Who's actually good, who's hot and whether it's real, the goalies, and the plays that win games. Every number here is judged against the chances behind it.</p></section>`;
+  view.innerHTML = `<section class="zone page-head"><h1>League</h1></section>`;
   subTabs(view, "league", [
     ["standings", "Standings", (el) => {
       el.innerHTML = `
@@ -835,11 +856,17 @@ function renderLeague(view, sub) {
       el.innerHTML = `<section class="zone">
           <h2>Saves above expected</h2>
           <p class="lede">How many goals each goalie has saved compared with an average goalie facing the same shots. Goalies with at least 60 shots against (blocked shots excluded). Tap one for his full page: save rate by shot danger, rebounds and every shot he has faced.</p>
-          <div class="figure">${divergingBars(goalies, "gsax", (g) => `${g.name} ${g.team}`,
-            (g) => `<b>${esc(g.name)}</b> ${g.team}<br>${g.gp} GP, ${pct(g.sv_pct, 1)} save rate<br>Allowed ${g.ga} on ${num(g.xga, 1)} expected${g.prev_gsax != null ? `<br>Last season ${signed(g.prev_gsax)}` : ""}<br><span class="dim">Tap for his page</span>`,
-            (g) => `#goalie/${g.id}`)}</div>
+          <div class="figure" id="gBars"></div><button type="button" class="chip" id="gAll" hidden></button>
         </section>
         <section class="zone" id="gForm"><h2>Lately</h2><p class="note">Loading…</p></section>`;
+      // the two ends are the story; the middle of 60-odd goalies is one tap away
+      const bars = (rows) => divergingBars(rows, "gsax", (g) => `${g.name} ${g.team}`,
+            (g) => `<b>${esc(g.name)}</b> ${g.team}<br>${g.gp} GP, ${pct(g.sv_pct, 1)} save rate<br>Allowed ${g.ga} on ${num(g.xga, 1)} expected${g.prev_gsax != null ? `<br>Last season ${signed(g.prev_gsax)}` : ""}<br><span class="dim">Tap for his page</span>`,
+            (g) => `#goalie/${g.id}`);
+      const cut = goalies.length > 26;
+      $("#gBars", el).innerHTML = bars(cut ? [...goalies.slice(0, 12), ...goalies.slice(-8)] : goalies);
+      const all = $("#gAll", el);
+      if (cut) { all.hidden = false; all.textContent = `Top 12 and bottom 8 shown. See all ${goalies.length}`; all.addEventListener("click", () => { $("#gBars", el).innerHTML = bars(goalies); all.hidden = true; }); }
       const P = await getJSON("data/pulse.json").catch(() => null);
       const box = $("#gForm", el);
       if (box) box.innerHTML = P ? `<h2>Lately</h2>${goalieFormBlock(P)}` : "";
@@ -856,7 +883,7 @@ function renderLeague(view, sub) {
 function skaterCols() {
   return [
     { key: "name", label: "Player", fmt: (r) => playerLink(r.id, r.name) + formTag(r) },
-    { key: "pos", label: "Pos" }, { key: "gp", label: "GP" },
+    { key: "pos", label: "Pos", cls: "hide-sm" }, { key: "gp", label: "GP" },
     { key: "toi_pg", label: "TOI", fmt: (r) => num(r.toi_pg, 1) },
     { key: "g", label: "G" }, { key: "a", label: "A" }, { key: "pts", label: "P" },
     { key: "ixg", label: "xG", fmt: (r) => num(r.ixg, 1) },
@@ -884,13 +911,14 @@ function trendChart(team, idx) {
     return `<a href="#game/${x.id}" data-tip="${esc(tipTxt)}"><rect x="${cx - step / 2}" y="${m.t}" width="${step}" height="${H - m.t - m.b + 18}" fill="transparent"/>
       <rect class="tf" x="${cx - bw / 2}" y="${mid - Y(f)}" width="${bw}" height="${Y(f)}" rx="2"/>
       <rect class="ta" x="${cx - bw / 2}" y="${mid}" width="${bw}" height="${Y(a)}" rx="2"/>
-      <text x="${cx}" y="${H - 8}" text-anchor="middle" class="tres tres-${res}">${res}</text></a>`;
+      ${step >= 15 ? `<text x="${cx}" y="${H - 8}" text-anchor="middle" class="tres tres-${res}">${res}</text>`
+        : `<rect class="tdot tdot-${res}" x="${cx - bw / 2}" y="${H - 16}" width="${bw}" height="8" rx="2"/>`}</a>`;
   });
   const ticks2 = [2, 4].filter((v) => v < vmax).map((v) => `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${mid - Y(v)}" y2="${mid - Y(v)}"/><text x="${m.l - 6}" y="${mid - Y(v) + 4}" text-anchor="end">${v}</text>
     <line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${mid + Y(v)}" y2="${mid + Y(v)}"/><text x="${m.l - 6}" y="${mid + Y(v) + 4}" text-anchor="end">${v}</text>`);
   return `<svg class="chart trend" viewBox="0 0 ${W} ${H}" role="img" aria-label="${team} expected goals for and against by game">
     ${ticks2.join("")}<line class="axis" x1="${m.l}" x2="${W - m.r}" y1="${mid}" y2="${mid}"/>${bars.join("")}</svg>
-    <div class="legend"><span><i style="background:var(--blue)"></i>Chances created (xG)</span><span><i style="background:var(--axis)"></i>Chances allowed</span></div>`;
+    <div class="legend"><span><i style="background:var(--blue)"></i>Chances created (xG)</span><span><i style="background:var(--axis)"></i>Chances allowed</span>${step < 15 ? `<span><i class="tkey"></i>Bottom row: a filled mark is a win</span>` : ""}</div>`;
 }
 
 // Teams landing: all 32 by division, with record and share of the chances
@@ -934,13 +962,13 @@ function renderTeams(view, param, sub) {
         <select id="teamPick" aria-label="Team">${abbrs.map((a) => `<option value="${a}" ${a === team ? "selected" : ""}>${esc(teamName(a))}</option>`).join("")}</select>
         ${mine === team ? `<span class="tag tag-mine">Your team</span>` : `<button type="button" class="follow" data-setteam="${team}">Make this my team</button>`}</div>
       <h1>${esc(teamName(team))}</h1>
-      <p class="lede">${t ? `<b>${t.w}-${t.l}-${t.otl}, ${t.pts} points</b>, ${ordinal(rank)} in the league. ` : ""}${story}</p>
+      <p class="lede">${t ? `<b>${t.w}-${t.l}-${t.otl}, ${t.pts} points</b>, ${ordinal(rank)} in the league.` : ""}</p>
     </section>`;
   const here = location.hash.split("/").slice(0, 2).join("/");
   const still = () => location.hash.split("/").slice(0, 2).join("/") === here;
   subTabs(view, `teams/${team}`, [
     ["overview", "Overview", async (el) => {
-      el.innerHTML = `<div class="zone"><div id="teamTake"></div><div id="teamStory"></div><div class="stat-row" id="teamTiles"></div></div>
+      el.innerHTML = `<section class="zone"><p class="lede">${story}</p><div class="stat-row" id="teamTiles"></div><div id="teamTake"></div><div id="teamStory"></div></section>
         <section class="zone grid-2">
           <div class="figure"><h3>Every unblocked shot this season</h3><div id="teamShots"><p class="note">Loading shots…</p></div></div>
           <div><h3>Game by game</h3><p class="note">Chances created above the line, chances allowed below, every game in order. Hover or tap a game for the score.</p>
@@ -949,11 +977,11 @@ function renderTeams(view, param, sub) {
             ${gl.length ? table(gl.map((g) => ({ ...g })), [
               { key: "name", label: "Goalie", nosort: true, fmt: (g) => goalieLink(g.id, g.name) },
               { key: "gp", label: "GP", nosort: true }, { key: "sv_pct", label: "Save rate", nosort: true, fmt: (g) => pct(g.sv_pct, 1) },
-              { key: "gsax", label: "Saves above expected", nosort: true, fmt: (g) => divCell(g.gsax, 8) },
+              { key: "gsax", label: lgSm("Saves above expected", "Above expected"), nosort: true, fmt: (g) => divCell(g.gsax, 8) },
             ], null, "tg") : `<p class="empty">No goalie data yet.</p>`}
           </div>
         </section>`;
-      writerInto($("#teamTake", el), `writeups/teams/${team}.json`, { kicker: "Our take" });
+      writerInto($("#teamTake", el), `writeups/teams/${team}.json`, { kicker: "Our take", fold: true });
       getJSON(`data/team_shots/${team}.json`).catch(() => []).then((shots) => {
         if (!still() || !$("#teamShots", el)) return;
         $("#teamShots", el).innerHTML = `<p class="note">Bigger dots were better chances. Red dots went in. Tap one for who, when and how.</p>
@@ -1020,7 +1048,8 @@ function renderTeams(view, param, sub) {
 // ------------------------------------------------------------------ PLAYERS
 function verdictFor(p) {
   const bits = [];
-  if (p.g_minus_xg >= 2) bits.push(`He has scored ${num(p.g_minus_xg, 1)} more goals than his chances usually produce, so expect fewer to go in from here.`);
+  if (p.own && p.g_minus_xg >= 2) bits.push(`He has scored ${num(p.g_minus_xg, 1)} more goals than an average shooter would on his chances, at about the rate he finished last season. That's his level, not a hot streak.`);
+  else if (p.g_minus_xg >= 2) bits.push(`He has scored ${num(p.g_minus_xg, 1)} more goals than his chances usually produce, so expect fewer to go in from here.`);
   else if (p.g_minus_xg <= -1.5) bits.push(`He has ${num(-p.g_minus_xg, 1)} fewer goals than his chances usually produce, so goals should come if the chances keep coming.`);
   if (p.oi_luck >= 4) bits.push(`His team has scored ${num(p.oi_luck, 1)} more goals than expected while he's on the ice, which tends not to last.`);
   if (p.oi_luck <= -4) bits.push(`His team has been unlucky with him on the ice, ${num(-p.oi_luck, 1)} goals worse than the chances say.`);
@@ -1077,12 +1106,10 @@ function renderPlayersHome(view) {
   const goalies = (D.goalies || []).filter((g) => g.sa >= 60).sort((a, b) => b.gsax - a.gsax).slice(0, 5);
   view.innerHTML = `<section class="zone">
       <h1>Players</h1>
-      <p class="lede">Every skater and goalie in the league: shot maps, game logs, how they're used, how they defend and what they're worth. Search for anyone, or start with the leaders.</p>
+      <p class="lede">Search for any skater or goalie. Tap <b>Follow</b> on a player's page to keep him here, with his numbers on game nights.</p>
       ${searchBox()}
     </section>
-    <section class="zone"><h2>Players you follow</h2>
-      ${fl.length ? `<div class="fgrid">${fl.map(followCard).join("")}</div>` : `<p class="lede">Tap <b>Follow</b> on any player's page and they'll show up here, with tonight's numbers when they play. You can also filter Tonight's table to them. Saved in this browser only.</p>`}
-    </section>
+    ${fl.length ? `<section class="zone"><h2>Players you follow</h2><div class="fgrid">${fl.map(followCard).join("")}</div></section>` : ""}
     <section class="zone"><h2>Leaders</h2>
       <div class="boards">
         ${board("Points", top(D.skaters, "pts"), (r) => r.pts)}
@@ -1108,7 +1135,7 @@ function renderPlayersHome(view) {
     bindSort($("#allSk"), S.pSort, draw);
   };
   draw();
-  $("#more").addEventListener("click", () => { S.pLimit += 100; draw(); });
+  $("#more").addEventListener("click", () => { S.pLimit += 60; draw(); });
   $$("[data-ppos]", view).forEach((b) => b.addEventListener("click", () => { S.pPos = b.dataset.ppos; $$("[data-ppos]", view).forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
   $("#pTeam").addEventListener("change", (e) => { S.pTeam = e.target.value; draw(); });
   $("#pMin").addEventListener("input", (e) => { S.pMin = +e.target.value || 0; draw(); });
@@ -1136,13 +1163,6 @@ function renderPlayers(view, param, sub) {
           <div class="meta"><a href="#teams/${p.team}">${esc(teamName(p.team))}</a>, ${p.pos === "D" ? "defense" : "forward"}, ${p.gp} games, ${num(p.toi_pg, 1)} minutes a night</div>
           ${followBtn({ id: p.id, kind: "skater", name: p.name, team: p.team })}</div>
         <div class="meta ph-bio" id="pBio"></div></div>
-      <div class="stat-row">
-        ${tile(p.g, "Goals", `${num(p.ixg, 1)} expected`)}${tile(p.a, "Assists")}${tile(p.pts, "Points", `${p.ppp} on the power play`)}
-        ${tile(signed(p.g_minus_xg), "Goals vs chances", p.g_minus_xg >= 0 ? "scoring above" : "scoring below")}
-        ${tile(p.xgf5 == null ? "–" : pct(p.xgf5 / 100), "5v5 xG share", p.rel5 == null ? "" : `${signed(p.rel5, 0)} vs without him`)}
-        ${tile(p.sog, "Shots", `${p.hits} hits, ${p.blk} blocks`)}
-      </div>
-      <p class="verdict">${esc(verdictFor(p))}</p>
     </section>`;
   const here = location.hash.split("/").slice(0, 2).join("/");
   const still = () => location.hash.split("/").slice(0, 2).join("/") === here;
@@ -1150,7 +1170,15 @@ function renderPlayers(view, param, sub) {
   fileP.then((f) => { if (still() && f.story && $("#pBio")) $("#pBio").innerHTML = playerBio(f.story); }).catch(() => {});
   subTabs(view, `players/${p.id}`, [
     ["overview", "Overview", async (el) => {
-      el.innerHTML = `<div class="zone"><div id="pTake"></div><div id="pStory"></div></div>
+      el.innerHTML = `<section class="zone">
+      <div class="stat-row">
+        ${tile(p.g, "Goals", `${num(p.ixg, 1)} expected`)}${tile(p.a, "Assists")}${tile(p.pts, "Points", `${p.ppp} on the power play`)}
+        ${tile(signed(p.g_minus_xg), "Goals vs chances", p.g_minus_xg >= 0 ? "scoring above" : "scoring below")}
+        ${tile(p.xgf5 == null ? "–" : pct(p.xgf5 / 100), "5v5 xG share", p.rel5 == null ? "" : `${signed(p.rel5, 0)} vs without him`)}
+        ${tile(p.sog, "Shots", `${p.hits} hits, ${p.blk} blocks`)}
+      </div>
+      <p class="verdict">${esc(verdictFor(p))}</p>
+      <div id="pTake"></div><div id="pStory"></div></section>
         <section class="zone grid-2 grid-top">
           <div class="figure"><h3>Shot map</h3><div id="pShots"><p class="note">Loading his shots…</p></div></div>
           <div>
@@ -1160,25 +1188,16 @@ function renderPlayers(view, param, sub) {
             ${meter("This season", Math.min(1, (p.ixg60 || 0) / 1.6), `${num(p.ixg60, 2)} xG/60`)}
             ${meter("Last season", p.p_ixg60 == null ? null : Math.min(1, p.p_ixg60 / 1.6), `${num(p.p_ixg60, 2)} xG/60`)}
             <p class="note">Expected goals from his own shots per 60 minutes. Our estimate is what tonight's odds use: this season's rate, pulled toward last season and his role, because a few weeks of games is too few to trust on their own.</p>
-            <h3 style="margin-top:22px">Skating and shooting, tracked</h3>
-            ${p.max_speed_pctile == null ? `<p class="note">No NHL Edge tracking for him yet.</p>` : `
-              ${meter("Top speed", p.max_speed_pctile, `${num(p.max_speed_mph, 1)} mph`)}
-              ${meter("20+ mph bursts", p.bursts_pctile, `${p.bursts_20mph}`)}
-              ${meter("Hardest shot", p.top_shot_pctile, `${num(p.top_shot_mph, 1)} mph`)}
-              ${meter("Distance skated", p.distance_pctile, `${Math.round(100 * p.distance_pctile)}th pct`)}
-              <p class="note">From the NHL's player tracking (EDGE). Bars show his percentile among all NHL skaters this season.</p>`}
-            <div id="pEdge"></div>
           </div>
         </section>
         <section class="zone plays" id="pRange" hidden></section>`;
-      writerInto($("#pTake", el), `writeups/players/${p.id}.json`, { kicker: "Our take" });
+      writerInto($("#pTake", el), `writeups/players/${p.id}.json`, { kicker: "Our take", fold: true, check: async (d) => writeupCheck((await fileP).log)(d) });
       const f = await fileP;
       if (!still()) return;
       const shots = f.shots || [];
       $("#pShots", el).innerHTML = `<p class="note">${shots.length} unblocked shots this season. Bigger dots were better chances; red went in. Tap one for the details.</p>
         ${shotMap(rinkSVG(shots, { label: `${p.name} shot map` }), shots, { kind: "player", id: p.id, name: p.name })}
         <div class="legend"><span><i style="background:var(--blue);opacity:.5"></i>Shot or miss</span><span><i style="background:var(--red)"></i>Goal</span></div>`;
-      if (f.edge) $("#pEdge", el).innerHTML = edgeBlock(f.edge, f.log || []);
       if (f.story) $("#pStory", el).innerHTML = playerStory(f.story);
       renderRange($("#pRange", el), f, p);
       getJSON("data/features.json").then((fs) => {   // a deep dive on him, if there is one
@@ -1189,7 +1208,13 @@ function renderPlayers(view, param, sub) {
     ["plays", "How he plays", async (el) => {
       el.innerHTML = `<p class="note">Loading…</p>`;
       const f = await fileP;
-      if (still()) renderHowHePlays(el, f, p);
+      if (still()) renderHowHePlays(el, f, p, `<div class="grid-2 grid-top"><div>            <h3>Skating and shooting, tracked</h3>
+            ${p.max_speed_pctile == null ? `<p class="note">No NHL Edge tracking for him yet.</p>` : `
+              ${meter("Top speed", p.max_speed_pctile, `${num(p.max_speed_mph, 1)} mph`)}
+              ${meter("20+ mph bursts", p.bursts_pctile, `${p.bursts_20mph}`)}
+              ${meter("Hardest shot", p.top_shot_pctile, `${num(p.top_shot_mph, 1)} mph`)}
+              ${meter("Distance skated", p.distance_pctile, `${Math.round(100 * p.distance_pctile)}th pct`)}
+              <p class="note">From the NHL's player tracking (EDGE). Bars show his percentile among all NHL skaters this season.</p>`}</div><div>${f.edge ? edgeBlock(f.edge, f.log || []) : ""}</div></div>`);
     }],
     ["career", "Career", async (el) => {
       el.innerHTML = `<section class="zone path" id="pPath"><p class="note">Loading his path to the NHL…</p></section>`;
@@ -1437,6 +1462,12 @@ const MOVED = { pulse: (p) => `league/${p === "tonight" ? "stories" : p === "lea
 // Sub-tabs inside a page (player, goalie, team, League). Each panel renders the first time it's opened, so a page
 // only fetches and draws what the visitor looks at. The choice goes in the address (#players/<id>/career) without
 // adding a history entry, so Back still leaves the page.
+function edgeFade(el) {
+  if (!el) return;
+  const set = () => el.classList.toggle("has-more", el.scrollWidth - el.clientWidth - el.scrollLeft > 4);
+  if (!el.dataset.fade) { el.dataset.fade = "1"; el.addEventListener("scroll", set, { passive: true }); }
+  set();
+}
 function subTabs(root, base, tabs, current) {
   const first = tabs.some((t) => t[0] === current) ? current : tabs[0][0];
   root.insertAdjacentHTML("beforeend", `<div class="subtabs-wrap"><div class="subtabs" role="tablist" aria-label="Sections">${tabs.map(([k, l]) =>
@@ -1471,6 +1502,7 @@ function subTabs(root, base, tabs, current) {
     show(tabs[j][0], true, true);
   });
   show(first);
+  edgeFade(bar.querySelector(".subtabs"));
   return (k) => show(k, false, true);
 }
 // page changes cross-fade where the browser supports it; numbers marked data-count tick up when they appear
@@ -1503,6 +1535,7 @@ function routeNow(e) {
   const fn = ROUTES[tab] || renderTonight;
   const active = tab in TAB_OF ? TAB_OF[tab] : ROUTES[tab] ? tab : "tonight";
   $$(".tabs a").forEach((a) => (a.dataset.tab === active ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  edgeFade($(".tabs"));
   const view = $("#view");
   view.onclick = view.onkeydown = view.onchange = null;   // pages that delegate events set these; start clean
   const p = fn(view, param, sub);
@@ -1512,7 +1545,7 @@ function routeNow(e) {
   if (rerender) {
     // Same page at a new width: put the reader back where they were once the async render settles.
     Promise.resolve(p).then(() => requestAnimationFrame(() => scrollTo(0, keepY)));
-  } else if (tab === "about" && param) requestAnimationFrame(() => document.getElementById("about-" + param)?.scrollIntoView());
+  } else if (tab === "about" && param) requestAnimationFrame(() => { const x = document.getElementById("about-" + param); if (x) { x.open = true; x.scrollIntoView(); } });
   else scrollTo(0, 0);   // a new page starts at the top
 }
 

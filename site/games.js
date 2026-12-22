@@ -88,7 +88,7 @@ function gameShotMap(g, shots, names) {
 function flowChart(g) {
   const W = mainW(1000), H = Math.max(240, Math.round(W * 0.3)), m = { l: 40, r: 56, t: 14, b: 32 };
   const shots = [...g.shots].sort((a, b) => a[5] - b[5]);
-  const end = Math.max(3600, ...shots.map((s) => s[5] + 30), g.end === "REG" ? 3600 : 3900);
+  const end = g.end === "REG" ? 3600 : Math.max(3600, ...shots.map((s) => s[5] + 30), 3900);
   const series = { 0: [[0, 0]], 1: [[0, 0]] }, tot = { 0: 0, 1: 0 }, goals = [];
   shots.forEach((s) => {
     const k = s[4];
@@ -169,7 +169,7 @@ async function renderGames(view) {
 }
 
 // ------------------------------------------------------------------ game page
-async function renderGame(view, id) {
+async function renderGame(view, id, sub) {
   view.innerHTML = `<p class="empty">Loading the game…</p>`;
   let g;
   try { g = await getJSON(`data/games/${id}.json`); } catch (e) { view.innerHTML = `<p class="empty">That game isn't in the catalogue yet. Games appear the morning after they're played.</p>`; return; }
@@ -185,7 +185,7 @@ async function renderGame(view, id) {
       ${x.clip ? `<a class="watch" href="${esc(x.clip)}" target="_blank" rel="noopener">Watch</a>` : ""}</span></li>`;
   const pcols = [
     { key: "name", label: "Player", fmt: (r) => `${playerLink(r.id, r.name)}<span class="sub">${r.pos}</span>` },
-    { key: "gs", label: "Game score", fmt: (r) => num(r.gs, 2) },
+    { key: "gs", label: lgSm("Game score", "Score"), fmt: (r) => num(r.gs, 2) },
     { key: "toi", label: "TOI", fmt: (r) => num(r.toi, 1) },
     { key: "g", label: "G" }, { key: "a", label: "A" }, { key: "sog", label: "Shots" },
     { key: "ixg", label: "xG", fmt: (r) => num(r.ixg, 2) },
@@ -194,22 +194,37 @@ async function renderGame(view, id) {
   ];
   S.gpSort ||= { key: "gs", dir: -1 };
   const so = g.shootout && g.shootout.length;
+  const drawP = () => {
+    for (const [team, el] of [[g.away, "#pAway"], [g.home, "#pHome"]]) {
+      const rows = sortRows(g.players.filter((p) => p.team === team).map((p) => ({ ...p, xgdiff: (p.xgf ?? 0) - (p.xga ?? 0) })), S.gpSort);
+      $(el).innerHTML = table(rows, pcols, S.gpSort, "p" + team);
+      bindSort($(el), S.gpSort, drawP);
+    }
+  };
   view.innerHTML = `
-    <section class="zone tcol" style="${tc2(g.away, g.home)}">
+    <section class="zone page-head tcol" style="${tc2(g.away, g.home)}">
       <p class="crumbs"><a href="#games">All games</a></p>
       <h1><span class="t-a">${g.away}</span> ${g.a}, <span class="t-h">${g.home}</span> ${g.h}${g.end !== "REG" ? ` (${g.end})` : ""}</h1>
       <p class="lede">${esc(new Date(g.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }))} at ${esc(g.venue)}. <a href="${esc(g.gamecenter)}" target="_blank" rel="noopener">Watch the recap and condensed game on NHL.com</a></p>
-      <div class="game-open">
+      <div class="deserve" data-tip="${esc("Every shot replayed thousands of times using its chance of going in; ties split evenly")}">
+            <div class="bignum">${pct(dtwW)}</div>
+            <p>of replays go ${winner}'s way. ${dtwW < 0.35 ? `${winner} won a game it usually loses.` : dtwW > 0.65 ? `${winner} earned this one.` : "This one could have gone either way."}</p>
+          </div>
+    </section>`;
+  const here = location.hash.split("/").slice(0, 2).join("/");
+  const deep = sub && g.seqs && g.seqs[sub] ? sub : null;   // #game/<id>/<goal> opens that goal's replay
+  const bindReplays = (el) => el.querySelectorAll("[data-replay]").forEach((b) => b.addEventListener("click", () => {
+    history.replaceState(null, "", `#game/${g.id}/${b.dataset.replay}`);
+    openTheater(g, b.dataset.replay);
+  }));
+  subTabs(view, `game/${g.id}`, [
+    ["recap", "Recap", (el) => {
+      el.innerHTML = `<section class="zone"><div class="game-open">
         <div><div id="gStory">${g.story ? `<div class="story">${g.story.split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("")}</div>${AI_LABEL}` : ""}</div>
           ${g.context && g.context.length ? `<h3 class="kicker">The story</h3><ul class="notes story-notes">${g.context.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
           ${g.notes && g.notes.length ? `<h3 class="kicker">What decided it</h3><ul class="notes">${g.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
           <h3 class="kicker">By period</h3>${linescore(g)}</div>
-        <div>
-          <div class="deserve" data-tip="${esc("Every shot replayed thousands of times using its chance of going in; ties split evenly")}">
-            <div class="bignum">${pct(dtwW)}</div>
-            <p>of replays go ${winner}'s way. ${dtwW < 0.35 ? `${winner} won a game it usually loses.` : dtwW > 0.65 ? `${winner} earned this one.` : "This one could have gone either way."}</p>
-          </div>
-          <div class="vs-grid">
+        <div><div class="vs-grid">
             <div class="vs vs-head"><span>${g.away}</span><b></b><span>${g.home}</span></div>
             ${stat("Expected goals", num(g.xg_a, 2), num(g.xg_h, 2), "Sum of every unblocked shot's chance of going in")}
             ${stat("At even strength", num(g.xg5_a, 2), num(g.xg5_h, 2))}
@@ -219,73 +234,64 @@ async function renderGame(view, id) {
             ${stat("Faceoffs", ts.faceoffWins?.[0], ts.faceoffWins?.[1])}
             ${stat("Hits", ts.hits?.[0], ts.hits?.[1])}
           </div>
-        </div>
-      </div>
-    </section>
+          <h3 style="margin-top:22px">Three stars</h3><ol class="stars">${g.stars.map((s) => `<li>${headshot(s.headshot, s.name)}<div><b>${esc(s.name)}</b> ${s.team}<div class="dim">${s.pos === "G" ? (s.sv != null ? `${pct(s.sv, 1)} saves` : "goalie") : `${s.g} G, ${s.a} A`}</div></div></li>`).join("")}</ol></div>
+      </div></section>
     <div id="gHighlights"></div>
-    <section class="zone">
+    ${g.series && g.series.length > 1 ? `<section class="zone"><h2>Season series</h2><ul class="game-list">${g.series.map((x) => x.a == null
+      ? `<li><span class="game-row is-future"><span class="gr-date">${shortDate(x.date)}</span><span class="gr-score">${x.away} at ${x.home}</span><span class="dim gr-note">Upcoming</span></span></li>`
+      : `<li><a class="game-row" href="#game/${x.id}"><span class="gr-date">${shortDate(x.date)}</span><span class="gr-score">${x.away} ${x.a} <span class="dim">at</span> ${x.home} ${x.h}${endTag(x.end)}</span>${x.id === g.id ? `<span class="dim gr-note">This game</span>` : ""}</a></li>`).join("")}</ul></section>` : ""}`;
+      writerInto($("#gStory", el), `recaps/${g.id}.json`);
+      gameHighlights(g.id).then((html) => {
+        const x = $("#gHighlights", el);
+        if (!x || !location.hash.startsWith(here)) return;
+        x.outerHTML = html;
+        const sec = el.querySelector(".hl-video"); if (sec) bindMedia(sec, []);
+      }).catch(() => {});
+    }],
+    ["goals", "Goals", (el) => {
+      el.innerHTML = `<section class="zone grid-2">
+      <div><h2>Goals</h2><ol class="goal-list">${g.goals.map(goalItem).join("") || `<li class="empty">No goals.</li>`}</ol>
+        ${so ? `<h3 style="margin-top:18px">Shootout</h3>${shootoutTable(g)}` : ""}</div>
+      <div><h2>Penalties</h2>${penaltyList(g)}</div></section>`;
+      bindReplays(el);
+    }],
+    ["chances", "Chances", (el) => {
+      el.innerHTML = `<section class="zone">
       <h2>How the chances piled up</h2>
       <p class="lede">Each line climbs by a shot's chance of going in. Red dots are goals. Steep stretches are when a team was taking over.</p>
       <div class="figure">${flowChart(g)}
         <div class="legend"><span><i style="background:var(--ink)"></i>${g.away}</span><span><i style="background:var(--blue)"></i>${g.home}</span><span><i style="background:var(--red)"></i>Goal</span></div></div>
     </section>
     <section class="zone tcol" id="gWP" style="${tc2(g.away, g.home)}" hidden></section>
-    <section class="zone grid-2">
-      <div><h2>Goals</h2><ol class="goal-list">${g.goals.map(goalItem).join("") || `<li class="empty">No goals.</li>`}</ol>
-        ${so ? `<h3 style="margin-top:18px">Shootout</h3>${shootoutTable(g)}` : ""}
-      </div>
-      <div><h2>Three stars</h2><ol class="stars">${g.stars.map((s) => `<li>${headshot(s.headshot, s.name)}<div><b>${esc(s.name)}</b> ${s.team}<div class="dim">${s.pos === "G" ? (s.sv != null ? `${pct(s.sv, 1)} saves` : "goalie") : `${s.g} G, ${s.a} A`}</div></div></li>`).join("")}</ol>
-        <h3 style="margin-top:18px">Goalies</h3>
-        ${table(g.goalies.filter((x) => x.toi > 0), [
-          { key: "name", label: "Goalie", nosort: true, fmt: (x) => `${esc(x.name)}<span class="sub">${x.team}</span>` },
-          { key: "sa", label: "Shots", nosort: true }, { key: "ga", label: "GA", nosort: true },
-          { key: "gsax", label: "Saves above expected", nosort: true, fmt: (x) => divCell(x.gsax, 3, 2) },
-        ], null, "gg")}
-        <h3 style="margin-top:18px">Penalties</h3>${penaltyList(g)}</div>
-    </section>
     <section class="zone">
       <h2>Every shot</h2>
       <div class="figure">${gameShotMap(g, g.shots, D._names)}
         <div class="legend"><span><i style="background:var(--blue);opacity:.5"></i>Shot or miss, sized by chance</span><span><i style="background:var(--red)"></i>Goal</span></div></div>
-    </section>
+    </section>`;
+      renderWP($("#gWP", el), g);
+    }],
+    ["players", "Players", (el) => {
+      el.innerHTML = `<section class="zone"><h2>In net</h2>${table(g.goalies.filter((x) => x.toi > 0), [
+          { key: "name", label: "Goalie", nosort: true, fmt: (x) => `${esc(x.name)}<span class="sub">${x.team}</span>` },
+          { key: "sa", label: "Shots", nosort: true }, { key: "ga", label: "GA", nosort: true },
+          { key: "gsax", label: lgSm("Saves above expected", "Above expected"), nosort: true, fmt: (x) => divCell(x.gsax, 3, 2) },
+        ], null, "gg")}</section>
     <section class="zone">
       <h2>Player by player</h2>
       <p class="lede">Game score credits goals, assists, shots, blocks and what happened on the ice while each player was out there. On-ice xG ± is chances for minus chances against during his shifts.</p>
       <div class="grid-2"><div><h3>${g.away}</h3><div id="pAway"></div></div><div><h3>${g.home}</h3><div id="pHome"></div></div></div>
-    </section>
-    ${g.series && g.series.length > 1 ? `<section class="zone"><h2>Season series</h2><ul class="game-list">${g.series.map((x) => x.a == null
-      ? `<li><span class="game-row is-future"><span class="gr-date">${shortDate(x.date)}</span><span class="gr-score">${x.away} at ${x.home}</span><span class="dim">Upcoming</span></span></li>`
-      : `<li><a class="game-row" href="#game/${x.id}"><span class="gr-date">${shortDate(x.date)}</span><span class="gr-score">${x.away} ${x.a} <span class="dim">at</span> ${x.home} ${x.h}${endTag(x.end)}</span>${x.id === g.id ? `<span class="dim">This game</span>` : ""}</a></li>`).join("")}</ul></section>` : ""}`;
-  const drawP = () => {
-    for (const [team, el] of [[g.away, "#pAway"], [g.home, "#pHome"]]) {
-      const rows = sortRows(g.players.filter((p) => p.team === team).map((p) => ({ ...p, xgdiff: (p.xgf ?? 0) - (p.xga ?? 0) })), S.gpSort);
-      $(el).innerHTML = table(rows, pcols, S.gpSort, "p" + team);
-      bindSort($(el), S.gpSort, drawP);
-    }
-  };
-  drawP();
-  renderWP($("#gWP"), g);
-  writerInto($("#gStory"), `recaps/${g.id}.json`);
-  view.querySelectorAll("[data-replay]").forEach((b) => b.addEventListener("click", () => {
-    history.replaceState(null, "", `#game/${g.id}/${b.dataset.replay}`);
-    openTheater(g, b.dataset.replay);
-  }));
-  const deep = location.hash.split("/")[2];
-  if (deep && g.seqs && g.seqs[deep]) openTheater(g, deep);
-  const here = location.hash;
-  gameHighlights(g.id).then((html) => {
-    const el = $("#gHighlights");
-    if (!el || !location.hash.startsWith(here.split("/").slice(0, 2).join("/"))) return;
-    el.outerHTML = html;
-    const sec = view.querySelector(".hl-video"); if (sec) bindMedia(sec, []);
-  }).catch(() => {});
+    </section>`;
+      drawP();
+    }],
+  ], deep ? "goals" : sub);
+  if (deep) openTheater(g, deep);
 }
 
 // recaps and previews are written with AI from the game's data (scripts/write_stories.py); say so under each
 const AI_LABEL = `<p class="ai-label">Written with AI from our game data. <a href="#about/ai">How we use AI</a></p>`;
 
 // ------------------------------------------------------------------ preview page
-async function renderPreview(view, id) {
+async function renderPreview(view, id, sub) {
   view.innerHTML = `<p class="empty">Loading the preview…</p>`;
   let p;
   try { p = await getJSON(`data/previews/${id}.json`); } catch (e) { view.innerHTML = `<p class="empty">Previews are published for today's games only. <a href="#tonight">See tonight's games</a> or <a href="#games">find a finished game</a>.</p>`; return; }
@@ -332,12 +338,15 @@ async function renderPreview(view, id) {
   const series = p.series.filter((x) => x.a != null);
   const xgBar = (t, v) => `<div class="xgbar"><b>${t}</b><span class="bar-track"><span class="bar-fill" style="width:${Math.min(100, (100 * v) / 4.5)}%"></span></span><span>${num(v, 2)}</span></div>`;
   view.innerHTML = `
-    <section class="zone tcol" style="${tc2(p.away, p.home)}">
+    <section class="zone page-head tcol" style="${tc2(p.away, p.home)}">
       <p class="crumbs"><a href="#tonight">Tonight</a></p>
       <h1><span class="t-a">${esc(teamName(p.away))}</span> at <span class="t-h">${esc(teamName(p.home))}</span></h1>
       <p class="lede">${gameTime(p.start)}. Projected goalies: ${p.goalies[p.away] ? esc(p.goalies[p.away].name) : "not known yet"} and ${p.goalies[p.home] ? esc(p.goalies[p.home].name) : "not known yet"}.</p>
       ${finalNote}
-      <div class="game-open">
+    </section>`;
+  subTabs(view, `preview/${p.id}`, [
+    ["preview", "Preview", (el) => {
+      el.innerHTML = `<section class="zone"><div class="game-open">
         <div><div id="pvStory">${p.story ? `<div class="story">${p.story.split(/\n\s*\n/).map((x) => `<p>${esc(x)}</p>`).join("")}</div>${AI_LABEL}` : ""}</div>
           ${p.notes && p.notes.length ? (p.story
             ? `<details class="fold"><summary>The numbers behind it</summary><ul class="notes">${p.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></details>`
@@ -363,31 +372,36 @@ async function renderPreview(view, id) {
           </div>
           <p class="note">The better side of each row is in bold.</p>
         </div>
-      </div>
-    </section>
-    ${p.mood && Object.keys(p.mood).length ? `<section class="zone"><h2>Where they're at</h2>
+      </div></section>`;
+      // the starters can change after a preview is written; say so instead of letting the text name the wrong goalie
+      writerInto($("#pvStory", el), `previews/${p.date}/${p.id}.json`, { check: (d) => {
+        const now = [p.away, p.home].map((t) => p.goalies[t]);
+        const moved = now.filter((x) => x && x.id && (d.goalies || []).length && !d.goalies.includes(x.id));
+        return moved.length ? { note: `Goalie change since this was written: we now expect ${moved.map((x) => x.name).join(" and ")} to start. The numbers on this page are up to date.` } : null;
+      } });
+    }],
+    ["stories", "Storylines", (el) => { el.innerHTML = `${p.mood && Object.keys(p.mood).length ? `<section class="zone"><h2>Where they're at</h2>
       <p class="lede">How each team comes into tonight: the last game and what it meant, recent form, a coaching change, who's missing.</p>
       <div class="grid-2 moods">${[p.away, p.home].filter((t) => p.mood[t]).map((t) => `<div class="mood"><h3>${esc(teamName(t))}</h3><p>${esc(p.mood[t].text)}</p></div>`).join("")}</div></section>` : ""}
     ${(p.storylines || []).length ? `<section class="zone"><h2>Storylines</h2>
       <p class="lede">What's happening around this game, and whether it's factored into our numbers. Streaks, reunions and milestones make good stories, but our projections only move on things that show up in the chances: rest, injuries, goalies, special teams.</p>
       ${storyList(p.storylines)}</section>` : ""}
-    ${p.watch && Object.keys(p.watch).length ? `<section class="zone"><h2>Players to watch</h2>
+    <section class="zone"><h2>Last five</h2><p class="lede">Each bar is that game's share of expected goals; past the middle tick means they out-chanced the other team. Tap a game to open it.</p>
+      <div class="grid-2"><div><h3>${p.away}</h3>${form(A)}</div><div><h3>${p.home}</h3>${form(H)}</div></div></section>
+    ${series.length ? `<section class="zone"><h2>Earlier this season</h2><ul class="game-list">${series.map((x) => `<li><a class="game-row" href="#game/${x.id}"><span class="gr-date">${shortDate(x.date)}</span><span class="gr-score">${x.away} ${x.a} <span class="dim">at</span> ${x.home} ${x.h}${endTag(x.end)}</span><span class="dim gr-note">${x.h > x.a ? x.home : x.away} deserved ${pct(x.h > x.a ? x.dtw_home : 1 - x.dtw_home)}</span></a></li>`).join("")}</ul></section>` : ""}`; }],
+    ["players", "Players", (el) => { el.innerHTML = `${p.watch && Object.keys(p.watch).length ? `<section class="zone"><h2>Players to watch</h2>
       <p class="lede">Three a side: the likeliest producers, with the stories around them. The percentages are our projections, which the stories don't change.</p>
       ${watchBlock(p.watch, [p.away, p.home])}</section>` : ""}
     ${(p.sleepers || []).length ? `<section class="zone"><h2>Sleepers</h2>
       <p class="lede">Our under-the-radar picks for this game, on how they've been playing and what they're up against, never on "he's due". Long shots by design, graded on the <a href="#model">Track record</a> page.</p>
-      <div class="sleepers">${p.sleepers.map((x) => sleeperCard(x)).join("")}</div></section>` : ""}
-    <section class="zone"><h2>In net</h2><p class="lede">ESPN's probable starters once posted, otherwise whoever has started most recently. Choose a different goalie on the Tonight page and every number updates.</p>
-      <div class="grid-2">${goalieCard(p.goalies[p.away], p.away)}${goalieCard(p.goalies[p.home], p.home)}</div></section>
-    <section class="zone"><h2>Last five</h2><p class="lede">Each bar is that game's share of expected goals; past the middle tick means they out-chanced the other team. Tap a game to open it.</p>
-      <div class="grid-2"><div><h3>${p.away}</h3>${form(A)}</div><div><h3>${p.home}</h3>${form(H)}</div></div></section>
-    <section class="zone"><h2>Lines from their last game</h2><p class="lede">Built from who shared the most ice time last game. Coaches shuffle lines often, so treat these as likely, not certain.</p>
-      <div class="grid-2">${lines(p.away)}${lines(p.home)}</div></section>
+      <div class="picks">${p.sleepers.map((x) => sleeperCard(x, null, true)).join("")}</div></section>` : ""}
     <section class="zone"><h2>Likeliest to produce</h2><p class="lede">Each team's likeliest goal scorers and two-point players, with the fair odds each chance works out to. Every skater is on the <a href="#tonight">Tonight</a> page.</p>
-      <details class="fold"${p.watch && Object.keys(p.watch).length ? "" : " open"}><summary>Likeliest scorers and two-point players</summary>
-      <div class="grid-2"><div>${props(p.away)}</div><div>${props(p.home)}</div></div></details></section>
-    ${series.length ? `<section class="zone"><h2>Earlier this season</h2><ul class="game-list">${series.map((x) => `<li><a class="game-row" href="#game/${x.id}"><span class="gr-date">${shortDate(x.date)}</span><span class="gr-score">${x.away} ${x.a} <span class="dim">at</span> ${x.home} ${x.h}${endTag(x.end)}</span><span class="dim">${x.h > x.a ? x.home : x.away} deserved ${pct(x.h > x.a ? x.dtw_home : 1 - x.dtw_home)}</span></a></li>`).join("")}</ul></section>` : ""}`;
-  writerInto($("#pvStory"), `previews/${p.date}/${p.id}.json`);
+      <div class="grid-2"><div>${props(p.away)}</div><div>${props(p.home)}</div></div></section>`; }],
+    ["lineups", "Lineups", (el) => { el.innerHTML = `<section class="zone"><h2>In net</h2><p class="lede">ESPN's probable starters once posted, otherwise whoever has started most recently. Choose a different goalie on the Tonight page and every number updates.</p>
+      <div class="grid-2">${goalieCard(p.goalies[p.away], p.away)}${goalieCard(p.goalies[p.home], p.home)}</div></section>
+    <section class="zone"><h2>Lines from their last game</h2><p class="lede">Built from who shared the most ice time last game. Coaches shuffle lines often, so treat these as likely, not certain.</p>
+      <div class="grid-2">${lines(p.away)}${lines(p.home)}</div></section>`; }],
+  ], sub);
 }
 
 // team season log (appended to the Teams page)

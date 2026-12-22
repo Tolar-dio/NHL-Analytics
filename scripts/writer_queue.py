@@ -179,6 +179,18 @@ def main():
     tonight_ids += [g.get(f"{s}_goalie") for g in tonight.get("games", []) for s in ("away", "home")]
     pulse_ids = [x.get("id") for lst in pulse.values() if isinstance(lst, list) for x in lst if isinstance(x, dict)]
     order = list(dict.fromkeys([i for i in tonight_ids + pulse_ids if i] + sorted(sk, key=lambda i: -sk[i].get("pts", 0)) + list(gk)))
+    # a player back from a long absence whose writeup predates his return goes first: it still says he's hurt
+    # (Dec 22, 2026: MacKinnon's page read "right now is the wait" two days after he came back)
+    def returned(pid):
+        old = jl(os.path.join(STORIES, "writeups", "players", f"{pid}.json")) or {}
+        if not old.get("written") or old.get("gp") == sk[pid].get("gp"):
+            return False
+        f = jl(os.path.join(SITE, "players", f"{pid}.json"))
+        ds = sorted(x["date"] for x in ((f or {}).get("log") or []) if x.get("date"))
+        return (len(ds) > 1 and old["written"][:10] <= ds[-1]
+                and (dt.date.fromisoformat(ds[-1]) - dt.date.fromisoformat(ds[-2])).days >= 14)
+    back = [i for i in order if i in sk and returned(i)]
+    order = back + [i for i in order if i not in back]
     n = 0
     for pid in order:
         if n >= PLAYERS_PER_RUN:
@@ -191,7 +203,7 @@ def main():
         old = jl(out) or {}
         if old.get("by") == "session" and age_days(old.get("written")) < PLAYER_STALE_DAYS and old.get("gp") == row.get("gp") and pid not in tonight_ids[:40]:
             continue
-        if old.get("by") == "session" and age_days(old.get("written")) < 2:
+        if old.get("by") == "session" and age_days(old.get("written")) < 2 and pid not in back:
             continue
         f = jl(os.path.join(SITE, "goalies" if goalie else "players", f"{pid}.json"))
         facts = safe("player", pid, lambda: player_facts(row, f, goalie))

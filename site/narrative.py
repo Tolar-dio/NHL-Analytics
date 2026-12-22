@@ -442,9 +442,11 @@ def season_pulse(season, prev_season, cur, prev, names, fp, pri_players, sk, sta
                 S["flags"].append(dict(k="breakout", label="Breakout", text=text, score=r(score, 2)))
         # regression: finishing far from the chances
         gx = x.g - x.ixg
-        if gx >= 2.5 and x.g >= 4:
-            sh = x.g / x.sog if x.sog else None
-            psh = (pt.p_g / pt.p_sog) if pt is not None and pt.p_sog >= 30 else None
+        sh = x.g / x.sog if x.sog else None
+        psh = (pt.p_g / pt.p_sog) if pt is not None and pt.p_sog >= 30 else None
+        # a shooter finishing the way he did over a real sample last season isn't on a heater: that's his level
+        S["own_level"] = bool(gx >= 2 and sh is not None and psh is not None and pt.p_sog >= 100 and sh <= psh + 0.02)
+        if gx >= 2.5 and x.g >= 4 and not S["own_level"]:
             text = f"{int(x.g)} goals on {num(x.ixg)} expected"
             if sh is not None:
                 text += f", shooting {round(100 * sh)}%" + (f" ({round(100 * psh)}% last season)" if psh is not None else "")
@@ -468,6 +470,10 @@ def season_pulse(season, prev_season, cur, prev, names, fp, pri_players, sk, sta
                                    text=f"His team has scored {num(-x.oi_luck)} fewer goals than the chances deserve with him on the ice, "
                                         f"which has cost him points. That usually swings back.",
                                    score=r(0.6 * -x.oi_luck, 2)))
+        # his own shooting and his team's finishing can point opposite ways; one player never reads "due" and "due to cool"
+        if {"due", "cooling"} <= {f["k"] for f in S["flags"]}:
+            own = "cooling" if gx > 0 else "due"
+            S["flags"] = [f for f in S["flags"] if f["k"] not in ("due", "cooling") or f["k"] == own]
 
     # --- skater milestones (career before his next game)
     for pid, S in P["skater"].items():
@@ -1339,6 +1345,7 @@ def _watch(P, rows, items, lu):
                     f"on the ice for {round(100 * role['pp'])}% of his team's power-play chances" if pp1 else None]
             lead = cap(", ".join(b for b in bits if b)) + ". " if any(bits) else ""
             c["why"] = f"{lead}{ss['pts']} points in {ss['gp']} games, with {num(ss['ixg'] or 0)} expected goals on his own shots."
+        c["chips"] = c["chips"][:3]
         if not c["chips"]:
             c["chips"] = [dict(k="top", t="Top power play" if pp1 else "Big minutes" if (role.get("toi") or 0) >= 19 else "Model pick")]
         c["line"] = f"We have him at {round(100 * c['p_goal'])}% to score, {round(100 * c['p_1pt'])}% for a point."

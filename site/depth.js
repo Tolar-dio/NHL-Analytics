@@ -164,7 +164,7 @@ async function renderGoalie(view, param, sub) {
   subTabs(view, `goalie/${G.id}`, [
     ["overview", "Overview", (el) => {
       el.innerHTML = overview;
-      writerInto($("#gTake", el), `writeups/players/${G.id}.json`, { kicker: "Our take" });
+      writerInto($("#gTake", el), `writeups/players/${G.id}.json`, { kicker: "Our take", fold: true });
       renderGoalieRange($("#gRange", el), G);
     }],
     ["career", "Career", (el) => {

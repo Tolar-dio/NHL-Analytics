@@ -6,8 +6,12 @@ site/build.py; reads the per-game tables from analysis/props_data.py and the
 raw NHL landing / right-rail files (goal clips, stars, linescore, series).
 """
 import glob, gzip, json, os, re
+import sys
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+from textutil import first_sentence  # noqa: E402
 
 # one-letter shot types for the compact shot arrays (decoded by SHOT_TYPE in site/app.js)
 SHOT_CODE = {"wrist": "w", "snap": "s", "slap": "l", "backhand": "b", "tip-in": "t", "deflected": "d", "wrap-around": "r",
@@ -421,7 +425,7 @@ def build_games(season, ev, xg_shots, pg, gg, games, names, out_dir, stories_dir
                           winner=winner, w_deserve=r(w_deserve), chaos=r(xg_a + xg_h, 2),
                           goals=int(gm.away_score + gm.home_score), star=top["name"] if top else None,
                           has_story=bool(story),
-                          blurb=(story.split(". ")[0].rstrip(".") + ".") if story else (notes[0] if notes else None)))
+                          blurb=first_sentence(story) if story else (notes[0] if notes else None)))
     index.sort(key=lambda x: (x["date"], x["id"]), reverse=True)
     with open(os.path.join(out_dir, "index.json"), "w") as f:
         json.dump(index, f, separators=(",", ":"), allow_nan=False)

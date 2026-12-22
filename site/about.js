@@ -3,9 +3,6 @@
    beyond a few live counts from the loaded files. */
 "use strict";
 
-const ABOUT_TOC = [["tabs", "What's on each page"], ["methods", "How the numbers work"], ["glossary", "Glossary"], ["data", "Data and credits"],
-  ["ai", "How we use AI"], ["gambling", "Responsible gambling"], ["privacy", "Privacy"]];
-
 const SITE_GLOSSARY = [
   ["Expected goals (xG)", "The chance an unblocked shot becomes a goal, based on where it was taken, the shot type, whether it was a rebound or off the rush, and what happened just before. A shot from the slot might be worth 0.20 xG; a point shot through traffic 0.03. Add up a team's or player's shots and you get how many goals their chances usually produce."],
   ["Expected goal share (xG share)", "A team's share of all the expected goals in its games. 50% is an even split; 55% means it's creating more and better chances than it allows. Over a season it predicts future results better than goals or record do."],
@@ -39,22 +36,21 @@ const SITE_GLOSSARY = [
 ];
 
 function renderAbout(view) {
-  const M = D.model || {}, sec = (id, title, body) => `<section class="zone about-sec" id="about-${id}"><h2>${title}</h2>${body}</section>`;
+  const M = D.model || {}, sec = (id, title, body) => `<details class="fold about-sec" id="about-${id}"${id === "tabs" ? " open" : ""}><summary><b>${title}</b></summary>${body}</details>`;
   const nGames = (M.games || 1241).toLocaleString(), nPG = (M.player_games || 44000).toLocaleString();
   view.innerHTML = `
     <section class="zone about-top">
       <h1>About Read the Ice</h1>
       <p class="lede">Read the Ice explains every NHL game with the numbers behind it. Records and box scores tell you what happened; we try to show why, and what's likely to happen next. Who's creating the chances, who's riding the bounces, which goalie is stealing games, how coaches use their players, and who's most likely to score tonight.</p>
       <p class="lede">We update every morning after the last game ends, refresh again in the afternoon for lineup and goalie news, and follow live scores every night.</p>
-      <nav class="about-toc" aria-label="On this page">${ABOUT_TOC.map(([k, l]) => `<a class="chip" href="#about/${k}">${l}</a>`).join("")}</nav>
     </section>
     ${sec("tabs", "What's on each page", `<dl class="about-dl">
-      <dt><a href="#tonight">Tonight</a></dt><dd>Every game on today's schedule: how many goals we expect each team to score, the starting goalies (switch them and everything updates), the sportsbook line next to ours, our sleepers, linemates likely to score together, and every skater's chance to score, reach 1, 2 or 3+ points, put 2, 3 or 4+ shots on goal or block 1, 2 or 3+ shots, plus each starting goalie's expected saves. Each game has a full preview and a live page once it starts.</dd>
+      <dt><a href="#tonight">Tonight</a></dt><dd>Three views. Games: every game on today's schedule, how many goals we expect each team to score, the starting goalies (switch them and everything updates) and the sportsbook line next to ours. Player odds: every skater's chance to score, reach 1, 2 or 3+ points, put 2, 3 or 4+ shots on goal or block 1, 2 or 3+ shots, plus each starting goalie's expected saves. Sleepers: our under-the-radar picks and the linemates likeliest to score together. Each game has a full preview and a live page once it starts.</dd>
       <dt><a href="#games">Games</a></dt><dd>Every finished game: every shot on a rink map, how the chances piled up, who deserved to win, player-by-player numbers, a replay of every goal rebuilt from the NHL's play-by-play, and the official highlights, plus who was going to win moment by moment and the goals and saves that swung it.</dd>
       <dt><a href="#news">News</a></dt><dd>The day's headlines grouped by story, with a short take on what our numbers say; every trade, signing and call-up; our own features; and the latest from hockey's best podcasts and video channels.</dd>
       <dt><a href="#league">League</a></dt><dd>Five views. Standings: every team placed by the chances it creates and allows, the standings with luck shown, and the playoff race. Form: who's hot, who's cold and whether it's real, breakouts, rookies, streaks, and players due for more or due to cool off. Goalies: goals saved above expected and who's hot lately. Impact: the players who have added the most wins and the most threat. Stories: tonight's storylines, milestones in reach and who the league is talking about.</dd>
       <dt><a href="#teams">Teams</a></dt><dd>One team's season, in five tabs. Overview: record and the chances behind it, special teams, who's out and who's filling in, shot map, game-by-game chances and goalies. Lines: forward lines, defense pairs, special-teams units and who plays when. Players: every skater. Games: every game and the result each one deserved. News: press conferences, what its beat reporters are saying, and the latest stories.</dd>
-      <dt><a href="#players">Players</a></dt><dd>Search any skater or goalie. Each player page has five tabs. Overview: our take, his shot map, how much of his season is skill and how much is luck, and where it's headed. How he plays: a one-screen summary, then what he's worth, how he defends, how he moves the puck (from hand-tracked data) and who he plays like. Career: his path to the NHL (draft, junior and European seasons, international play, players taken around the same spot). Games: every game and his highlights. News: the last five days of headlines, reporters' posts and team videos about him. Follow players to keep them one tap away.</dd>
+      <dt><a href="#players">Players</a></dt><dd>Search any skater or goalie. Each player page has five tabs. Overview: his numbers, our take, his shot map, how much of his season is skill and how much is luck, and where it's headed. How he plays: a one-screen summary, each line opening into detail: what he's worth, how he defends, how he moves the puck (from hand-tracked data), his speed and shot, and who he plays like. Career: his path to the NHL (draft, junior and European seasons, international play, players taken around the same spot). Games: every game and his highlights. News: the last five days of headlines, reporters' posts and team videos about him. Follow players to keep them one tap away.</dd>
       <dt><a href="#model">Track record</a></dt><dd>How accurate our numbers have been, on last season and on every night this season. Linked from the footer of every page.</dd>
     </dl>`)}
     ${sec("methods", "How the numbers work", `
@@ -71,7 +67,7 @@ function renderAbout(view) {
       <h3>Injuries and who steps in</h3>
       <p>When a regular is out, we look at the shift charts: if his team has already played without him, we report who took his spot on his line or power-play unit and whose minutes jumped. If it hasn't, we name the likeliest candidates from how the coach has used his players. Tonight's numbers lean heavily on each player's last three games, so a promotion starts to show up in his projection after one game. We tested moving minutes around before that, and it didn't make the projections better.</p>
       <h3>Hot, cold, and whether it's real</h3>
-      <p>On the Pulse, a player is hot or cold when his points over the last ten games are well above or below what we'd expect at his ice time. Then we check the chances: if his expected goals are up too, the streak is earned; if they aren't, it's bounces and likely to cool. Thresholds are strict early in the season, and every note says how many games it's based on.</p>
+      <p>On League &gt; Form, a player is hot or cold when his points over the last ten games are well above or below what we'd expect at his ice time. Then we check the chances: if his expected goals are up too, the streak is earned; if they aren't, it's bounces and likely to cool. Thresholds are strict early in the season, and every note says how many games it's based on.</p>
       <h3>Defense, goalies and deployment</h3>
       <p>Defensive numbers compare the chances a team allows with a player on the ice to the chances it allows while he's on the bench, which takes out most of the team's overall quality. Goalie save rates are split by shot danger, because high-danger saves are where goalies separate. Lines, pairs and special-teams units come from the NHL's shift charts: every stretch where the same skaters were on the ice together.</p>
       <h3>Win probability and wins added</h3>

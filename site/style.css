@@ -705,10 +705,8 @@ img.mug { font-size: 0; color: transparent; }   /* a headshot that fails to load
   background: var(--neutral); color: var(--ink-2); }
 .reel-role.reel-G { background: var(--red); color: #fff; }   /* red means goal, here as everywhere */
 
-/* the section tabs scroll sideways on phones; fade the right edge so it's clear there's more */
-@media (max-width: 760px) {
-  .tabs { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 28px; }
-}
+/* a tab bar fades at the right edge only while there's more to scroll to (edgeFade in app.js) */
+.tabs.has-more, .subtabs.has-more { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
 .mix-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; margin-top: 6px; }
 .mix-grid:has(> div:empty) { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .mix-grid > div:empty { display: none; }
@@ -838,8 +836,6 @@ table.mini td.tnum, table.mini th.tnum { text-align: right; font-variant-numeric
 .foot-links a { color: var(--ink-2); font-weight: 600; }
 
 .about-top .lede { max-width: 72ch; }
-.about-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-.about-toc .chip { text-decoration: none; display: inline-flex; align-items: center; }
 .about-sec { scroll-margin-top: 110px; }
 .about-sec p, .about-sec li { max-width: 72ch; line-height: 1.55; }
 .about-sec h3 { margin-top: 18px; font-size: 20px; }
@@ -853,20 +849,11 @@ tr.is-mine td { background: var(--crease); }
 tr.is-mine td:first-child { box-shadow: inset 3px 0 0 var(--blue); }
 
 /* ---------------------------------------------------------------- sleepers, mood, who steps in */
-.sleepers { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-.sleeper { padding: 12px 14px; border: 1px solid var(--hair); border-left: 3px solid var(--blue); border-radius: 8px; background: var(--sheet); }
-.sleeper h3 { font-size: 21px; margin: 4px 0 6px; }
-.sleeper h3 .dim { font: 500 14px var(--body); }
-.sleeper p { margin: 0 0 6px; color: var(--ink-2); font-size: 15px; line-height: 1.45; }
-.sleeper .sl-odds { color: var(--ink); font-size: 14px; margin: 0; }
-.sl-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
-.sleeper-kind { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue); }
 .tag-sleeper { color: var(--sheet); background: var(--blue); }
 .sl-ripple { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); }
 .moods .mood { padding: 12px 14px; border: 1px solid var(--hair); border-radius: 8px; background: var(--sheet); }
 .moods .mood p { margin: 6px 0 0; color: var(--ink-2); line-height: 1.5; }
 .story-notes li::before { background: var(--ink-2); }
-@media (max-width: 640px) { .sleepers { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 360px) {   /* the longer wordmark plus both masthead buttons on the narrowest phones */
   .wordmark { font-size: 23px; }
   .masthead-inner { gap: 6px; padding-left: 12px; padding-right: 12px; }
@@ -1018,9 +1005,6 @@ td .mug { vertical-align: middle; margin-right: 8px; }
 .writer .story p:first-child::first-letter { font: 800 3.1em/0.8 var(--display); float: left; margin: 6px 8px 0 0; color: var(--blue); }
 #pTake.writer, #gTake.writer, #teamTake.writer { max-width: 760px; margin: 14px 0 6px; }
 /* Tonight's market picker: scoring, shots, blocks and goalie saves in labelled groups */
-.mkt-groups { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 4px 0 6px; }
-.mkt-group { display: flex; flex-direction: column; gap: 6px; }
-.mkt-group > .dim { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
 #mktNote:empty { display: none; }
 .line-in { width: 64px; }
 /* Threat added: diverging bars around the position average */
@@ -1031,10 +1015,6 @@ td .mug { vertical-align: middle; margin-right: 8px; }
 .tb-track i { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: var(--blue); }
 .tb-track i.neg { background: var(--muted); }
 /* Lines that score together */
-.links { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
-.link-card { background: var(--sheet); border: 1px solid var(--hair); border-left: 3px solid var(--blue); border-radius: 8px; padding: 12px 14px; }
-.link-card h3 { display: flex; align-items: center; gap: 6px; font-size: 16px; margin: 6px 0; flex-wrap: wrap; }
-.link-card p { margin: 4px 0; font-size: 14px; }
 
 /* ---- sub-tabs inside a page (player, goalie, team, League) */
 .page-head { padding-bottom: 12px; }
@@ -1053,15 +1033,7 @@ td .mug { vertical-align: middle; margin-right: 8px; }
   .subtabs button { padding: 8px 10px; font-size: 14px; }
 }
 
-/* ---- How he plays: summary rows and folded detail cards */
-.glance-rows { display: grid; gap: 2px; margin-top: 8px; }
-.glance-row { display: grid; grid-template-columns: 9.5em minmax(80px, 1fr) 6.5em; grid-template-areas: "l bar v" "t t t"; gap: 4px 12px; align-items: center;
-  text-align: left; padding: 10px 8px; border: 0; border-bottom: 1px solid var(--hair); background: none; color: var(--ink); font: inherit; cursor: pointer; }
-.glance-row:hover { background: color-mix(in srgb, var(--blue) 6%, transparent); }
-.glance-row .gl-l { grid-area: l; font-weight: 700; }
-.glance-row .bar-track { grid-area: bar; }
-.glance-row .gl-v { grid-area: v; text-align: right; font-variant-numeric: tabular-nums; }
-.glance-row .gl-t { grid-area: t; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+/* ---- folded cards */
 details.fold { border-top: 1px solid var(--hair); }
 details.fold > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 16px 28px 16px 0; position: relative; }
 details.fold > summary::-webkit-details-marker { display: none; }
@@ -1095,3 +1067,92 @@ details.fold > summary:focus-visible { outline: 2px solid var(--focus, var(--blu
   .tabs a { padding: 8px 6px 9px; font-size: 14.5px; }
 }
 @media (max-width: 360px) { .tabs a { padding: 8px 4px 9px; font-size: 13.5px; } }
+
+/* ---- How he plays: each line of the summary opens its own card */
+.glance { padding-bottom: 6px; }
+details.fold.gl > summary { display: grid; grid-template-columns: 8.5em minmax(60px, 1fr) auto; grid-template-areas: "l bar v" "t t t"; gap: 6px 12px; align-items: center; padding: 14px 34px 14px 0; color: var(--ink); }
+.gl-l { grid-area: l; font-weight: 700; }
+details.gl .bar-track { grid-area: bar; }
+details.fold.gl > summary .gl-v { grid-area: v; text-align: right; font: 700 16px var(--body); font-variant-numeric: tabular-nums; }
+.gl-t { grid-area: t; color: var(--ink-2); font-weight: 400; font-size: 14px; line-height: 1.45; }
+
+/* ---- sleepers and linemates: one line each, reasons on tap */
+.picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 0 28px; align-items: start; }
+.pick { border-bottom: 1px solid var(--hair); }
+.pick > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 0; }
+.pick > summary::-webkit-details-marker { display: none; }
+.pick > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.pick > summary .mug { width: 40px; height: 40px; }
+.pick > summary .mug + .mug { margin-left: -20px; box-shadow: 0 0 0 2px var(--ice); }
+.pk-who { flex: 1; min-width: 0; }
+.pk-who b, .pk-who small, .pk-num b, .pk-num small { display: block; }
+.pk-who small, .pk-num small { color: var(--muted); font-size: 13px; }
+.pk-num { text-align: right; }
+.pk-num b { font: 700 22px/1.1 var(--display); }
+.pk-body { padding: 0 0 12px 50px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.pk-body p { margin: 0 0 6px; }
+
+/* ---- player odds: market picker and name cells */
+.mkt-pick { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 2px 0 8px; }
+.seg { display: inline-flex; border: 1px solid var(--hair); border-radius: 8px; overflow: hidden; background: var(--sheet); }
+.seg button { font: 600 14px var(--body); color: var(--ink-2); background: none; border: 0; border-right: 1px solid var(--hair); padding: 0 16px; min-height: 40px; cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.pcell { display: flex; align-items: center; gap: 9px; text-align: left; }
+.pcell .mug { width: 32px; height: 32px; margin: 0; }
+.pcell .sub { display: block; margin-left: 0; }
+.pcell .tag { margin-left: 0; margin-right: 4px; }
+.ev-sm { display: none; }
+
+/* ---- long pieces open with one paragraph */
+.more-story > summary { list-style: none; cursor: pointer; font-weight: 600; color: var(--blue); min-height: 40px; display: inline-flex; align-items: center; }
+.more-story > summary::-webkit-details-marker { display: none; }
+.more-story[open] > summary { display: none; }
+.story-note { border-left: 3px solid var(--red); padding: 6px 12px; margin: 10px 0 14px; color: var(--ink-2); font-size: 15px; }
+
+/* ---- spacing the review turned up: headings sat on top of the table or chart under them */
+h2 + .table-wrap, h3 + .table-wrap, h2 + .figure, h3 + .figure, h2 + .game-list, h3 + div > .table-wrap:first-child, .chips + div > .table-wrap:first-child, .chips + .table-wrap { margin-top: 10px; }
+.table-wrap + h3, .figure + h3, .note + h3, .deserve + h3 { margin-top: 24px; }
+#gAll { margin-top: 10px; }
+.gr-note { font-size: 14px; }
+.tdot { fill: var(--neutral); } .tdot-W { fill: var(--ink-2); }
+.tkey { background: var(--ink-2); }
+.about-sec { scroll-margin-top: 12px; }
+.about-sec h3 { margin-top: 18px; }
+
+@media (max-width: 860px) { .game-row .gr-note { grid-column: 2; } }
+@media (max-width: 640px) {
+  /* wide tables: the name column stays put while the numbers scroll */
+  .table-wrap th:first-child, .table-wrap td:first-child { position: sticky; left: 0; z-index: 1; background: var(--sheet); }
+  .seg { display: flex; flex: 1 1 100%; } .seg button { flex: 1; padding: 0 4px; }
+  #gPick { flex: 1 1 100%; }
+  #props th, #props td { padding-left: 6px; padding-right: 6px; }
+  #props .cellbar { display: inline; } #props .cellbar .bar-track { display: none; }
+  #props .odds-in { width: 62px; }
+  .ev-sm { display: block; font-size: 12px; margin-top: 2px; } .ev-sm .dim { display: none; }
+  .goal-item { grid-template-columns: 40px 1fr; align-items: start; }
+  .gi-acts { grid-column: 2; justify-self: start; margin-top: 6px; }
+  .hero { margin-left: 0; margin-right: 0; }
+  .picks { grid-template-columns: minmax(0, 1fr); }
+  /* leaders: swipe between lists, like the game cards */
+  .boards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 22px; margin-right: -16px; padding-right: 16px; }
+  .boards .board { flex: 0 0 84%; scroll-snap-align: start; }
+}
+/* fingers need bigger targets than a mouse does */
+@media (pointer: coarse) {
+  .chip, .follow, .watch, .game-time button, .masthead button, .goalie select { min-height: 40px; }
+  .chip, .follow { padding-left: 14px; padding-right: 14px; }
+  .watch { padding: 0 14px; display: inline-flex; align-items: center; }
+  .chips { gap: 8px; }
+}
+.sm { display: none; }
+#gWP h3 { margin-top: 20px; }
+h2 + .controls { margin-top: 12px; }
+@media (max-width: 640px) {
+  .lg { display: none; } .sm { display: inline; }
+  #props .who { white-space: nowrap; }
+  #tg .div-track, #gg .div-track { width: 44px; }
+  .page-head { padding-bottom: 4px; }
+  .page-head .lede { margin-bottom: 6px; }
+}
+a.chip-solid { display: inline-flex; align-items: center; }

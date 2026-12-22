@@ -17,6 +17,7 @@ Env:
 import datetime as dt, glob, json, os, re, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from textutil import first_sentence  # noqa: E402
 from writer_context import QUOTE_RULE, coverage, dossier_local, path as wpath, said  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -337,7 +338,7 @@ def main(client=None):
         json.dump(dict(text=text, v=STORY_VERSION, model=MODEL, written=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')), open(out, "w"))
         g["story"] = text
         json.dump(g, open(gpath, "w"), separators=(",", ":"))
-        row["has_story"], row["blurb"] = True, text.split(". ")[0] + "."
+        row["has_story"], row["blurb"] = True, first_sentence(text)
         changed = True
         budget -= 1
         if usage:

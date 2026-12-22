@@ -332,7 +332,7 @@ async function renderReel(el, reel, log, name) {
 // ------------------------------------------------------------------ "How he plays" sub-tab
 // One view for everything about his game beyond the box score: a short summary up top, then each model's full
 // card folded underneath, drawn the first time it's opened (the style maps need a visible box to size against).
-function renderHowHePlays(el, f, p) {
+function renderHowHePlays(el, f, p, tracked = "") {
   const posName = p.pos === "D" ? "defensemen" : "forwards";
   const ord = (x) => ordinal(Math.min(99, Math.max(1, Math.round(100 * x))));
   const rows = [];
@@ -354,24 +354,24 @@ function renderHowHePlays(el, f, p) {
   }
   const lk = f.like && f.like.comps && f.like.comps[0];
   if (lk) row("Plays like", null, `${lk.match}% match`, `Closest style: ${lk.name} (${lk.team})${lk.shared.length ? `. Both ${lk.shared.slice(0, 2).join(" and ")}` : ""}.`, "like");
-  if (!rows.length) { el.innerHTML = `<p class="empty">Not enough of his play tracked yet. These views fill in once he has a few hundred minutes this season or last.</p>`; return; }
+  if (tracked) row("Speed and shot", p.max_speed_pctile ?? null, p.max_speed_mph ? `${num(p.max_speed_mph, 1)} mph` : "",
+    p.max_speed_mph ? `Top speed this season${p.top_shot_mph ? `, and a hardest shot of ${num(p.top_shot_mph, 1)} mph` : ""}. From the NHL's player tracking.` : "The NHL's player tracking: speed, shot and where he shoots from.", "edge");
   const folds = {
     threat: ["Threat added", "Every event he's part of, valued by what it did to the next 20 seconds", (box) => renderThreat(box, f, p)],
     value: ["Value and impact", "Evolving-Hockey: wins above replacement, and what changes with him on the ice", (box) => renderValue(box, eh, p.id)],
     defense: ["Defense", "Chances against, blocks, takeaways and how he's deployed", (box) => renderDefense(box, { ...f.defense, name: p.name }, p.id, { eh, a3z: a })],
     a3z: ["Hand-tracked play", "All Three Zones: passes, zone entries and exits, and a style map of the league", (box) => renderPlays(box, a, p.id, p.name)],
+    edge: ["Speed and shot", "", (box) => { box.innerHTML = tracked; }],
     like: ["Plays like", "The players whose game looks most like his", (box) => renderLike(box, f.like, p.name)],
   };
   el.innerHTML = `<section class="zone glance">
       <h2>At a glance</h2>
-      <p class="lede">The short version of how ${esc(p.name)} plays. Bars are his percentile among ${posName}; open any line below for the full picture.</p>
-      <div class="glance-rows">${rows.map((r) => `<button type="button" class="glance-row" data-open="${r.fold}">
+      <p class="lede">Bars show where he ranks among ${posName}. Tap a line for the full picture.</p></section>
+    ${rows.map((r) => `<details class="fold gl" data-fold="${r.fold}"><summary>
         <span class="gl-l">${r.label}</span>
         ${r.pctl == null ? `<span></span>` : `<span class="bar-track"><span class="bar-fill" style="width:${Math.round(100 * r.pctl)}%"></span></span>`}
         <b class="gl-v">${esc(r.value)}</b>
-        <span class="gl-t">${esc(r.text)}</span></button>`).join("")}</div>
-    </section>
-    ${rows.map((r) => `<details class="fold" data-fold="${r.fold}"><summary><b>${folds[r.fold][0]}</b><span class="dim">${folds[r.fold][1]}</span></summary><section class="zone plays fold-body"></section></details>`).join("")}`;
+        <span class="gl-t">${esc(r.text)}</span></summary><section class="zone plays fold-body"></section></details>`).join("")}`;
   const open = (d) => {
     if (d.dataset.done) return;
     d.dataset.done = "1";
@@ -383,10 +383,4 @@ function renderHowHePlays(el, f, p) {
     }).catch(() => (box.innerHTML = `<p class="empty">This view didn't load.</p>`));
   };
   el.querySelectorAll("details.fold").forEach((d) => d.addEventListener("toggle", () => d.open && open(d)));
-  el.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => {
-    const d = el.querySelector(`details[data-fold="${b.dataset.open}"]`);
-    if (!d) return;
-    d.open = true;
-    d.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
-  }));
 }
