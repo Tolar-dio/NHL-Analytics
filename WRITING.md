@@ -144,4 +144,6 @@ The site shows odds for information and entertainment. Our picks are the Sleeper
 A player item with an `injury` block is out: say so early, with the date he was listed and the expected return if
 given, and write about his season up to then and what the team is missing. Never write as if he plays tonight.
 
+A recap states the final score in its first two paragraphs. (On Dec 23, 2026, 56 of 343 never did.)
+
 `current` holds the placeholder text, if any. Don't copy it; write your own.
