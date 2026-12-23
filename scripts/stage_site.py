@@ -83,6 +83,7 @@ def share_pages():
         tail = f" ({g['end']})" if g.get("end") and g["end"] != "REG" else ""
         go("game", g["id"], f"game/{g['id']}", f"{g['away']} {g['a']}, {g['home']} {g['h']}{tail}", g.get("blurb") or "Every shot, who deserved it, and a replay of every goal.")
         n += 1
+        go("preview", g["id"], f"game/{g['id']}", f"{g['away']} {g['a']}, {g['home']} {g['h']}{tail}", g.get("blurb") or "How it went, shot by shot.")   # a shared preview outlives its game
     ton = load("tonight.json", {})
     for g in ton.get("games", []):
         go("preview", g["id"], f"preview/{g['id']}", f"{names.get(g['away'], g['away'])} at {names.get(g['home'], g['home'])}: preview",

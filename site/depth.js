@@ -103,7 +103,7 @@ const goalieLink = (id, name) => `<a class="who" href="#goalie/${id}">${esc(name
 async function renderGoalie(view, param, sub) {
   const id = +param;
   const row = (D.goalies || []).find((g) => g.id === id);
-  const G = await getJSON(`data/goalies/${id}.json`).catch(() => null);
+  const G = await getJSON(`data/goalies/${id}.json`).catch((e) => { if (e.status !== 404) throw e; return null; });
   if (!G) { view.innerHTML = `<section class="zone"><p class="crumbs"><a href="#players">Players</a></p><h1>Goalie not found</h1><p class="lede">We don't have a page for that goalie yet. Goalies get one after their first NHL game of the season.</p></section>`; return; }
   const tile = (v, label, sub) => `<div class="stat"><b>${v}</b><span>${label}</span>${sub ? `<small>${sub}</small>` : ""}</div>`;
   const pctTxt = (p) => (p == null ? "" : `${ordinal(Math.min(99, Math.max(1, Math.round(100 * p))))} percentile`);

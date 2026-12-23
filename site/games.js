@@ -4,7 +4,12 @@
 
 const cache = {};
 async function getJSON(path) {
-  if (!cache[path]) cache[path] = fetch(path, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(path); return r.json(); });
+  if (!cache[path]) {
+    const once = () => fetch(path, { cache: "no-cache" }).then((r) => { if (!r.ok) throw Object.assign(new Error(path), { status: r.status }); return r.json(); });
+    // a dropped connection gets a second try, and a failure is never remembered; only a 404 means the page isn't there
+    cache[path] = once().catch((e) => (e.status === 404 ? Promise.reject(e) : new Promise((ok) => setTimeout(ok, 700)).then(once)))
+      .catch((e) => { delete cache[path]; throw e; });
+  }
   return cache[path];
 }
 const endTag = (e) => (e && e !== "REG" ? ` <span class="end">${e}</span>` : "");
@@ -172,7 +177,7 @@ async function renderGames(view) {
 async function renderGame(view, id, sub) {
   view.innerHTML = `<p class="empty">Loading the game…</p>`;
   let g;
-  try { g = await getJSON(`data/games/${id}.json`); } catch (e) { view.innerHTML = `<section class="zone"><p class="crumbs"><a href="#games">All games</a></p><h1>Game not found</h1><p class="lede">Games get their page the morning after they're played. Every finished one is on the <a href="#games">Games</a> page, and tonight's are on <a href="#tonight">Tonight</a>.</p></section>`; return; }
+  try { g = await getJSON(`data/games/${id}.json`); } catch (e) { if (e.status !== 404) throw e; view.innerHTML = `<section class="zone"><p class="crumbs"><a href="#games">All games</a></p><h1>Game not found</h1><p class="lede">Games get their page the morning after they're played. Every finished one is on the <a href="#games">Games</a> page, and tonight's are on <a href="#tonight">Tonight</a>.</p></section>`; return; }
   D._names = Object.fromEntries(g.players.map((p) => [p.id, p.name]));
   const winner = g.h > g.a ? g.home : g.away, dtwW = winner === g.home ? g.dtw_home : 1 - g.dtw_home;
   const ts = g.team_stats || {};
@@ -291,10 +296,20 @@ async function renderGame(view, id, sub) {
 const AI_LABEL = `<p class="ai-label">Written with AI from our game data. <a href="#about/ai">How we use AI</a></p>`;
 
 // ------------------------------------------------------------------ preview page
+// an old preview or live link to a game that has since been played opens that game's page
+async function toFinished(id) {
+  const idx = await getJSON("data/games/index.json").catch(() => []);
+  if (!idx.some((x) => String(x.id) === String(id))) return false;
+  location.replace(`#game/${id}`);
+  return true;
+}
 async function renderPreview(view, id, sub) {
   view.innerHTML = `<p class="empty">Loading the preview…</p>`;
   let p;
-  try { p = await getJSON(`data/previews/${id}.json`); } catch (e) { view.innerHTML = `<p class="empty">Previews are published for today's games only. <a href="#tonight">See tonight's games</a> or <a href="#games">find a finished game</a>.</p>`; return; }
+  try { p = await getJSON(`data/previews/${id}.json`); } catch (e) {
+    if (e.status !== 404) throw e;
+    if (await toFinished(id)) return;
+    view.innerHTML = `<section class="zone"><p class="crumbs"><a href="#tonight">Tonight</a></p><h1>No preview for that game</h1><p class="lede">Previews go up on game day. See <a href="#tonight">what's next</a> or <a href="#games">every finished game</a>.</p></section>`; return; }
   const A = p.teams[p.away], H = p.teams[p.home];
   // once the game is in the catalogue it's over: say so up top and point to the full game page
   const fin = (await getJSON("data/games/index.json").catch(() => [])).find((x) => x.id === p.id);
@@ -419,7 +434,7 @@ async function renderGoals(view, date) {
   const dates = [...new Set(idx.map((x) => x.date))].sort();
   const day = dates.includes(date) ? date : dates[dates.length - 1];
   const di = dates.indexOf(day);
-  const games = await Promise.all(idx.filter((x) => x.date === day).sort((a, b) => a.id - b.id).map((x) => getJSON(`data/games/${x.id}.json`)));
+  const games = (await Promise.all(idx.filter((x) => x.date === day).sort((a, b) => a.id - b.id).map((x) => getJSON(`data/games/${x.id}.json`).catch(() => null)))).filter(Boolean);
   const all = [];
   games.forEach((g) => {
     const winner = g.h > g.a ? g.home : g.away, loserScore = Math.min(g.a, g.h);

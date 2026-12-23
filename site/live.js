@@ -353,7 +353,7 @@ function buildLive(sum, g0, model) {
 
 async function renderLive(view, id) {
   const g0 = (D.tonight.games || []).find((x) => String(x.id) === String(id));
-  if (!g0) { view.innerHTML = `<section class="zone"><h1>Not tonight</h1><p class="lede">Live pages exist for tonight's games. <a href="#games">Every finished game is here</a>.</p></section>`; return; }
+  if (!g0) { if (await toFinished(id)) return; view.innerHTML = `<section class="zone"><h1>Not tonight</h1><p class="lede">Live pages exist for tonight's games. <a href="#games">Every finished game is here</a>.</p></section>`; return; }
   view.innerHTML = `<section class="zone"><p class="crumbs"><a href="#tonight">Tonight</a></p><h1>${g0.away} at ${g0.home}</h1><p class="lede">Connecting to the game…</p></section>`;
   const here = location.hash;
   const model = await getJSON("data/xg_live.json").catch(() => null);
