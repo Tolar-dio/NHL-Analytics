@@ -8,6 +8,10 @@ on:
   workflow_run:
     workflows: ["Nightly NHL pull"]
     types: [completed]
+  # and as soon as the writer pushes takes and move notes (this job's own commits don't trigger it)
+  push:
+    branches: [main]
+    paths: ["data/news/*.json", "data/news/moves/**", "!data/news/index.json"]
 
 permissions:
   contents: write

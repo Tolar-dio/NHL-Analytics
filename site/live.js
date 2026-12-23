@@ -81,7 +81,7 @@ function liveApply() {
   if (sig !== LIVE.probSig) {
     LIVE.probSig = sig;
     if ((location.hash || "#tonight").startsWith("#tonight") && !document.activeElement?.matches("input,select")) {
-      const y = scrollY; renderTonight($("#view")); requestAnimationFrame(() => scrollTo(0, y));
+      const y = scrollY; renderTonight($("#view > .page")); requestAnimationFrame(() => scrollTo(0, y));
     }
   }
   // a goal since the last poll: flash that game on the strip and its Tonight card
@@ -164,8 +164,9 @@ function lineupTag(r) {
 function injuryOf(name) { return LIVE.injuries?.map[normName(name)] || null; }
 // what a player's page says at the top while he's on the injury report
 async function injuryBar(name) {
+  const el = $("#injBar");   // this page's, found before the wait
   await liveInjuries();
-  const x = injuryOf(name), el = $("#injBar");
+  const x = injuryOf(name);
   if (!x || !el) return;
   const back = x.back && Date.parse(x.back) > Date.now() - 864e5 ? new Date(x.back + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" }) : "";
   const status = x.abbr === "DTD" ? "Day to day" : x.abbr === "IR" ? "On injured reserve" : x.abbr === "Out" ? "Out" : x.status;

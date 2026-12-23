@@ -1679,13 +1679,15 @@ function routeNow(e) {
   const active = tab in TAB_OF ? TAB_OF[tab] : ROUTES[tab] ? tab : "tonight";
   $$(".tabs a").forEach((a) => (a.dataset.tab === active ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   edgeFade($(".tabs"));
-  const view = $("#view");
-  view.onclick = view.onkeydown = view.onchange = null;   // pages that delegate events set these; start clean
+  // every page gets its own box: one that finishes loading after the visitor has moved on writes into a box
+  // that's no longer on screen (News used to land on top of the player page you'd just opened)
+  const view = document.createElement("div");
+  view.className = "page";
+  $("#view").replaceChildren(view);
   const p = fn(view, param, sub);
   countUp(view);
-  if (p && p.catch) p.catch((e) => { view.innerHTML = `<section class="zone"><h1>This page didn't load</h1><p class="lede">Check your connection and try again. If it keeps happening, the game or player may have moved.</p><button type="button" class="chip chip-solid" onclick="location.reload()">Try again</button></section>`; window.Sentry?.captureException?.(e); });
-  const hash = location.hash;
-  Promise.resolve(p).catch(() => {}).then(() => { if (location.hash.split("/").slice(0, 2).join("/") === hash.split("/").slice(0, 2).join("/")) pageReady(view, tab, param); });
+  if (p && p.catch) p.catch((e) => { if (!view.isConnected) return; view.innerHTML = `<section class="zone"><h1>This page didn't load</h1><p class="lede">Check your connection and try again. If it keeps happening, the game or player may have moved.</p><button type="button" class="chip chip-solid" onclick="location.reload()">Try again</button></section>`; window.Sentry?.captureException?.(e); });
+  Promise.resolve(p).catch(() => {}).then(() => { if (view.isConnected) pageReady(view, tab, param); });
   tip.hidden = true;
   if (rerender) {
     // Same page at a new width: put the reader back where they were once the async render settles.
