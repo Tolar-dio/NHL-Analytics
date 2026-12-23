@@ -1,9 +1,9 @@
 {
- "text": "Travis Sanheim plays 24 minutes a night for Philadelphia, against the other team's best, and his point total undersells him. He has 12 points in 37 games and only 2 in his last ten, but the Flyers have won four straight anyway, with Sanheim playing 26 and 27 minutes in two of them.\n\nThe process numbers are better than the points. Philadelphia has 49.7% of the five-on-five expected goals (the quality of chances for and against) with him on the ice, 4.3 points better than without him, and the team has scored 4 fewer goals than those chances deserve while he is out there. Evolving-Hockey had him 23rd among 215 defensemen by wins above replacement last season, with opponents getting fewer chances against him (88th percentile).\n\nWhat makes him fun to watch is how much ice he covers: his skating distance is in the 96th percentile. Corey Sznajder's All Three Zones tracking had 33% of his shots coming off the rush last season, about double a typical defenseman. The Flyers drafted him 17th in 2014, and all 697 of his NHL games have come in orange and black.",
- "headline": "Sanheim's points are quiet, his game is not",
+ "text": "Travis Sanheim plays more than 24 minutes a night for the Flyers, often against the other team's best, and has 13 points. If you only read the scoresheet you'd miss most of it.\n\nHe has blocked 68 shots. Philadelphia does noticeably better on expected goals (the quality of chances) with him on the ice than without him, even though the figure sits just under even. And the Flyers have scored about six fewer goals than the chances deserve in his minutes, which has trimmed his assists. He was part of a five-game winning run that ended in overtime against Columbus.\n\nHe's 30 now, a one-club man, and played for Canada at the Olympics last winter. That is the sort of player a rising team builds its hard shifts around. Our numbers project about 31 points. We'd watch his workload more than his totals, because Philadelphia has nobody who easily takes those minutes from him.",
+ "headline": "Sanheim carries the big minutes in Philly",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-20T12:48:34Z",
- "gp": 37
+ "written": "2026-12-23T22:51:49Z",
+ "gp": 39
 }

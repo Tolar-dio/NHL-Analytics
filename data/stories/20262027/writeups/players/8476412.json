@@ -1,1 +1,9 @@
-{"text": "Jordan Binnington's last two seasons have been a long fall from the goalie who carried St. Louis to the 2019 Stanley Cup. Last season he allowed 22.9 more goals than his shots usually produce in 41 games by our count, and this season is no better: .851, a 4-4-1 record in ten games, and 8.8 goals worse than expected, the 6th percentile per 60 among goalies with 150 or more shots.\n\nThe high-danger number is the headline: .488 on 56 shots, against a league .687. That's a small sample and the stat most likely to bounce, and our talent range still has him closer to .875 than .851. But his rebounds are up too (13.8% of his saves lead to another shot within three seconds, against a league 10.9%), and that's usually a sign of a goalie fighting the puck rather than an unlucky one. He has started nine of the Blues' games, not most of them, so the crease is already shared. Watch the split: the Blues' season probably turns on who gets the starts in January.", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-13T22:50:55Z", "gp": 10}
+{
+ "text": "Jordan Binnington helped St. Louis win in Florida just before the break, with a big stop on Aleksander Barkov among the highlights. CBS Sports called it hanging on for an ugly win, which is fair: it finished 7-5.\n\nThe season is still a struggle. His record is 5-5-1 with an .848 save percentage, and he has allowed 54 goals on about 40 expected (what those shots usually produce). That is nearly 14 goals worse than an average goalie, on top of a last season that was well below average too. The dangerous chances are the sore point, with half of them going in against a league figure of about three in ten.\n\nThe 2019 Stanley Cup and last winter's Olympic crease for Canada say there is a good goalie in there somewhere. Our numbers expect him to improve from here, to about .880, which still isn't what St. Louis needs. The Blues won in Florida anyway. How much time he gets to find it may depend on that continuing.",
+ "headline": "Binnington's numbers haven't turned yet",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-23T22:52:11Z",
+ "gp": 12
+}
