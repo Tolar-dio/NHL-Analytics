@@ -316,7 +316,14 @@ async function writerInto(el, path, opts = {}) {
   el.classList.add("writer");
 }
 // A player writeup from before he came back from a long absence still talks about the absence: don't show it.
-function writeupCheck(log) {
+// `who` is his row ({name, gp}): a piece that predates an injury, or is many games old, says so above the text.
+function writeupCheck(log, who = {}) {
   const ds = (log || []).map((x) => x.date).filter(Boolean).sort(), last = ds[ds.length - 1], prev = ds[ds.length - 2];
-  return (d) => (last && prev && d.written && d.written.slice(0, 10) <= last && (Date.parse(last) - Date.parse(prev)) / 864e5 >= 14 ? { hide: true } : null);
+  return (d) => (last && prev && d.written && d.written.slice(0, 10) <= last && (Date.parse(last) - Date.parse(prev)) / 864e5 >= 14 ? { hide: true } : staleNote(d, who));
+}
+async function staleNote(d, who) {
+  await liveInjuries();
+  const x = who.name && injuryOf(who.name), behind = who.gp && d.gp ? who.gp - d.gp : 0;
+  if (x && x.abbr !== "DTD" && !/injur|reserve|sidelined|hurt|surger|shelved|return(s|ed|ing)? from|out (since|until|with|for)/i.test(d.text)) return { note: "He's out right now, and this piece doesn't cover the injury." };
+  return behind >= 6 ? { note: `He has played ${behind} games since we wrote this.` } : null;
 }

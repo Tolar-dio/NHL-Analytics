@@ -77,7 +77,7 @@ function liveStatus(L) {
 
 function liveApply() {
   // probable goalies change the odds: redraw Tonight when they first arrive or change (before filling the cards)
-  const sig = JSON.stringify(Object.values(LIVE.byNhl).map((L) => L.prob));
+  const sig = JSON.stringify(Object.values(LIVE.byNhl).map((L) => [L.prob, L.state]));   // or when a game starts or ends
   if (sig !== LIVE.probSig) {
     LIVE.probSig = sig;
     if ((location.hash || "#tonight").startsWith("#tonight") && !document.activeElement?.matches("input,select")) {
@@ -106,7 +106,14 @@ function liveApply() {
     $$(`.ls-game[href$="/${id}"], .game[data-gid="${id}"]`).forEach((el) => { el.classList.remove("just-scored"); void el.offsetWidth; el.classList.add("just-scored"); });
   }
 }
+const stateLabel = (L) => `${L.state === "in" ? `<i class="live-dot" aria-hidden="true"></i>` : ""}${esc(liveStatus(L))}`;
 function fillLiveLines() {
+  for (const [id, L] of Object.entries(LIVE.byNhl)) {
+    if (L.state === "pre") continue;
+    const set = (sel, html) => $$(sel).forEach((el) => { if (el.innerHTML !== html) el.innerHTML = html; });
+    set(`[data-sc="${id}:a"]`, String(L.a)); set(`[data-sc="${id}:h"]`, String(L.h));
+    set(`[data-st="${id}"]`, stateLabel(L)); set(`[data-shots="${id}"]`, ` Shots ${L.sog_a}-${L.sog_h}.`);
+  }
   $$(".live-line[data-live]").forEach((el) => {
     const L = LIVE.byNhl[el.dataset.live];
     el.innerHTML = !L || L.state === "pre" ? "" : `<a href="#live/${el.dataset.live}">${L.state === "in" ? `<i class="live-dot" aria-hidden="true"></i>` : ""}<b>${L.away} ${L.a}, ${L.home} ${L.h}</b> <span class="dim">${esc(liveStatus(L))}. Shots ${L.sog_a}-${L.sog_h}.</span> <span class="ll-go">Live page</span></a>`;
@@ -155,6 +162,16 @@ function lineupTag(r) {
   return `<span class="tag tag-lu${back ? " tag-back" : ""}" data-tip="${esc(tip)}">${back ? "Back" : "Scratch?"}</span>`;
 }
 function injuryOf(name) { return LIVE.injuries?.map[normName(name)] || null; }
+// what a player's page says at the top while he's on the injury report
+async function injuryBar(name) {
+  await liveInjuries();
+  const x = injuryOf(name), el = $("#injBar");
+  if (!x || !el) return;
+  const back = x.back && Date.parse(x.back) > Date.now() - 864e5 ? new Date(x.back + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" }) : "";
+  const status = x.abbr === "DTD" ? "Day to day" : x.abbr === "IR" ? "On injured reserve" : x.abbr === "Out" ? "Out" : x.status;
+  el.innerHTML = `<b>${esc(status)}</b>${x.what ? `, ${esc(x.what.toLowerCase())}` : ""}${back ? `. Expected back around ${back}` : ""}. <span class="dim">From ESPN's injury report.</span>`;
+  el.classList.toggle("inj-dtd", x.abbr === "DTD"); el.hidden = false;
+}
 function injuryTag(name) {
   const x = injuryOf(name);
   if (!x) return "";
@@ -337,7 +354,7 @@ function buildLive(sum, g0, model) {
 async function renderLive(view, id) {
   const g0 = (D.tonight.games || []).find((x) => String(x.id) === String(id));
   if (!g0) { view.innerHTML = `<section class="zone"><h1>Not tonight</h1><p class="lede">Live pages exist for tonight's games. <a href="#games">Every finished game is here</a>.</p></section>`; return; }
-  view.innerHTML = `<p class="empty">Connecting to the game…</p>`;
+  view.innerHTML = `<section class="zone"><p class="crumbs"><a href="#tonight">Tonight</a></p><h1>${g0.away} at ${g0.home}</h1><p class="lede">Connecting to the game…</p></section>`;
   const here = location.hash;
   const model = await getJSON("data/xg_live.json").catch(() => null);
   const wpm = wpModel(await getJSON("data/winprob.json").catch(() => null));
@@ -445,6 +462,7 @@ async function renderLive(view, id) {
       </section>`;
     smRestore(view, keep);
     requestAnimationFrame(() => scrollTo(0, y));
+    pageReady(view, "live", String(id));   // the score in the tab title, and Share
     if (!done) LIVE.gameTimer = setTimeout(draw, 60000);
   };
   draw();
@@ -589,10 +607,10 @@ async function renderNews(view, id) {
   const cards = { stories: storyCard, moves: moveCard, features: (x) => (x.slug ? featureCard(x) : readCard(x)), listen: listenCard, watch: videoCard };
   const empty = { stories: "No stories", moves: "No moves", features: "Nothing new to read", listen: "No new episodes", watch: "No new videos" };
   const blurb = {
-    stories: "Headlines from ESPN, The Athletic, The Hockey News and Daily Faceoff, grouped when they cover the same story. Many stories get a short Read the Ice take on what our numbers say about the players and teams involved. Takes are written with AI from those headlines and our data; links go to the original reporting.",
-    moves: `Every call-up, assignment, signing, trade, waiver move and front-office change from the last 30 days, as the teams announced them (via ESPN). Trades, staff changes and injuries to regulars get a short note on what our numbers say (for injuries, who should get his minutes), written with AI.
+    stories: "The day's headlines, grouped by story, with links to the original reporting. Where our numbers add something, there's a short take of ours, written with AI.",
+    moves: `Every roster and front-office move from the last 30 days, as the teams announced them (via ESPN). Notes on what a move changes are ours, written with AI.
       <span class="chips mv-filter" role="group" aria-label="Kind of move">${MOVE_FILTERS.map(([k, l]) => `<button type="button" class="chip" data-mkind="${k}" aria-pressed="${S.mKind === k}">${l}</button>`).join("")}</span>`,
-    features: "Our own pieces first: a weekly around-the-league column and deep dives on players and teams, written with AI from our data. Then analysis and newsletters from around hockey; links go to the writer's site, and some need a subscription.",
+    features: "Our weekly column and deep dives first, written with AI from our data. Then analysis from around hockey; some links need a subscription.",
     listen: "The latest from league-wide shows: 32 Thoughts, The Sheet, The Athletic Hockey Show, the PDOcast and more. Play here or in your podcast app.",
     watch: "Analysis and talk from The Hockey Guy, Hockey Psychology, the PDOcast, Daily Faceoff and more, played through YouTube.",
   };

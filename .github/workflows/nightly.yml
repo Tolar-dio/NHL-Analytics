@@ -133,14 +133,7 @@ jobs:
           fi
 
       - name: Stage only the public files
-        run: |
-          # the page, its scripts and the built data; never config.json (roster) or the Python sources
-          mkdir -p _site
-          cp site/index.html site/style.css site/*.js site/og.png site/manifest.webmanifest _site/
-          cp -r site/icons _site/icons
-          cp -r site/data _site/data
-          rm -f _site/data/fantasy.json
-          rm -f _site/data/shots.json   # the writers read it in the build; the site loads per-player and per-team shots
+        run: python scripts/stage_site.py   # what goes out, versioned addresses, link-preview pages, sitemap
 
       - uses: actions/configure-pages@v5
       # one artifact name per attempt: re-running a failed deploy otherwise finds two "github-pages"

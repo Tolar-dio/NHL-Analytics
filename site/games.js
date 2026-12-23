@@ -172,7 +172,7 @@ async function renderGames(view) {
 async function renderGame(view, id, sub) {
   view.innerHTML = `<p class="empty">Loading the game…</p>`;
   let g;
-  try { g = await getJSON(`data/games/${id}.json`); } catch (e) { view.innerHTML = `<p class="empty">That game isn't in the catalogue yet. Games appear the morning after they're played.</p>`; return; }
+  try { g = await getJSON(`data/games/${id}.json`); } catch (e) { view.innerHTML = `<section class="zone"><p class="crumbs"><a href="#games">All games</a></p><h1>Game not found</h1><p class="lede">Games get their page the morning after they're played. Every finished one is on the <a href="#games">Games</a> page, and tonight's are on <a href="#tonight">Tonight</a>.</p></section>`; return; }
   D._names = Object.fromEntries(g.players.map((p) => [p.id, p.name]));
   const winner = g.h > g.a ? g.home : g.away, dtwW = winner === g.home ? g.dtw_home : 1 - g.dtw_home;
   const ts = g.team_stats || {};
@@ -464,7 +464,7 @@ async function renderGoals(view, date) {
     </section>
     ${games.map((g) => `<section class="zone"><a class="game-row" href="#game/${g.id}"><span class="gr-date">${g.end !== "REG" ? g.end : "Final"}</span>
         <span class="gr-score"><span class="${g.a > g.h ? "won" : ""}">${g.away} ${g.a}</span> <span class="dim">at</span> <span class="${g.h > g.a ? "won" : ""}">${g.home} ${g.h}</span></span>
-        <span class="dim">Open the game page</span></a>
+        <span class="dim gr-note">Open the game page</span></a>
       <ol class="goal-list">${all.filter((r) => r.g === g).map(item).join("") || `<li class="empty">No goals.</li>`}</ol></section>`).join("")}`;
   view.querySelectorAll("[data-g]").forEach((b) => b.addEventListener("click", () => {
     const g = games.find((x) => String(x.id) === b.dataset.g);

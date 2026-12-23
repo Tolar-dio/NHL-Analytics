@@ -101,7 +101,7 @@ function styleMapSVG(lg, card, pid, map, W) {
   const me = mx == null ? "" : `<g data-tip="${esc(`<b>${esc(lg.rows.find((r) => r[0] === pid)?.[1] || card.name || "Him")}</b><br>${esc(map.xl)}: ${playVal(map.x, mx)}<br>${esc(map.yl)}: ${playVal(map.y, my)}`)}">
       <circle cx="${X(mx)}" cy="${Y(my)}" r="8" class="sm-me"/>
       <text class="lbl sm-me-lbl" x="${lx}" y="${Y(my) - 13}" text-anchor="middle">${esc(meName)}</text></g>`;
-  return `<svg class="chart style-map" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${map.label}: every ${pos === "D" ? "defenseman" : "forward"} with 150+ tracked minutes`)}">
+  return `<svg class="chart style-map" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(`${map.label}: every ${pos === "D" ? "defenseman" : "forward"} with 150+ tracked minutes`)}">
     ${grid}
     <line class="axis" x1="${X(mxd)}" x2="${X(mxd)}" y1="${m.t}" y2="${H - m.b}"/><line class="axis" x1="${m.l}" x2="${W - m.r}" y1="${Y(myd)}" y2="${Y(myd)}"/>
     ${quads}

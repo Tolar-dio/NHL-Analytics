@@ -128,6 +128,7 @@ async function renderGoalie(view, param, sub) {
           ${followBtn({ id: G.id, kind: "goalie", name: G.name, team: G.team })}</div>
         <div class="meta ph-bio"><a href="#league">Every goalie, ranked</a></div>
       </div>
+      <div class="inj-bar" id="injBar" hidden></div>
       <div class="stat-row">
         ${tile(signed(G.gsax, 1), "Saves above expected", pctTxt(G.pct.gsax60) ? `${pctTxt(G.pct.gsax60)} per 60` : `${G.ga} allowed on ${num(G.xga, 1)} expected`)}
         ${tile(svStr(G.sv), "Save rate", `${G.sa} shots on goal`)}
@@ -139,6 +140,7 @@ async function renderGoalie(view, param, sub) {
       <div class="plays-notes">${(G.notes || []).map((n) => `<p>${esc(n)}</p>`).join("")}</div>
     </section>
 `;
+  injuryBar(G.name);
   const overview = `<div class="zone"><div id="gTake"></div></div>
     <section class="zone grid-2 grid-top">
       <div class="figure"><h3>Every unblocked shot he has faced</h3><p class="note">Shots against him this season, all attacking the same net. Bigger dots were better chances; red went in. Tap one for the details.</p>
@@ -164,7 +166,7 @@ async function renderGoalie(view, param, sub) {
   subTabs(view, `goalie/${G.id}`, [
     ["overview", "Overview", (el) => {
       el.innerHTML = overview;
-      writerInto($("#gTake", el), `writeups/players/${G.id}.json`, { kicker: "Our take", fold: true });
+      writerInto($("#gTake", el), `writeups/players/${G.id}.json`, { kicker: "Our take", fold: true, check: writeupCheck(G.log, G) });
       renderGoalieRange($("#gRange", el), G);
     }],
     ["career", "Career", (el) => {

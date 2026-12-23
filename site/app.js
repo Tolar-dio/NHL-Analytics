@@ -373,11 +373,11 @@ function scatterTeams(teams, fav) {
     const isFav = t.team === fav, lp = labelPos[t.team];
     const tipTxt = `<b>${t.team}</b> ${t.w}-${t.l}-${t.otl}, ${t.pts} pts<br>Creates ${t.xgf60.toFixed(2)} xG/60, allows ${t.xga60.toFixed(2)}<br>Expected goal share ${t.xg_pct.toFixed(1)}%`;
     // red is reserved for goals site-wide, so the favourite team is the dark dot with a blue ring
-    return `<a href="#teams/${t.team}" data-tip="${esc(tipTxt)}"><circle cx="${X(t.xgf60)}" cy="${Y(t.xga60)}" r="12" fill="transparent"/>
+    return `<a href="#teams/${t.team}" aria-label="${esc(teamName(t.team))}" data-tip="${esc(tipTxt)}"><circle cx="${X(t.xgf60)}" cy="${Y(t.xga60)}" r="12" fill="transparent"/>
       <circle cx="${X(t.xgf60)}" cy="${Y(t.xga60)}" r="${isFav ? 6.5 : 4.5}" fill="${isFav ? "var(--ink)" : "var(--blue)"}" stroke="${isFav ? "var(--blue)" : "var(--sheet)"}" stroke-width="${isFav ? 2.5 : 2}"/>
       ${lp ? `<text class="lbl" x="${X(t.xgf60) + lp.dx}" y="${Y(t.xga60) + 4 + lp.dy}" text-anchor="${lp.anchor}" style="${isFav ? "fill:var(--ink);font-weight:700" : ""}">${t.team}</text>` : ""}</a>`;
   });
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Teams by chances created and allowed per 60 minutes">
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="group" aria-label="Teams by chances created and allowed per 60 minutes">
     ${gx.join("")}${gy.join("")}
     <line class="axis" x1="${X(ax)}" x2="${X(ax)}" y1="${m.t}" y2="${H - m.b}"/>
     <line class="axis" x1="${m.l}" x2="${W - m.r}" y1="${Y(ay)}" y2="${Y(ay)}"/>
@@ -405,7 +405,7 @@ function divergingBars(rows, valueKey, labelFn, tipFn, hrefFn) {
       <text x="${v >= 0 ? x1 + 6 : x1 - 6}" y="${y + 15}" text-anchor="${v >= 0 ? "start" : "end"}">${signed(v)}</text></g>`;
     return hrefFn ? `<a href="${hrefFn(r)}">${g}</a>` : g;
   });
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Goals saved above expected by goalie">
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="group" aria-label="Goals saved above expected by goalie">
     <line class="axis" x1="${X(0)}" x2="${X(0)}" y1="0" y2="${H - 18}"/>${bars.join("")}
     <text x="${X(0)}" y="${H - 2}" text-anchor="middle">0 = exactly as many goals as the shots deserved</text></svg>`;
 }
@@ -575,9 +575,16 @@ function sleeperSection(games) {
 }
 
 // the game of the night: your team's game, else the closest game with the most goals in it, among those still to start
+// where a game stands: "pre", "in" or "post" from the live scoreboard, or the clock when that hasn't answered
+function gamePhase(g) {
+  const L = LIVE.byNhl[g.id];
+  if (L) return L.state;
+  const h = (Date.now() - Date.parse(g.start)) / 36e5;
+  return h > 4 ? "post" : h > 0.2 ? "in" : "pre";
+}
 function heroGame(games, mine) {
-  const now = Date.now(), ahead = games.filter((g) => Date.parse(g.start) > now - 3 * 3600e3);
-  const pool = ahead.length ? ahead : games;
+  // the biggest game still to be played; once everything has started, the cards below carry the scores
+  const pool = games.filter((g) => gamePhase(g) === "pre");
   const score = (g) => { const w = winHome(g); return (1 - Math.abs(2 * w - 1)) * 0.6 + Math.min(1, g.total / 7) * 0.4 + (g.sleepers || []).length * 0.02; };
   const g = (mine && pool.find((x) => x.away === mine || x.home === mine)) || [...pool].sort((a, b) => score(b) - score(a))[0];
   if (!g) return "";
@@ -632,7 +639,16 @@ function renderTonight(view) {
     return;
   }
   // your team's game goes first
-  const games = T.games.map(liveGame).sort((a, b) => (mine ? (b.away === mine || b.home === mine) - (a.away === mine || a.home === mine) : 0));
+  // then what's on now, what's still to come, and what's over
+  const isMine = (g) => (mine && (g.away === mine || g.home === mine) ? 1 : 0), ord = { in: 0, pre: 1, post: 2 };
+  const games = T.games.map(liveGame).sort((a, b) => isMine(b) - isMine(a) || ord[gamePhase(a)] - ord[gamePhase(b)]);
+  const count = { pre: 0, in: 0, post: 0 };
+  games.forEach((g) => count[gamePhase(g)]++);
+  const plural = (n) => `${n} game${n === 1 ? "" : "s"}`;
+  const on = games.filter((g) => gamePhase(g) !== "pre"), ahead = games.filter((g) => gamePhase(g) === "pre");
+  const scoresHead = count.post === games.length ? `${plural(games.length)}, all final` : [count.in && `${count.in} live`, count.post && `${count.post} final`].filter(Boolean).join(", ");
+  const scoresLede = count.in ? "Scores update every 30 seconds. Tap a game for the live shot map and win probability."
+    : `Tap a game for its shot map, how the chances went and who deserved it.${ahead.length ? "" : " Full recaps go up in the morning, along with the next slate."}`;
   const maxXg = Math.max(...games.flatMap((g) => [g.away_xg, g.home_xg]), 3.5);
   const gameCard = (g) => {
     const side = (abbr, xg, key) => {
@@ -644,8 +660,18 @@ function renderTonight(view) {
           ${opts.map((o) => `<option value="${o.id}" ${o.id === chosen.id ? "selected" : ""}>${esc(o.name)} (${o.starts} start${o.starts === 1 ? "" : "s"})</option>`).join("")}
         </select><span class="g-src">${esc(goalieSource(g, key))}${g[key + "_b2b"] ? `<span class="tag tag-b2b" data-tip="${esc("Second night of a back-to-back. Last season, teams in that spot got 47.4% of the expected goals (286 games), and our numbers account for it.")}">Back-to-back</span>` : ""}</span></label>`;
     };
-    const yours = mine && (g.away === mine || g.home === mine);
-    const wh = winHome(g);
+    const yours = isMine(g);
+    const wh = winHome(g), ph = gamePhase(g), L = LIVE.byNhl[g.id];
+    if (ph !== "pre") {
+      const fav = wh >= 0.5 ? g.home : g.away, fp = pct(Math.max(wh, 1 - wh));
+      const line = (t, key, me, them) => `<div class="side side-${key} sc-row ${ph === "post" && L && me < them ? "sc-lost" : ""}"><span class="abbr">${t}</span><span class="sc-name">${esc(teamName(t))}</span><b class="sc" data-sc="${g.id}:${key === "away" ? "a" : "h"}">${L ? me : ""}</b></div>`;
+      return `<article class="game tcol game-${ph} ${yours ? "is-mine" : ""}" style="${tc2(g.away, g.home)}" data-gid="${g.id}">
+      <div class="game-time"><span class="sc-st" data-st="${g.id}">${L ? stateLabel(L) : ph === "post" ? "Final" : "Under way"}</span><a class="preview-link" href="#preview/${g.id}">Preview</a></div>
+      ${line(g.away, "away", L?.a, L?.h)}${line(g.home, "home", L?.h, L?.a)}
+      <div class="game-foot">We had ${fav} at ${fp} to win.<span data-shots="${g.id}">${L ? ` Shots ${L.sog_a}-${L.sog_h}.` : ""}</span></div>
+      <a class="chip chip-solid sc-go" href="#live/${g.id}">${ph === "in" ? "Follow it live" : "See how it went"}</a>
+    </article>`;
+    }
     return `<article class="game tcol ${S.game === g.id ? "is-picked" : ""} ${yours ? "is-mine" : ""}" style="${tc2(g.away, g.home)}" data-gid="${g.id}">
       <div class="game-time"><span>${gameTime(g.start)}</span><span class="row" style="gap:12px"><a class="preview-link" href="#preview/${g.id}">Preview</a><button type="button" data-pick="${g.id}">Player odds</button></span></div>
       ${side(g.away, g.away_xg, "away")}${side(g.home, g.home_xg, "home")}
@@ -704,7 +730,7 @@ function renderTonight(view) {
     if (S.pos !== "all") rows = rows.filter((r) => r.pos === S.pos);
     if (S.sleepOnly) rows = rows.filter((r) => r.sleeper);
     if (S.followOnly && followed.length) { const ids = new Set(followed.map((x) => x.id)); rows = rows.filter((r) => ids.has(r.id)); }
-    if (S.q) rows = rows.filter((r) => r.name.toLowerCase().includes(S.q.toLowerCase()));
+    if (S.q) rows = rows.filter((r) => plainText(r.name).includes(plainText(S.q)));
     // players ESPN lists as out or on IR sink to the bottom (still shown, flagged)
     const out = (r) => { const x = injuryOf(r.name); return x && x.abbr !== "DTD" ? 1 : 0; };
     // games already under way or over sink below the ones still to come; their numbers were set before puck drop
@@ -758,11 +784,13 @@ function renderTonight(view) {
   };
   const go = subTabs(view, "tonight", [
     ["games", "Games", (el) => {
-      el.innerHTML = `${welcomeCard()}${heroGame(games, mine)}
+      // once games are on, their scores lead; the featured game steps aside until nothing is live
+      el.innerHTML = `${welcomeCard()}${count.in ? "" : heroGame(games, mine)}
     <section class="zone">
-      <h2>${games.length} game${games.length === 1 ? "" : "s"} tonight</h2>
-      <p class="lede">Each bar is the goals we expect that team to score. Switch a goalie and every number updates. Scores go live at puck drop.</p>
-      <div class="slate">${games.map(gameCard).join("")}</div>
+      ${on.length ? `<h2>${scoresHead}</h2><p class="lede">${scoresLede}</p><div class="slate slate-done">${on.map(gameCard).join("")}</div>` : ""}
+      ${ahead.length ? `<h2>${on.length ? "Still to come" : `${plural(games.length)} tonight`}</h2>
+      <p class="lede">Each bar is the goals we expect that team to score. Switch a goalie and every number updates.${on.length ? "" : " Scores go live at puck drop."}</p>
+      <div class="slate slate-pre">${ahead.map(gameCard).join("")}</div>` : ""}
       ${recordLine()}
     </section>`;
       $$("[data-pick]", el).forEach((b) => b.addEventListener("click", () => {
@@ -773,9 +801,9 @@ function renderTonight(view) {
       $$("select[data-game]", el).forEach((sel) => sel.addEventListener("change", () => {
         (S.goalies[sel.dataset.game] ||= {})[sel.dataset.side] = +sel.value;
         store.set("goalies:" + T.date, JSON.stringify(S.goalies));
-        const y = scrollY, x = $(".slate", el).scrollLeft;
+        const y = scrollY, x = $(".slate-pre", el).scrollLeft;
         renderTonight(view);
-        const sl = $(".slate", view); if (sl) sl.scrollLeft = x;
+        const sl = $(".slate-pre", view); if (sl) sl.scrollLeft = x;
         scrollTo(0, y);
       }));
       bindWelcome(el);
@@ -830,7 +858,7 @@ function renderLeague(view, sub) {
         </section>
         <section class="zone">
           <h2>Standings, with the luck shown</h2>
-          <p class="lede">The standings, plus the two things that make a record misleading. Finishing is goals scored minus what the team's chances usually produce. Goaltending is the chances against minus goals allowed, so positive means the goalies are stealing games. Both swing hard over a few weeks and usually drift back toward zero; a team winning on both is due for a cooler stretch.</p>
+          <p class="lede">The standings, plus the two things that make a record misleading. (Our goals leave out shootout winners, which the NHL counts, so ours can run a few lower than the official totals.) Finishing is goals scored minus what the team's chances usually produce. Goaltending is the chances against minus goals allowed, so positive means the goalies are stealing games. Both swing hard over a few weeks and usually drift back toward zero; a team winning on both is due for a cooler stretch.</p>
           <div id="standings"></div>
         </section>
         <section class="zone" id="lRace" hidden></section>`;
@@ -908,7 +936,7 @@ function trendChart(team, idx) {
     const res = gf > ga ? "W" : x.end !== "REG" ? "OT" : "L";
     const cx = m.l + step * (i + 0.5);
     const tipTxt = `<b>${home ? "vs" : "at"} ${opp}</b>, ${shortDate(x.date)}<br>${res === "W" ? "Won" : "Lost"} ${gf}-${ga}${x.end !== "REG" ? ` (${x.end})` : ""}<br>Chances ${num(f, 2)} for, ${num(a, 2)} against`;
-    return `<a href="#game/${x.id}" data-tip="${esc(tipTxt)}"><rect x="${cx - step / 2}" y="${m.t}" width="${step}" height="${H - m.t - m.b + 18}" fill="transparent"/>
+    return `<a href="#game/${x.id}" aria-label="${esc(`${shortDate(x.date)} ${x.home ? "vs" : "at"} ${x.opp || ""}`)}" data-tip="${esc(tipTxt)}"><rect x="${cx - step / 2}" y="${m.t}" width="${step}" height="${H - m.t - m.b + 18}" fill="transparent"/>
       <rect class="tf" x="${cx - bw / 2}" y="${mid - Y(f)}" width="${bw}" height="${Y(f)}" rx="2"/>
       <rect class="ta" x="${cx - bw / 2}" y="${mid}" width="${bw}" height="${Y(a)}" rx="2"/>
       ${step >= 15 ? `<text x="${cx}" y="${H - 8}" text-anchor="middle" class="tres tres-${res}">${res}</text>`
@@ -916,7 +944,7 @@ function trendChart(team, idx) {
   });
   const ticks2 = [2, 4].filter((v) => v < vmax).map((v) => `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${mid - Y(v)}" y2="${mid - Y(v)}"/><text x="${m.l - 6}" y="${mid - Y(v) + 4}" text-anchor="end">${v}</text>
     <line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${mid + Y(v)}" y2="${mid + Y(v)}"/><text x="${m.l - 6}" y="${mid + Y(v) + 4}" text-anchor="end">${v}</text>`);
-  return `<svg class="chart trend" viewBox="0 0 ${W} ${H}" role="img" aria-label="${team} expected goals for and against by game">
+  return `<svg class="chart trend" viewBox="0 0 ${W} ${H}" role="group" aria-label="${team} expected goals for and against by game">
     ${ticks2.join("")}<line class="axis" x1="${m.l}" x2="${W - m.r}" y1="${mid}" y2="${mid}"/>${bars.join("")}</svg>
     <div class="legend"><span><i style="background:var(--blue)"></i>Chances created (xG)</span><span><i style="background:var(--axis)"></i>Chances allowed</span>${step < 15 ? `<span><i class="tkey"></i>Bottom row: a filled mark is a win</span>` : ""}</div>`;
 }
@@ -1076,8 +1104,9 @@ function bindPlayerSearch(view) {
   q.addEventListener("input", () => {
     const t = q.value.trim().toLowerCase();
     if (t.length < 2) { sugg.hidden = true; return; }
-    const hits = D.skaters.filter((s) => s.name.toLowerCase().includes(t)).map((s) => ({ ...s, kind: "players" }))
-      .concat((D.goalies || []).filter((g) => (g.name || "").toLowerCase().includes(t)).map((g) => ({ ...g, kind: "goalie" }))).slice(0, 8);
+    const t2 = plainText(t);
+    const hits = D.skaters.filter((s) => plainText(s.name).includes(t2)).map((s) => ({ ...s, kind: "players" }))
+      .concat((D.goalies || []).filter((g) => plainText(g.name).includes(t2)).map((g) => ({ ...g, kind: "goalie" }))).slice(0, 8);
     sugg.innerHTML = hits.map((s) => `<li><button type="button" data-go="${s.kind}/${s.id}">${esc(s.name)} <span class="dim">${s.team}${s.kind === "goalie" ? ", G" : ""}</span></button></li>`).join("") || `<li><button type="button" disabled>No player by that name has played this season</button></li>`;
     sugg.hidden = false;
     $$("[data-go]", sugg).forEach((b) => b.addEventListener("click", () => (location.hash = "#" + b.dataset.go)));
@@ -1155,7 +1184,6 @@ function renderPlayers(view, param, sub) {
   view.innerHTML = `
     <section class="zone page-head">
       <p class="crumbs"><a href="#players">Players</a></p>
-      ${searchBox()}
       <div class="phead tcol" style="${tc(p.team)}">
         <div class="ph-photo"><img src="${mugUrl(p.team, p.id)}" alt="" width="128" height="128" decoding="async"
           onerror="this.parentNode.classList.add('ph-none'); this.remove()">${p.num != null ? `<span class="ph-num">${p.num}</span>` : ""}</div>
@@ -1163,7 +1191,9 @@ function renderPlayers(view, param, sub) {
           <div class="meta"><a href="#teams/${p.team}">${esc(teamName(p.team))}</a>, ${p.pos === "D" ? "defense" : "forward"}, ${p.gp} games, ${num(p.toi_pg, 1)} minutes a night</div>
           ${followBtn({ id: p.id, kind: "skater", name: p.name, team: p.team })}</div>
         <div class="meta ph-bio" id="pBio"></div></div>
+      <div class="inj-bar" id="injBar" hidden></div>
     </section>`;
+  injuryBar(p.name);
   const here = location.hash.split("/").slice(0, 2).join("/");
   const still = () => location.hash.split("/").slice(0, 2).join("/") === here;
   const fileP = getJSON(`data/players/${p.id}.json`).then((f) => (Array.isArray(f) ? { log: f } : f));
@@ -1191,7 +1221,7 @@ function renderPlayers(view, param, sub) {
           </div>
         </section>
         <section class="zone plays" id="pRange" hidden></section>`;
-      writerInto($("#pTake", el), `writeups/players/${p.id}.json`, { kicker: "Our take", fold: true, check: async (d) => writeupCheck((await fileP).log)(d) });
+      writerInto($("#pTake", el), `writeups/players/${p.id}.json`, { kicker: "Our take", fold: true, check: async (d) => writeupCheck((await fileP).log, p)(d) });
       const f = await fileP;
       if (!still()) return;
       const shots = f.shots || [];
@@ -1375,6 +1405,16 @@ function drawFantasy(view, F) {
 // ------------------------------------------------------------------ MODEL
 // The prices this site actually showed, frozen at puck drop and graded the next morning (analysis/track.py).
 // Unlike the backtest, these had to guess lineups and goalies.
+function recordTable(L) {
+  const n0 = (x) => Math.round(x).toLocaleString();
+  const rows = [["Goal scorers", L.goal.pred, L.goal.act], L.pts1 && ["Players with a point", L.pts1.pred, L.pts1.act], ["Players with 2+ points", L.pts.pred, L.pts.act], L.pts3 && ["Players with 3+ points", L.pts3.pred, L.pts3.act],
+    L.sog && ["Shots on goal", L.sog.exp, L.sog.act], L.sog && ["Players with 3+ shots", L.sog.p3, L.sog.act3], L.blk && ["Blocked shots", L.blk.exp, L.blk.act], L.blk && ["Players with 2+ blocks", L.blk.p2, L.blk.act2],
+    L.saves && ["Goalie saves", L.saves.exp, L.saves.act], L.saves && ["Goalies with 25+ saves", L.saves.p25, L.saves.act25]].filter(Boolean);
+  return `<div class="table-wrap"><table class="mini rec-table"><thead><tr><th></th><th class="tnum">Predicted</th><th class="tnum">Happened</th><th class="tnum">We were</th></tr></thead><tbody>${rows.map(([k, p, a]) => {
+    const d = 100 * (p / a - 1);
+    return `<tr><td>${k}</td><td class="tnum">${n0(p)}</td><td class="tnum">${n0(a)}</td><td class="tnum ${Math.abs(d) >= 5 ? "neg" : ""}">${Math.abs(d) < 0.5 ? "even" : `${Math.abs(d).toFixed(0)}% ${d > 0 ? "high" : "low"}`}</td></tr>`;
+  }).join("")}</tbody></table></div>`;
+}
 function liveRecord(L) {
   const head = `<h2>Live record</h2>`;
   if (!L || !L.nights) return `<section class="zone">${head}<p class="lede">Since October 16, every number on the Tonight page is saved at puck drop, along with the lineups and goalies we expected, and graded here the next morning. The season replay above knew the real lineups and starting goalies; this record doesn't, so it's the tougher test.</p></section>`;
@@ -1382,14 +1422,15 @@ function liveRecord(L) {
   const lu = L.lineup, small = L.nights < 14;
   return `<section class="zone">${head}
     <p class="lede">Every number on the Tonight page is saved at puck drop, with the lineups and goalies we expected, and graded the next morning. So far: ${L.nights} night${L.nights === 1 ? "" : "s"} (${shortDate(L.first)} to ${shortDate(L.last)}), ${L.games} games, ${L.player_games.toLocaleString()} player-games.${small ? " That's a small sample: one hot night swings these numbers." : ""}</p>
-    <div class="grid-3">
-      <div><div class="bignum">${L.goal.pred.toFixed(0)} <span class="dim">vs</span> ${L.goal.act}</div><p>goal scorers predicted vs actual. We beat a simple baseline (league scoring rates times ice time) on ${L.goal.nights_beat} of ${L.nights} nights. Error score (log loss, lower is better): ${L.goal.ll.toFixed(4)} vs ${L.goal.ll_base.toFixed(4)}.</p></div>
-      <div><div class="bignum">${pc(lu.last.dressed, lu.last.priced)}</div><p>of players from each team's last lineup dressed. Of the ones tagged as missing the last game, ${pc(lu.recent.dressed, lu.recent.priced)} played${lu.returning.priced ? `; of those coming back, ${pc(lu.returning.dressed, lu.returning.priced)}` : ""}. ${lu.unpriced} dressed without a projection.</p></div>
-      <div><div class="bignum">${pc(L.goalies.hits, L.goalies.n)}</div><p>of starting goalies called right (${L.goalies.espn_n ? `${pc(L.goalies.espn_hits, L.goalies.espn_n)} when ESPN had posted a probable starter` : "no ESPN probables yet"}).</p></div>
-    </div>
-    <p class="note">Two or more points: ${L.pts.pred.toFixed(0)} predicted, ${L.pts.act} actual.${L.pts1 ? ` One or more: ${L.pts1.pred.toFixed(0)} predicted, ${L.pts1.act} actual. Three or more: ${L.pts3.pred.toFixed(0)} predicted, ${L.pts3.act} actual.` : ""}${L.sog ? ` Shots on goal (tracked since Oct 18): ${L.sog.exp.toFixed(0)} expected, ${L.sog.act} taken; two or more ${L.sog.p2.toFixed(0)} predicted, ${L.sog.act2} actual; three or more ${L.sog.p3.toFixed(0)} predicted, ${L.sog.act3} actual.` : ""}${L.blk ? ` Blocked shots (tracked since Nov 12): ${L.blk.exp.toFixed(0)} expected, ${L.blk.act} made; one or more ${L.blk.p1.toFixed(0)} predicted, ${L.blk.act1} actual; two or more ${L.blk.p2.toFixed(0)} predicted, ${L.blk.act2} actual.` : ""}${L.saves ? ` Goalie saves (tracked since Nov 12, ${L.saves.n} starts by the goalie we projected): ${L.saves.exp.toFixed(0)} expected, ${L.saves.act} made; off by ${L.saves.mae} a start against ${L.saves.mae_flat} for a flat 24; 25 or more ${L.saves.p25.toFixed(0)} predicted, ${L.saves.act25} actual.` : ""} Game totals missed by ${L.totals.mae} goals on average (projected ${L.totals.mean_pred}, actual ${L.totals.mean_act}).</p>
-    ${L.sleepers ? `<p class="note"><b>Sleepers</b> (since Oct 20)${L.sleepers.depth ? `: depth scorers ${L.sleepers.depth.act} goals from ${L.sleepers.depth.n} picks, ${L.sleepers.depth.pred.toFixed(1)} expected` : ""}${L.sleepers.point ? `${L.sleepers.depth ? ";" : ":"} underrated point picks ${L.sleepers.point.act} of ${L.sleepers.point.n} got a point, ${L.sleepers.point.pred.toFixed(1)} expected` : ""}. Long shots by design; the honest test is whether hits keep pace with what we said.</p>` : ""}
-    ${L.market && L.market.games ? `<p class="note"><b>Against the sportsbook</b> (DraftKings game lines published by the NHL, ${L.market.games} games): totals missed by ${L.market.total_mae_model} goals for us vs ${L.market.total_mae_market} for the book; over/under log loss ${L.market.over_ll_model.toFixed(3)} vs ${L.market.over_ll_market.toFixed(3)}; winner Brier score ${L.market.win_brier_model.toFixed(3)} vs ${L.market.win_brier_market.toFixed(3)}. Lower is better on all three; the sportsbook is the bar to clear.</p>` : ""}
+    ${recordTable(L)}
+    <p class="note">Predicted is how many we expected, adding up every player's chance; an honest model lands close. Game totals miss by ${L.totals.mae.toFixed(1)} goals on average, about what a league-average guess does, so read those as context.${L.first < "2026-12-22" ? " Our 2+ and 3+ point chances ran high until December 22, when we found the cause and fixed it." : ""}</p>
+    <ul class="facts">
+      <li><b>Against a simple guess.</b> Our scoring chances beat a baseline (league scoring rates times ice time) on ${L.goal.nights_beat} of ${L.nights} nights. Error score, lower is better: ${L.goal.ll.toFixed(4)} for us, ${L.goal.ll_base.toFixed(4)} for the baseline.</li>
+      <li><b>Lineups.</b> ${pc(lu.last.dressed, lu.last.priced)} of players from each team's last lineup dressed. Of the ones we tag as having missed the last game, ${pc(lu.recent.dressed, lu.recent.priced)} played${lu.returning.priced ? `; of those we tag as coming back, ${pc(lu.returning.dressed, lu.returning.priced)}` : ""}.</li>
+      <li><b>Starting goalies.</b> We named the right one ${pc(L.goalies.hits, L.goalies.n)} of the time.</li>
+      ${L.sleepers ? `<li><b>Sleepers.</b> ${[L.sleepers.depth && `Depth scorers: ${L.sleepers.depth.act} of ${L.sleepers.depth.n} scored, ${Math.round(L.sleepers.depth.pred)} expected`, L.sleepers.point && `underrated point picks: ${L.sleepers.point.act} of ${L.sleepers.point.n} got a point, ${Math.round(L.sleepers.point.pred)} expected`].filter(Boolean).join("; ")}. Long shots by design.</li>` : ""}
+      ${L.market && L.market.games ? `<li><b>Against the sportsbook</b> (${L.market.games} games, lines published by the NHL). On totals we miss by ${L.market.total_mae_model} goals and the book by ${L.market.total_mae_market}. On picking winners the book is better: Brier score ${L.market.win_brier_market.toFixed(3)} to our ${L.market.win_brier_model.toFixed(3)}, lower is better.</li>` : ""}
+    </ul>
   </section>`;
 }
 // How much of each stat is skill and how much is luck (analysis/stability.py, fitted on last season's totals).
@@ -1527,6 +1568,88 @@ function route(e) {
   }
   return routeNow(e);
 }
+// once a page has drawn: its own title in the browser tab and history, and a Share button on pages people send around
+const SHARE = { game: "game", live: "live", preview: "preview", players: "player", goalie: "goalie", teams: "team", feature: "feature" };
+function pageReady(view, tab, param) {
+  const h = $("h1", view), name = h && h.textContent.replace(/\s+/g, " ").trim();
+  document.title = tab === "tonight" || !name ? "Read the Ice: NHL analytics, explained" : `${name} | Read the Ice`;
+  $$(".table-wrap", view).forEach((t) => { if (t.scrollWidth > t.clientWidth + 2 && !$("a,button,input", t)) t.tabIndex = 0; });   // reachable by keyboard
+  const crumbs = $(".crumbs", view);
+  if (SHARE[tab] && param && crumbs && !$(".share", view) && !/not found|not tonight/i.test(name || ""))
+    crumbs.insertAdjacentHTML("beforeend", `<button type="button" class="share" data-share="${SHARE[tab]}/${esc(param)}"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button>`);
+}
+function toast(t) {
+  const el = $("#toast");
+  el.textContent = t; el.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => (el.hidden = true), 2600);
+}
+document.addEventListener("click", async (e) => {
+  if (e.target.closest?.("#skip")) { e.preventDefault(); $("#view").focus(); return; }
+  const b = e.target.closest?.("[data-share]");
+  if (!b) return;
+  // go/<kind>/<id>.html carries the page's own title and description for link previews, then opens the page
+  const url = /readtheice\.app$/.test(location.hostname) && !b.dataset.share.startsWith("live") ? `${location.origin}/go/${b.dataset.share}.html` : location.href;
+  const title = document.title;
+  try {
+    if (navigator.share) await navigator.share({ title, url });
+    else { await navigator.clipboard.writeText(url); toast("Link copied"); }
+  } catch (err) { if (err.name !== "AbortError") toast("Couldn't share. Copy the address from your browser instead."); }
+});
+
+// search from anywhere: players, goalies, teams and tonight's games
+const plainText = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function findHits(q) {
+  const words = plainText(q).split(/\s+/).filter(Boolean);
+  const hit = (s) => { const t = plainText(s); return words.every((w) => t.includes(w)); };
+  const starts = (s) => (plainText(s).split(/[\s-]+/).some((w) => w.startsWith(words[0])) ? 0 : 1);
+  const teams = Object.keys(TEAM_NAME).filter((t) => hit(`${teamName(t)} ${t}`)).map((t) => ({ href: `#teams/${t}`, name: teamName(t), abbr: t, sub: "Team", rank: 0 }));
+  const games = D.tonight.games.filter((g) => hit(`${teamName(g.away)} ${g.away} ${teamName(g.home)} ${g.home}`))
+    .map((g) => ({ href: gamePhase(g) === "pre" ? `#preview/${g.id}` : `#live/${g.id}`, name: `${g.away} at ${g.home}`, sub: gamePhase(g) === "pre" ? `Tonight, ${gameTime(g.start)}` : liveStatus(LIVE.byNhl[g.id]) || "Tonight", rank: 1 }));
+  const people = D.skaters.filter((s) => hit(s.name)).map((s) => ({ href: `#players/${s.id}`, name: s.name, sub: `${s.team}, ${s.pos}`, team: s.team, id: s.id, rank: 2 + starts(s.name), w: s.pts || 0 }))
+    .concat((D.goalies || []).filter((g) => hit(g.name)).map((g) => ({ href: `#goalie/${g.id}`, name: g.name, sub: `${g.team}, G`, team: g.team, id: g.id, rank: 2 + starts(g.name), w: g.gp || 0 })))
+    .sort((a, b) => a.rank - b.rank || b.w - a.w);
+  return [...teams, ...games, ...people].slice(0, 14);
+}
+function openFind() {
+  const box = $("#find"), q = $("#findQ"), list = $("#findList");
+  if (!D.tonight) return;
+  const row = (x) => `<li><a href="${x.href}">${x.id ? mug(x.team, x.id, x.name, 32) : x.abbr ? `<span class="find-dot tcol" style="${tc(x.abbr)}"></span>` : `<span class="find-dot find-game"></span>`}<span>${esc(x.name)}</span><span class="dim">${esc(x.sub)}</span></a></li>`;
+  const draw = () => {
+    const t = q.value.trim();
+    if (!t) {
+      const fl = follows.list().slice(0, 6).map((f) => ({ href: f.kind === "goalie" ? `#goalie/${f.id}` : `#players/${f.id}`, name: f.name, sub: `${f.team}, following`, team: f.team, id: f.id }));
+      const mine = myTeam() ? [{ href: `#teams/${myTeam()}`, name: teamName(myTeam()), abbr: myTeam(), sub: "Your team" }] : [];
+      list.innerHTML = [...mine, ...fl].map(row).join("") || `<li class="find-tip">Try a player ("McDavid"), a team ("Utah") or one of tonight's games.</li>`;
+      return;
+    }
+    const hits = findHits(t);
+    list.innerHTML = hits.map(row).join("") || `<li class="find-tip">Nothing matches "${esc(t)}". We cover everyone who has played an NHL game this season.</li>`;
+  };
+  if (!box.dataset.ready) {
+    box.dataset.ready = "1";
+    q.addEventListener("input", () => openFind.draw());
+    q.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); $("a", list)?.click(); }
+      if (e.key === "ArrowDown") { e.preventDefault(); $("a", list)?.focus(); }
+    });
+    list.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      e.preventDefault();
+      const all = $$("a", list), i = all.indexOf(document.activeElement) + (e.key === "ArrowDown" ? 1 : -1);
+      (i < 0 ? q : all[Math.min(i, all.length - 1)]).focus();
+    });
+    list.addEventListener("click", (e) => { if (e.target.closest("a")) box.close(); });
+    box.addEventListener("click", (e) => { if (e.target === box) box.close(); });   // the backdrop
+  }
+  openFind.draw = draw;
+  q.value = ""; draw();
+  box.showModal(); q.focus();
+}
+$("#findBtn").addEventListener("click", openFind);
+addEventListener("keydown", (e) => {
+  if ((e.key === "/" || (e.key === "k" && (e.metaKey || e.ctrlKey))) && !e.target.matches?.("input,select,textarea")) { e.preventDefault(); openFind(); }
+});
+
 function routeNow(e) {
   const rerender = e === "resize";
   const keepY = scrollY;
@@ -1540,7 +1663,9 @@ function routeNow(e) {
   view.onclick = view.onkeydown = view.onchange = null;   // pages that delegate events set these; start clean
   const p = fn(view, param, sub);
   countUp(view);
-  if (p && p.catch) p.catch((e) => (view.innerHTML = `<p class="empty">This page didn't load (${esc(e.message)}). Reload to try again.</p>`));
+  if (p && p.catch) p.catch((e) => { view.innerHTML = `<section class="zone"><h1>This page didn't load</h1><p class="lede">Check your connection and try again. If it keeps happening, the game or player may have moved.</p><button type="button" class="chip chip-solid" onclick="location.reload()">Try again</button></section>`; window.Sentry?.captureException?.(e); });
+  const hash = location.hash;
+  Promise.resolve(p).catch(() => {}).then(() => { if (location.hash.split("/").slice(0, 2).join("/") === hash.split("/").slice(0, 2).join("/")) pageReady(view, tab, param); });
   tip.hidden = true;
   if (rerender) {
     // Same page at a new width: put the reader back where they were once the async render settles.
@@ -1577,10 +1702,11 @@ async function boot() {
   applyThemeLabel();
   const files = ["meta", "teams", "goalies", "skaters", "tonight", "model"];   // shots load per player or team, on their pages
   try {
-    const got = await Promise.all(files.map((f) => fetch(`data/${f}.json`, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })));
+    const got = await Promise.all(files.map((f) => ((window.BOOT || {})[f] || fetch(`data/${f}.json`, { cache: "no-cache" })).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })));
     files.forEach((f, i) => (D[f] = got[i]));
   } catch (e) {
-    $("#view").innerHTML = `<p class="empty">We couldn't load today's data (${esc(e.message)}). We may be mid-update; try again in a few minutes.</p>`;
+    window.BOOT = {};
+    $("#view").innerHTML = `<section class="zone"><h1>${navigator.onLine === false ? "You're offline" : "We couldn't load today's numbers"}</h1><p class="lede">${navigator.onLine === false ? "Reconnect and we'll pick up where you left off." : "We may be in the middle of an update. Give it a minute and try again."}</p><button type="button" class="chip chip-solid" onclick="location.reload()">Try again</button></section>`;
     return;
   }
   try { S.goalies = JSON.parse(store.get("goalies:" + D.tonight.date) || "{}"); } catch (e) { S.goalies = {}; }
