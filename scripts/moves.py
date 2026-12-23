@@ -15,7 +15,7 @@ KINDS = [   # first match wins within one sentence; staff before the rest becaus
               r"hockey operations|scout)\b"),
     ("trade", r"^(Acquired|Acquire|Traded)\b"),
     ("suspension", r"\bsuspend"),
-    ("injury", r"injured reserve|non-roster|\bLTIR\b|long-term"),
+    ("injury", r"injured reserve|\bLTIR\b|long-term"),
     ("waivers", r"^(Waived|Claimed|Released|Placed .* on waivers|Placed .* on unconditional)"),
     ("signing", r"^(Signed|Agreed|Re-signed|Re signed|Extended)"),
     ("up", r"^(Recalled|Called up|Activated|Reinstated)"),
@@ -78,6 +78,7 @@ def gather(skaters, goalies, days=DAYS):
             pick = next((x for x in c if x["team"] == team), None) or (c[0] if len(c) == 1 else None)
             if pick:
                 players.append(dict(id=pick["id"], name=pick["name"], team=pick["team"], pos=pick.get("pos", "G")))
+        text = re.sub(r"\(asterisk\)\s*", "(", text)   # ESPN's own typo for an opening bracket
         entries.append(dict(date=r["date"][:10], kind=kind_of(text), team=team, text=text, names=names, players=players))
     # one trade, two lines (one per team): fold lines from the same day that name the same player
     out, used = [], set()

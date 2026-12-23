@@ -28,6 +28,7 @@ FDIR = os.path.join(ROOT, "data", "features", SEASON)
 REQ = os.path.join(ROOT, "data", "features", "requests.json")
 FEATURE_MAX = int(os.environ.get("FEATURE_MAX", "3"))
 FEATURE_VERSION = 1
+SESSION_DIR = os.path.join(ROOT, "data", "stories", "20262027", "features")   # written by the scheduled session
 KIND_LABEL = {"column": "Around the league", "player": "Player deep dive", "team": "Team deep dive"}
 
 FEATURE_STYLE = STYLE.replace("- No headings, no bullet points, no sign-off.",
@@ -271,10 +272,16 @@ def value_leaders(sk):
 
 def existing():
     out = []
-    for f in glob.glob(os.path.join(FDIR, "*.json")):
+    # ours, plus the ones the scheduled Claude writer saves next to its other pieces
+    for f in glob.glob(os.path.join(FDIR, "*.json")) + glob.glob(os.path.join(SESSION_DIR, "*.json")):
         try:
             with open(f) as fh:
-                out.append(json.load(fh))
+                d = json.load(fh)
+            if not all(d.get(k) for k in ("slug", "kind", "title", "text", "date")):
+                continue
+            d.setdefault("v", FEATURE_VERSION)
+            d["words"] = len(d["text"].split())
+            out.append(d)
         except Exception:
             pass
     return sorted(out, key=lambda x: x.get("date", ""), reverse=True)
@@ -329,6 +336,28 @@ def split(text):
     return (title.group(1).strip().strip('"') if title else None), (dek.group(1).strip() if dek else None), body
 
 
+def due(feats, day):
+    """What's owed today: the weekly column, then a player and a team deep dive when the last is a week old."""
+    jobs = []
+    if days_since(feats, "column", day) >= 7 and load("week.json", {}).get("games"):
+        jobs.append(("column", "week"))
+    if days_since(feats, "player", day) >= 7 and (p := pick_player(feats, day)):
+        jobs.append(("player", p))
+    if days_since(feats, "team", day) >= 7 and (t := pick_team(feats, day)):
+        jobs.append(("team", t))
+    return jobs
+
+
+def brief(kind, key, day):
+    """(facts, task, min words, subject, teams, slug) for one feature."""
+    if kind == "column":
+        return column_facts(day), COLUMN_TASK, 450, dict(key="week"), [], f"column-{day}"
+    if kind == "player":
+        x = {x["id"]: x for x in load("skaters.json", [])}.get(key, {})
+        return player_facts(key), PLAYER_TASK, 650, dict(key=str(key), id=key, name=x.get("name"), team=x.get("team")), [x.get("team")], f"player-{key}-{day}"
+    return team_facts(key), TEAM_TASK, 650, dict(key=key, team=key), [key], f"team-{key}-{day}"
+
+
 def write_long(client, task, facts, min_words):
     kw = dict(model=MODEL, max_tokens=8000, system=FEATURE_STYLE,
               messages=[{"role": "user", "content": task + json.dumps(facts, separators=(",", ":"), ensure_ascii=False)}])
@@ -371,7 +400,6 @@ def main(client=None):
         import anthropic
         client = anthropic.Anthropic(api_key=key)
     day = today_local()
-    names = {x["id"]: x for x in load("skaters.json", [])}
 
     jobs = []   # (kind, subject key, from request?)
     try:
@@ -382,12 +410,7 @@ def main(client=None):
     for r in reqs[:2]:
         jobs.append((r.get("kind"), resolve(r), r))
     if not jobs:   # one scheduled piece a night: the column, then a player, then a team, each about weekly
-        if days_since(feats, "column", day) >= 7 and load("week.json", {}).get("games"):
-            jobs.append(("column", "week", None))
-        elif days_since(feats, "player", day) >= 7 and (p := pick_player(feats, day)):
-            jobs.append(("player", p, None))
-        elif days_since(feats, "team", day) >= 7 and (t := pick_team(feats, day)):
-            jobs.append(("team", t, None))
+        jobs = [(k, key, None) for k, key in due(feats, day)[:1]]
 
     done_reqs, written = [], 0
     for kind, key, req in jobs[:FEATURE_MAX]:
@@ -395,16 +418,7 @@ def main(client=None):
             print(f"  ! couldn't resolve request {req}")
             done_reqs.append(req)
             continue
-        if kind == "column":
-            facts, task, minw, subject, teams = column_facts(day), COLUMN_TASK, 450, dict(key="week"), []
-            slug = f"column-{day}"
-        elif kind == "player":
-            facts, task, minw = player_facts(key), PLAYER_TASK, 650
-            x = names.get(key, {})
-            subject, teams, slug = dict(key=str(key), id=key, name=x.get("name"), team=x.get("team")), [x.get("team")], f"player-{key}-{day}"
-        else:
-            facts, task, minw = team_facts(key), TEAM_TASK, 650
-            subject, teams, slug = dict(key=key, team=key), [key], f"team-{key}-{day}"
+        facts, task, minw, subject, teams, slug = brief(kind, key, day)
         if not facts:
             print(f"  ! no facts for {kind} {key}")
             continue

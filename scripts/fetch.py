@@ -475,6 +475,57 @@ def build_tables(season):
           f"{len(shift_rows)} shifts, {len(player_rows)} players")
 
 
+# ---------------------------------------------------------------- the NHL's corrections
+
+CORRECTION_MAX = int(os.environ.get("CORRECTION_MAX", "60"))   # finished games looked at again each night
+CORRECTION_AGE = 6                                             # days before a game is worth another look
+
+
+def counts(box):
+    """What a scorer can change after the fact, per player."""
+    keys = ("goals", "assists", "sog", "hits", "blockedShots", "powerPlayGoals", "pim", "toi", "shotsAgainst", "saves")
+    return {p["playerId"]: tuple(p.get(k) for k in keys) for side in (box.get("playerByGameStats") or {}).values()
+            for grp in side.values() for p in grp}
+
+
+def recheck_corrections(season, games):
+    """The NHL revises shots, hits and assists for weeks after a game (Dec 23, 2026: 78 skaters were a shot or two off the
+    official totals). Each night the games checked longest ago get their boxscore compared with the saved one; a game that
+    changed gets its boxscore and play-by-play saved again."""
+    today, queue = dt.date.today(), []
+    for gid, g in games.items():
+        path = os.path.join(game_dir(season, gid), "status.json")
+        try:
+            with open(path) as f:
+                st = json.load(f)
+        except Exception:
+            continue
+        last = st.get("checked") or g["date"]
+        if st.get("boxscore") and (today - dt.date.fromisoformat(last)).days >= CORRECTION_AGE:
+            queue.append((last, gid, path, st))
+    changed = 0
+    for last, gid, path, st in sorted(queue, key=lambda x: (x[0], x[1]))[:CORRECTION_MAX]:
+        d = os.path.dirname(path)
+        try:
+            new = get_json(f"{WEB}/gamecenter/{gid}/boxscore")
+            if not counts(new):
+                continue
+            if counts(new) != counts(read_gz_json(os.path.join(d, "boxscore.json.gz"))):
+                pbp = get_json(f"{WEB}/gamecenter/{gid}/play-by-play")
+                if len(pbp.get("plays") or []) > 100:
+                    write_gz_json(os.path.join(d, "pbp.json.gz"), pbp)
+                    write_gz_json(os.path.join(d, "boxscore.json.gz"), new)
+                    changed += 1
+        except RuntimeError as e:
+            print(f"  ! couldn't recheck {gid}: {e}", file=sys.stderr)
+            continue
+        st["checked"] = today.isoformat()
+        with open(path, "w") as f:
+            json.dump(st, f)
+        time.sleep(0.25)
+    print(f"corrections: looked at {min(len(queue), CORRECTION_MAX)} of {len(queue)} older games, {changed} had changed")
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -494,6 +545,8 @@ def main():
         games = finished_games(start, end, a.season)
         detail = a.season == current_season(today)   # game-page detail only for the live season
         recheck_recent_shifts(a.season)
+        if detail:
+            recheck_corrections(a.season, games)
         todo = [g for gid, g in sorted(games.items()) if needs_work(a.season, gid, detail)]
         print(f"{len(games)} finished games found, {len(todo)} need downloading")
         for i, g in enumerate(todo, 1):

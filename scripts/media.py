@@ -179,8 +179,15 @@ def youtube(ch, cache):
     key = os.environ.get("YOUTUBE_API_KEY", "").strip()
     if key:
         try:
-            q = urllib.parse.urlencode(dict(part="snippet", playlistId="UU" + cid[2:], maxResults=15, key=key))
-            d = json.loads(fetch("https://www.googleapis.com/youtube/v3/playlistItems?" + q, tries=1))
+            d = None
+            for pl in ("UULF", "UU"):   # UULF is the channel's full-length videos only (no Shorts); UU is everything
+                q = urllib.parse.urlencode(dict(part="snippet", playlistId=pl + cid[2:], maxResults=15, key=key))
+                try:
+                    d = json.loads(fetch("https://www.googleapis.com/youtube/v3/playlistItems?" + q, tries=1))
+                    break
+                except Exception:
+                    if pl == "UU":
+                        raise
             vids = [dict(id=x["snippet"]["resourceId"]["videoId"], title=plain(x["snippet"]["title"], 200),
                          short="#short" in (x["snippet"]["title"] + x["snippet"].get("description", "")).lower(),
                          published=iso(x["snippet"]["publishedAt"]), desc=plain(x["snippet"].get("description"), 200))
@@ -397,7 +404,7 @@ def gather(site_url, cache_dir, games_index=None):
                     highlights[str(gid)] = v["id"]
                 continue                      # game highlights go on game pages, not in the Watch list
             # the Watch list is for real segments: no Shorts, no sponsor reads, and the NHL channel only feeds game pages
-            if ch.get("highlights_only") or v.get("short") or AD_RE.search(v["title"]) or age_days(v["published"]) > 10 or n >= 4:
+            if ch.get("highlights_only") or v.get("short") or AD_RE.search(v["title"]) or re.search(r"\blive ?stream\b", v["title"], re.I) or age_days(v["published"]) > 10 or n >= 4:
                 continue
             teams, players = tagger.tag(f'{v["title"]} {v.get("desc", "")}')
             if ch.get("only_team") and ch["only_team"] not in teams:

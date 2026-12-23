@@ -11,13 +11,16 @@ Items:
   preview   every game on today's slate without a session preview for the current projected goalies
   player    skaters and goalies whose writeup is missing or stale (tonight's players and the Pulse names first)
   team      teams whose writeup is missing or older than a week (or who played since it was written)
-  take      news stories from the last day whose take was written by the API, not the session
+  take      news stories from the last two days without a take of ours
+  move      trades, staff changes and injuries to regulars from the last four days without a note
+  feature   the weekly column and the player and team deep dives, when one is due
 """
 import datetime as dt
 import glob
 import json
 import os
 import sys
+import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from write_stories import SEASON, STORY_VERSION, preview_facts, recap_facts, tidy  # noqa: E402
@@ -101,6 +104,11 @@ def team_news(team, roster, days=14, players=4, per=4):
     rows.sort(key=lambda r: -r["headlines_last_two_weeks"])
     tc = said(team_coverage(team), news=6, posts=4, videos=2, days=days)
     return tidy(dict(most_written_about_players=rows[:players] or None, **tc))
+
+
+def norm(s):
+    s = unicodedata.normalize("NFD", s or "")
+    return "".join(c for c in s if unicodedata.category(c) != "Mn").lower().strip()
 
 
 def main():
@@ -190,7 +198,25 @@ def main():
         return (len(ds) > 1 and old["written"][:10] <= ds[-1]
                 and (dt.date.fromisoformat(ds[-1]) - dt.date.fromisoformat(ds[-2])).days >= 14)
     back = [i for i in order if i in sk and returned(i)]
-    order = back + [i for i in order if i not in back]
+    # then players who have gone out since theirs was written: their page mustn't talk as if they're playing
+    # (Dec 23, 2026: 29 of them, Rantanen and Sorokin included)
+    hist = jl(os.path.join(ROOT, "data", "injuries", "history.json"), {}) or {}
+    newest = max((h.get("last") or "" for h in hist.values()), default="")
+    out_since = {norm(h["name"]): (h.get("first") or "")[:10] for h in hist.values()
+                 if h.get("out") and (h.get("last") or "")[:10] >= newest[:10]}
+    def newly_out(pid):
+        since = out_since.get(norm((sk.get(pid) or gk.get(pid) or {}).get("name", "")))
+        old = jl(os.path.join(STORIES, "writeups", "players", f"{pid}.json")) or {}
+        return bool(since and old.get("written") and old["written"][:10] <= since)
+    hurt = [i for i in order if i not in back and newly_out(i)]
+    # and the most out of date, so nobody's sits for weeks behind tonight's names
+    def behind(pid):
+        old = jl(os.path.join(STORIES, "writeups", "players", f"{pid}.json")) or {}
+        return ((sk.get(pid) or gk.get(pid) or {}).get("gp") or 0) - (old.get("gp") or 0) + age_days(old.get("written")) / 7 if old else 99
+    first = back + hurt
+    oldest = sorted((i for i in order if i not in first and behind(i) >= 6), key=behind, reverse=True)[:20]
+    first += oldest
+    order = first + [i for i in order if i not in first]
     n = 0
     for pid in order:
         if n >= PLAYERS_PER_RUN:
@@ -203,12 +229,15 @@ def main():
         old = jl(out) or {}
         if old.get("by") == "session" and age_days(old.get("written")) < PLAYER_STALE_DAYS and old.get("gp") == row.get("gp") and pid not in tonight_ids[:40]:
             continue
-        if old.get("by") == "session" and age_days(old.get("written")) < 2 and pid not in back:
+        if old.get("by") == "session" and age_days(old.get("written")) < 2 and pid not in back and pid not in hurt:
             continue
         f = jl(os.path.join(SITE, "goalies" if goalie else "players", f"{pid}.json"))
         facts = safe("player", pid, lambda: player_facts(row, f, goalie))
         if facts is None:
             continue
+        h = next((h for h in hist.values() if norm(h["name"]) == norm(row.get("name", "")) and h.get("out") and (h.get("last") or "")[:10] >= newest[:10]), None)
+        if h:
+            facts["injury"] = dict(status=h.get("status"), listed_since=(h.get("first") or "")[:10], expected_back=h.get("back"), source="ESPN")
         items.append(dict(kind="player", id=pid, gp=row.get("gp"), out=f"data/stories/{SEASON}/writeups/players/{pid}.json",
                           current=old.get("text"), facts=facts))
         n += 1
@@ -228,25 +257,54 @@ def main():
             continue
         items.append(dict(kind="team", id=t, gp=row.get("gp"), out=f"data/stories/{SEASON}/writeups/teams/{t}.json", current=old.get("text"), facts=facts))
 
+    # news takes, and notes on trades, staff changes and injuries to regulars. The session is the only writer of these now;
+    # `base` holds the fields the file needs besides the text.
     news = jl(os.path.join(ROOT, "data", "news", "index.json"), {}) or {}
+    depth = (jl(os.path.join(SITE, "depth.json"), {}) or {}).get("players") or {}
+    person = lambda p: sk.get(p["id"]) or gk.get(p["id"])
+    minutes = lambda ps: [dict(player=depth[str(p["id"])]["name"], his_role=depth[str(p["id"])].get("role"), summary=depth[str(p["id"])]["text"])
+                          for p in ps if (depth.get(str(p["id"])) or {}).get("text")] or None
     for st in (news.get("stories") or [])[:40]:
-        if not st.get("take") or age_days(st.get("published") or st.get("date")) > 1.5:
-            continue
         ids = st.get("ids") or [st.get("id")]
-        cache = next((os.path.join("data", "news", f"{i}.json") for i in ids if os.path.exists(os.path.join(ROOT, "data", "news", f"{i}.json"))), None)
-        if not cache or (jl(os.path.join(ROOT, cache)) or {}).get("by") == "session":
+        done = next((f"data/news/{i}.json" for i in ids if os.path.exists(os.path.join(ROOT, "data", "news", f"{i}.json"))), None)
+        if age_days(st.get("latest") or st.get("published")) > 2 or (done and (jl(os.path.join(ROOT, done)) or {}).get("by") == "session"):
             continue
-        players = [sk.get(p["id"]) or gk.get(p["id"]) for p in st.get("players", []) if (sk.get(p["id"]) or gk.get(p["id"]))]
+        players = [person(p) for p in st.get("players", []) if person(p)]
+        if not players and not 1 <= len(st.get("teams") or []) <= 2:
+            continue
         facts = safe("take", st.get("id"), lambda: tidy(dict(
             reports=[dict(outlet=i.get("source"), headline=i.get("title"), summary=i.get("desc"), published=i.get("published")) for i in (st.get("items") or [])[:5]],
-            players=players[:4] or None, teams=[teams[t] for t in st.get("teams", []) if t in teams] or None)))
-        if facts is None:
+            players=players[:4] or None, teams=[teams[t] for t in st.get("teams", []) if t in teams] or None,
+            who_gets_his_minutes=minutes(st.get("players", [])) if st.get("family") == "injury" else None)))
+        if facts is not None:
+            items.append(dict(kind="take", id=st["id"], out=done or f"data/news/{st['id']}.json", base=dict(id=st["id"], headline=st["title"]),
+                              current=st.get("take"), facts=facts))
+    for m in (news.get("moves") or [])[:80]:
+        out = f"data/news/moves/{m['id']}.json"
+        regular = m["kind"] == "injury" and any(str(p["id"]) in depth for p in m.get("players", []))
+        if (m["kind"] not in ("trade", "staff") and not regular) or age_days(m["date"] + "T12:00:00+00:00") > 4 or os.path.exists(os.path.join(ROOT, out)):
             continue
-        items.append(dict(kind="take", id=st.get("id"), out=cache, current=st["take"], facts=facts))
+        facts = safe("move", m["id"], lambda: tidy(dict(date=m["date"], transaction=[dict(team=i["team"], announcement=i["text"]) for i in m["items"]],
+            players=[person(p) for p in m.get("players", []) if person(p)][:4] or None, teams=[teams[t] for t in m.get("teams", []) if t in teams] or None,
+            who_gets_his_minutes=minutes(m.get("players", [])) if regular else None)))
+        if facts is not None:
+            items.append(dict(kind="move", id=m["id"], out=out, base=dict(id=m["id"], date=m["date"]), facts=facts))
+
+    # the weekly column and the deep dives (the choice of subject and the fact sheets are write_features.py's)
+    import write_features as WF
+    day = WF.today_local()
+    for kind, key in safe("feature", "due", lambda: WF.due(WF.existing(), day)) or []:
+        got = safe("feature", key, lambda: WF.brief(kind, key, day))
+        if not got or not got[0]:
+            continue
+        facts, task, _, subject, tms, slug = got
+        items.append(dict(kind="feature", id=slug, out=f"data/stories/{SEASON}/features/{slug}.json",
+                          base=dict(slug=slug, kind=kind, date=str(day), subject=subject, teams=[t for t in tms if t]),
+                          brief=task.replace("JSON facts:", "").strip(), facts=facts))
 
     os.makedirs(os.path.join(SITE, "writer"), exist_ok=True)
     q = dict(made=now.isoformat(timespec="seconds"), season=SEASON, story_version=STORY_VERSION, slate_date=tonight.get("date"),
-             counts={k: sum(1 for i in items if i["kind"] == k) for k in ("recap", "preview", "player", "team", "take")},
+             counts={k: sum(1 for i in items if i["kind"] == k) for k in ("preview", "recap", "feature", "take", "move", "team", "player")},
              errors=errors or None, items=items)
     json.dump(q, open(os.path.join(SITE, "writer", "queue.json"), "w"), separators=(",", ":"), default=str)
     print("writer queue:", q["counts"], f"{os.path.getsize(os.path.join(SITE, 'writer', 'queue.json')) // 1024} KB", f"({len(errors)} skipped)" if errors else "")

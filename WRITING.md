@@ -1,7 +1,8 @@
 # Read the Ice: the writer's brief
 
 This is the brief for the scheduled Claude sessions that write Read the Ice's words: game recaps, previews, short
-writeups for every player and team, and takes on the news. The numbers, the model and every prediction stay exactly
+writeups for every player and team, takes on the news, notes on trades and injuries, the weekly column and the
+deep dives. You are the only writer: nothing else fills a gap you leave. The numbers, the model and every prediction stay exactly
 as the nightly pipeline makes them. The writing is yours.
 
 ## The job, each run
@@ -13,8 +14,10 @@ as the nightly pipeline makes them. The writing is yours.
    addresses answer 404, the queue step crashed in the last build (the run still shows green): say so first in
    your summary, with the traceback from the nightly run's "Build the writer's queue" step.
 2. Clone or pull `Tolar-dio/NHL-Analytics` (main).
-3. Work through the queue in this order: previews (only today's are useful), recaps (newest first), takes, teams,
-   players. Write until the queue is done or you have written about 120 pieces; leave the rest for the next run.
+3. Work through the queue in this order: previews (only today's are useful), recaps (newest first), then every
+   `feature`, `take` and `move` (there are only ever a handful, and readers see at once when they're missing), then
+   teams, then players in the order given (the first are the most out of date: a player back from injury, or one who
+   went down since we last wrote about him). Write until the queue is done or you have written about 120 pieces; leave the rest for the next run.
 4. Save each piece as JSON to the item's `out` path (format below). Overwrite what's there: the API writer's
    version is the placeholder you replace.
 5. Commit with a message like `Stories by Claude: 11 previews, 6 recaps, 4 takes, 40 players` and push
@@ -34,8 +37,11 @@ Every file is one JSON object:
 
 - previews also carry `"goalies"` copied from the queue item. No `hunch` field (retired Nov 11, 2026).
 - player and team writeups also carry `"gp"` copied from the queue item.
-- takes (files under `data/news/`) keep every field already in the file and replace only `take` (the text) plus
-  `by`, `model` and `written`.
+- takes and moves (files under `data/news/`) start from the item's `base` and add `take` (the text), `by`, `model`
+  and `written`. They have no `text` field. The file usually doesn't exist yet: create it.
+- features start from the item's `base` and add `title` (under 70 characters), `dek` (one sentence, under 160
+  characters), `text` (with 2 to 4 subheads, each on its own line starting `## `), `by`, `model`, `v`: 1 and
+  `written`. They go live with the next rebuild.
 
 ## The voice
 
@@ -83,6 +89,9 @@ refusal to play until traded).
 | preview | 220 to 350 | 3 to 4 paragraphs. A headline. |
 | player | 110 to 200 | Who he is right now: role, form, what's real and what's luck, what to watch. Season-level, not one game. |
 | team | 150 to 250 | Where the season stands, what's driving it, what's worrying, what to watch next. |
+| feature, column | 650 to 900 | The week around the league. Follow the item's `brief`. |
+| feature, deep dive | 900 to 1,300 | One player or team. Follow the item's `brief`. |
+| move | 50 to 110 | One paragraph: the move, plainly, then what our numbers say changes. |
 | take | 80 to 160 | What the news means, with our numbers. Headlines and teasers are other people's reporting: credit them. |
 
 ## Facts: the hard line
@@ -126,6 +135,13 @@ The site shows odds for information and entertainment. Our picks are the Sleeper
   last ten games, Evolving-Hockey and All Three Zones notes, path to the NHL, recent headlines and reporters' posts.
 - `team`: standings and luck, profile (5v5 share, special teams, penalties), playoff race, top lines and pairs,
   style, reporters' posts and team videos.
-- `take`: the reports (headline, teaser, outlet) and the players and teams involved.
+- `take`: the reports (headline, teaser, outlet), the players and teams involved, and for an injury who gets his
+  minutes.
+- `move`: the team's announcement (via ESPN), the players and teams, and for an injury who gets his minutes. Injuries:
+  say who steps in as a projection unless the summary says they've already played without him.
+- `feature`: a `brief` that says what the piece is, and the facts for it.
+
+A player item with an `injury` block is out: say so early, with the date he was listed and the expected return if
+given, and write about his season up to then and what the team is missing. Never write as if he plays tonight.
 
 `current` holds the placeholder text, if any. Don't copy it; write your own.
