@@ -104,6 +104,6 @@ function renderAbout(view) {
       <p><b>Gambling problem? Call 1-800-GAMBLER</b> (US, free and confidential, 24/7). In Canada, contact your provincial problem gambling helpline.</p>`)}
     ${sec("privacy", "Privacy", `
       <p>There are no accounts and no ads. Your team, the players you follow, odds you type, goalie picks and your light or dark setting are saved in your own browser and never sent to us. Clearing your browser data resets them.</p>
-      <p>Some things load from other services as you browse: fonts from Google Fonts, headshots from the NHL, live scores and injuries from ESPN, live play-by-play from the NHL through our relay on Vercel, and videos from YouTube (only when you press play). Those services see the request like any other website visit.</p>
+      <p>Some things load from other services as you browse: headshots from the NHL, live scores and injuries from ESPN, live play-by-play from the NHL through our relay on Vercel, and videos from YouTube (only when you press play). Those services see the request like any other website visit.</p>
       <p>When something on the page breaks, your browser sends an error report to Sentry, the service we use to find and fix bugs: the error message, the page it happened on, and your browser and device type. It doesn't include your name, what you typed or what you saved, and we don't record sessions.</p>`)}`;
 }
