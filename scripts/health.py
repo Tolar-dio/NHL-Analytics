@@ -75,6 +75,10 @@ def news():
     have = [s for s in st if any(os.path.exists(os.path.join(ROOT, "data", "news", f"{i}.json")) for i in s.get("ids") or [s["id"]])]
     if len(st) >= 2 and not have:
         return f"none of the last {len(st)} stories has a take"
+    lost = [m["id"] for m in n.get("moves", []) if not m.get("take") and os.path.exists(os.path.join(ROOT, "data", "news", "moves", f"{m['id']}.json"))
+            and hours(local(f"data/news/moves/{m['id']}.json")["written"]) > 5]
+    if lost:
+        return f"{len(lost)} notes on moves are written but not on the site"
     files = glob.glob(os.path.join(ROOT, "data", "news", "*.json"))
     return None if files else "no news files"
 

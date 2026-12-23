@@ -149,14 +149,14 @@ def main(client=None):
             feed["moves"] = json.load(open(os.path.join(OUT, "index.json"))).get("moves", [])
         except Exception:
             feed["moves"] = []
-    noted = 0
+    noted, stop = 0, False
     for m in feed["moves"]:
         path = os.path.join(mdir, f"{m['id']}.json")
         if os.path.exists(path):
             m["take"] = json.load(open(path)).get("take")
             continue
         injury_note = m["kind"] == "injury" and any(str(p["id"]) in depth for p in m["players"])
-        if (m["kind"] not in ("trade", "staff") and not injury_note) or client is None or noted >= MOVES_MAX:
+        if (m["kind"] not in ("trade", "staff") and not injury_note) or client is None or stop or noted >= MOVES_MAX:
             continue
         facts = tidy(dict(transaction=[dict(team=i["team"], announcement=i["text"]) for i in m["items"]], date=m["date"],
                           who_gets_his_minutes=minutes_facts([p["id"] for p in m["players"]]) if m["kind"] == "injury" else None,
@@ -171,7 +171,8 @@ def main(client=None):
                 raise RuntimeError(f"unfinished note ({len(text.split())} words)")
         except Exception as e:
             print(f"  ! move note {m['id']} failed: {e!r}", file=sys.stderr)
-            break
+            stop = True   # no more calls this run, but keep attaching the notes already written
+            continue
         m["take"] = text
         json.dump(dict(id=m["id"], date=m["date"], take=text, model=MODEL,
                        written=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")), open(path, "w"))
