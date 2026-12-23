@@ -18,7 +18,7 @@ const normName = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLow
 const LIVE = { games: {}, byNhl: {}, at: 0, timer: null, ready: null, injuries: null, gameTimer: null, probSig: "" };
 
 async function espn(path) {
-  const r = await fetch(`${ESPN}/${path}`, { cache: "no-store" });
+  const r = await fetch(`${ESPN}/${path}`, { cache: "no-store", signal: AbortSignal.timeout?.(10000) });
   if (!r.ok) throw new Error(`ESPN ${r.status}`);
   return r.json();
 }
@@ -480,9 +480,10 @@ const mins = (s) => (s ? `${Math.round(s / 60)} min` : "");
 let NEWS = null;
 async function newsIndex() {
   if (NEWS && Date.now() - NEWS.at < 5 * 60000) return NEWS.d;
-  try { const r = await fetch(NEWS_INDEX, { cache: "no-cache" }); NEWS = { at: Date.now(), d: r.ok ? await r.json() : {} }; }
-  catch (e) { NEWS = { at: Date.now(), d: {} }; }
-  const d = NEWS.d;
+  const once = async () => { const r = await fetch(NEWS_INDEX, { cache: "no-cache" }); if (!r.ok) throw new Error(`news ${r.status}`); return r.json(); };
+  let d;
+  try { d = await once().catch(() => new Promise((ok) => setTimeout(ok, 700)).then(once)); NEWS = { at: Date.now(), d }; }
+  catch (e) { d = { failed: true }; }   // not remembered: the next visit tries again
   if (d.items && !d.stories)   // older single-source format
     d.stories = d.items.map((x) => ({ id: String(x.id), ids: [String(x.id)], title: x.headline, desc: x.description, published: x.published,
       latest: x.published, teams: x.teams || [], players: x.players || [], take: x.take, items: [{ source: "ESPN", title: x.headline, link: x.link, published: x.published }] }));
@@ -596,10 +597,12 @@ const NEWS_PAGE = { stories: 12, moves: 20, features: 12, listen: 8, watch: 9 };
 async function renderNews(view, id) {
   if (id === "reads") id = "features";   // old links
   const asTab = NEWS_TABS.some(([k]) => k === id);
-  view.innerHTML = `<p class="empty">Loading the latest…</p>`;
+  view.innerHTML = `<section class="zone"><h1>News</h1><p class="lede">Loading the latest…</p></section>`;
   if (id && !asTab) return renderTake(view, id);
   const [d, feats] = await Promise.all([newsIndex(), getJSON("data/features.json").catch(() => [])]);
-  const fresh = await liveEspnStories(d);
+  if (d.failed) { view.innerHTML = `<section class="zone"><h1>News</h1><p class="lede">We couldn't reach the news just now.</p><button type="button" class="chip chip-solid" id="newsAgain">Try again</button></section>`; $("#newsAgain").onclick = () => renderNews(view, id); return; }
+  // headlines from the last hour are a bonus: don't hold the page for them
+  const fresh = await Promise.race([liveEspnStories(d).catch(() => []), new Promise((ok) => setTimeout(() => ok([]), 1500))]);
   S.nTeam ||= "all";
   S.mKind ||= "all";
   S.nTab = asTab ? id : S.nTab || "stories";

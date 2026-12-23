@@ -322,7 +322,7 @@ function writeupCheck(log, who = {}) {
   return (d) => (last && prev && d.written && d.written.slice(0, 10) <= last && (Date.parse(last) - Date.parse(prev)) / 864e5 >= 14 ? { hide: true } : staleNote(d, who));
 }
 async function staleNote(d, who) {
-  await liveInjuries();
+  await Promise.race([liveInjuries(), new Promise((ok) => setTimeout(ok, 2000))]);   // the piece doesn't wait on a slow ESPN
   const x = who.name && injuryOf(who.name), behind = who.gp && d.gp ? who.gp - d.gp : 0;
   if (x && x.abbr !== "DTD" && !/injur|reserve|sidelined|hurt|surger|shelved|return(s|ed|ing)? from|out (since|until|with|for)/i.test(d.text)) return { note: "He's out right now, and this piece doesn't cover the injury." };
   return behind >= 6 ? { note: `He has played ${behind} games since we wrote this.` } : null;
