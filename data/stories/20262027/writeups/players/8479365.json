@@ -1,1 +1,9 @@
-{"text": "Trent Frederic, 28, has one goal in 23 games and no points in his last 21, and our numbers don't call it bad luck: he had about 3.3 points of expected production over that stretch, and the chances have thinned out too. He plays under 10 minutes a night in the bottom six, and his 58 hits are the most visible part of his game.\n\nSome of it is finishing. His 2.16 individual expected goals (the quality of his own chances) say he's about a goal light, and he's shooting 4.8%, under the 8.7 to 13.4% range we'd expect from him. Corey Sznajder's All Three Zones tracking last season had him on the end of good passes, 1.6 shots per 60 off feeds across the slot or from behind the net, which is where his goals should come from.\n\nThe five-on-five share is the bigger problem. The Oilers get 35.5% of the expected goals with him on the ice, more than 12 points worse than without him, and they've scored 3.0 more goals than those chances deserve, so the results flatter him. Evolving-Hockey had him around replacement level last season, and under Mike Babcock his minutes aren't guaranteed.", "by": "session", "model": "claude-session", "v": 2, "written": "2026-11-24T12:51:15Z", "gp": 23}
+{
+ "text": "Trent Frederic is out: Edmonton put him on injured reserve on Dec. 15, with a return listed for around Dec. 27. The season he leaves behind has been a hard one.\n\nHe has one goal and no assists in 33 games, and he has gone 31 straight without a point. This is not only bad luck. Over that run our numbers would have expected about four points, and his chances have thinned as it went on. The minutes show how the coaches see it: about 9 a night on the season, under 8 lately, and fewer than 3 in his last game on Dec. 14.\n\nHe still hits (82 of them) and still skates well. But the Oilers get about 35% of expected goals at five on five with him on, a number that has to move when he returns. A 2016 first-round pick at 28 should have more to give than this.",
+ "headline": "Thirty-one games without a point",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-23T12:46:43Z",
+ "gp": 33
+}

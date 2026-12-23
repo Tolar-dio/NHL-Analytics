@@ -1,1 +1,9 @@
-{"text": "Anthony Duclair is on his ninth NHL team in his third season on Long Island, and he's scoring like a top-six winger in 13:39 a night: 7 goals in 24 games, with four in his last ten. Our log has him with three goals and an assist over his last five games. The heavy shot is real (93rd percentile) and so is the speed.\n\nThe finishing isn't built to last. Those 7 goals came on 3.5 expected goals, our measure of chance quality, and he's shooting 25% after 16% last season. The bigger concern runs the other way. The Islanders get under 46% of the 5-on-5 chance quality with him on the ice, about 7 points worse than when he sits, and Evolving-Hockey had opponents gaining 0.28 expected goals per 60 with him out there last season, bottom 1% of forwards. Some luck cuts in his favor too: New York has scored 5.2 fewer goals than its chances deserve with him on. Our numbers project about 18 goals. Watch the chances against.", "headline": "Anthony Duclair is finishing; the Islanders' chances aren't", "by": "session", "model": "claude-session", "v": 2, "written": "2026-11-27T12:48:45Z", "gp": 24}
+{
+ "text": "Anthony Duclair has been on injured reserve since Nov. 29. The Islanders list him to return around Dec. 30.\n\nBefore that, the 31-year-old had 7 goals in 26 games on a little under 4 expected, shooting 22%. Some of that is him: he has one of the harder shots around, topping 91 mph, and he has always been able to finish a rush. Some of it was a hot streak, and it's fair to expect fewer pucks to go in per shot once he is back.\n\nThe other side of the ledger needs work. New York got about 45% of expected goals at five on five with him on the ice, and Evolving-Hockey flagged the same leak last season, when opponents created far more in his minutes. For a ninth NHL stop, the job is simple to describe: keep scoring, and give up less while doing it.",
+ "headline": "Duclair was scoring on half a chance",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-23T12:46:43Z",
+ "gp": 26
+}
