@@ -493,6 +493,15 @@ def main():
                 slate_date=str(today), season=CUR, games_played=int(len(games)), last_game=last_game,
                 credit="Shot data and expected goals courtesy of MoneyPuck.com. Game data from the NHL API.")
 
+    # the next night with games, for the front page on off days and over the holiday break
+    try:
+        with open(os.path.join(ROOT, "data", "external", "schedule", f"{CUR}.json")) as f:
+            coming = [g for g in json.load(f)["games"] if g["date"] > str(today)]
+        day = min(g["date"] for g in coming)
+        meta["next"] = dict(date=day, games=[[g["away"], g["home"]] for g in coming if g["date"] == day])
+    except Exception as e:
+        print(f"::warning::no next slate: {e!r}")
+
     # ---- teams and goalies
     teams_rows = standings(games, cur["tg"])
     dump("teams.json", teams_rows)

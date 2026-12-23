@@ -1229,3 +1229,7 @@ a.chip { display: inline-flex; align-items: center; justify-content: center; }
 .game { align-content: start; }
 .hero + .zone { border-top: 0; }
 .game-time { min-height: 24px; align-items: center; }
+.next-slate { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.next-slate li { padding: 10px 12px; border: 1px solid var(--hair); border-radius: 8px; background: var(--sheet); font: 700 20px/1.2 var(--display); }
+.next-slate a { color: var(--ink); text-decoration: none; } .next-slate a:hover { text-decoration: underline; }
+.next-slate .dim { font: 500 14px var(--body); }

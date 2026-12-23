@@ -631,12 +631,32 @@ function recordLine() {
   if (!L || !L.goal || !L.games) return "";
   return `<p class="record-line"><b>How we've done:</b> across ${L.games.toLocaleString()} games this season we expected ${Math.round(L.goal.pred).toLocaleString()} goal scorers and ${L.goal.act.toLocaleString()} scored, and our scoring chances beat a simple baseline on ${L.goal.nights_beat} of ${L.nights} nights. <a href="#model">Our full track record</a></p>`;
 }
+// a day without games (and the holiday break): when hockey is back, how the last night went, and what's worth reading
+async function renderOffDay(view, mine) {
+  const here = location.hash, N = D.meta.next, long = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+  const mineIn = N && mine && N.games.find((g) => g.includes(mine));
+  const days = N ? Math.round((Date.parse(N.date) - Date.parse(D.tonight.date)) / 864e5) : 0;
+  view.innerHTML = `${welcomeCard()}<section class="zone page-head"><h1>No games today</h1>
+      <p class="lede">${N ? `Hockey is back ${days === 1 ? "tomorrow" : `on ${long(N.date)}`} with ${N.games.length} game${N.games.length === 1 ? "" : "s"}.${mineIn ? ` Your ${esc(teamName(mine))} ${mineIn[0] === mine ? "visit" : "host"} the ${esc(teamName(mineIn[0] === mine ? mineIn[1] : mineIn[0]))}.` : ""} Odds, goalies and previews go up that morning.` : "Odds, goalies and previews go up on the morning of the next game day."}</p>
+      ${N ? `<ul class="next-slate" aria-label="Next games">${N.games.map(([a, h]) => `<li><a href="#teams/${a}">${a}</a> <span class="dim">at</span> <a href="#teams/${h}">${h}</a></li>`).join("")}</ul>` : ""}</section>
+    <section class="zone" id="offLast"></section><section class="zone" id="offRead" hidden></section><section class="zone" id="offForm" hidden></section>`;
+  bindWelcome(view);
+  const [idx, feats, pulse] = await Promise.all(["games/index", "features", "pulse"].map((f) => getJSON(`data/${f}.json`).catch(() => null)));
+  if (location.hash !== here || !$("#offLast", view)) return;
+  const last = (idx || []).filter((g) => g.date === D.meta.last_game);
+  if (last.length) $("#offLast", view).innerHTML = `<h2>${days ? "The last night of games" : "Last night"}, ${shortDate(D.meta.last_game)}</h2><ul class="game-list">${last.map((g) => gameRow(g, null)).join("")}</ul>
+      <div class="controls" style="margin-top:12px"><a class="chip" href="#goals/${D.meta.last_game}">Replay every goal</a><a class="chip" href="#games">All games</a></div>`;
+  const recent = (feats || []).filter((f) => (Date.parse(D.tonight.date) - Date.parse(f.date)) / 864e5 <= 14).slice(0, 3);
+  if (recent.length) { const el = $("#offRead", view); el.hidden = false; el.innerHTML = `<h2>Worth reading</h2><div class="read-list">${recent.map(featureCard).join("")}</div>`; }
+  const hot = ((pulse || {}).hot || []).slice(0, 5);
+  if (hot.length) { const el = $("#offForm", view); el.hidden = false;
+    el.innerHTML = `<h2>Who's hot</h2><ul class="facts">${hot.map((x) => `<li>${playerLink(x.id, x.name)} <span class="dim">${esc(x.team)}</span><br>${esc(x.text)}</li>`).join("")}</ul>
+      <div class="controls" style="margin-top:14px"><a class="chip" href="#league/form">Everyone's form</a><a class="chip" href="#league">Standings and the playoff race</a><a class="chip" href="#news">News</a></div>`; }
+}
 function renderTonight(view) {
   const T = D.tonight, mine = myTeam(), followed = follows.list();
   if (!T.games.length) {
-    view.innerHTML = `${welcomeCard()}<section class="zone"><h1>No games today</h1><p class="lede">The next slate appears here on the morning of game day. Meanwhile, every finished game is on the <a href="#games">Games</a> page.</p></section>`;
-    bindWelcome(view);
-    return;
+    return renderOffDay(view, mine);
   }
   // your team's game goes first
   // then what's on now, what's still to come, and what's over
