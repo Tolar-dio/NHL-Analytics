@@ -477,7 +477,7 @@ def build_tables(season):
 
 # ---------------------------------------------------------------- the NHL's corrections
 
-CORRECTION_MAX = int(os.environ.get("CORRECTION_MAX", "60"))   # finished games looked at again each night
+CORRECTION_MAX = int(os.environ.get("CORRECTION_MAX", "150"))   # finished games looked at again each night
 CORRECTION_AGE = 6                                             # days before a game is worth another look
 
 
@@ -494,6 +494,8 @@ def recheck_corrections(season, games):
     changed gets its boxscore and play-by-play saved again."""
     today, queue = dt.date.today(), []
     for gid, g in games.items():
+        if str(gid)[4:6] == "01":   # preseason counts for nothing here
+            continue
         path = os.path.join(game_dir(season, gid), "status.json")
         try:
             with open(path) as f:
