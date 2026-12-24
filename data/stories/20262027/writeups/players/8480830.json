@@ -1,9 +1,9 @@
 {
- "text": "Andrei Svechnikov is the least lucky-looking player on a Carolina team full of hot streaks. He has 15 goals and 28 points in 33 games on 13.2 expected goals; his team has scored almost exactly what its chances deserve with him on the ice. What you see is what he is.\n\nThat is a good player. He gets to dangerous ice at 1.40 expected goals per 60, the Hurricanes hold 60.5% of the expected goals at five on five with him out there, and he plays heavy, with 64 hits. Evolving-Hockey made a similar case last season: he was worth 0.4 wins above replacement but 1.5 expected wins built from chance quality, and his adjusted offensive impact ranked in the 94th percentile. The same model flagged the defensive cost, bottom 6% of forwards.\n\nThe recent trend is the worry. In his last ten games he has 5 points against an expected 7.9, his ice time is down 1.2 minutes a night, and his own chances dropped to 2.7 expected goals from a usual 3.6. Corey Sznajder's All Three Zones tracking had him carrying the puck in on 56% of his entries. We project 66 points and 33 goals.",
- "headline": "Svechnikov's numbers are honest, his minutes are slipping",
+ "text": "Andrei Svechnikov had 11 shots on goal against Vegas, which North State Journal's Cory Lavalette reported as the most by any player this season. Adin Hill kept denying him. He has 15 goals and 28 points in 34 games.\n\nHis chances are in line with his goals: 14.0 expected. Carolina has had 61% of the expected goals with him on the ice at five on five, so the line is controlling play.\n\nThe last ten games brought only five points against 7.8 expected. A night like that one in Vegas says the engine is running. It just hasn't been rewarded yet. He has also thrown 64 hits, and 11 of his points have come on the power play.",
+ "headline": "Svechnikov is shooting everything",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-21T12:49:46Z",
- "gp": 33
+ "written": "2026-12-24T12:49:49Z",
+ "gp": 34
 }

@@ -1,9 +1,9 @@
 {
- "text": "Jack Eichel has 43 points in 36 games, 22 of them on the power play, and on the surface nothing is wrong. He plays 21:14 a night, more lately, and his skating numbers are elite: no forward in the league logs more bursts over 20 mph, and his distance skated sits in the 99th percentile.\n\nLook closer and the cushion shows. Vegas has scored 10.6 more goals than its chances deserve with Eichel on the ice, which is propping up the point total. At five on five the Golden Knights hold only 51.3% of the expected goals with him out there, a shade below their rate without him. His last ten games brought 10 points where we would expect about 13, and the team lost four straight in overtime along the way.\n\nHis track record says the play driving should return. Evolving-Hockey had him 6th among 401 forwards last season at 3.5 wins above replacement, with his team creating far more with him on the ice. Corey Sznajder's All Three Zones tracking had him at 11.0 primary shot assists per 60, 98th percentile. We project 102 points.",
- "headline": "Eichel's points look fine; how he got them doesn't",
+ "text": "Jack Eichel has 44 points in 38 games, and 31 of them are assists. He also hasn't scored in eight games, on 2.7 expected goals, which looks more like bad timing than a fading shot.\n\nThe other side of the ledger: Vegas has scored about eight more goals with him on the ice than the chances deserved. That has been padding the assist column, and it tends to fade.\n\nNone of this changes what he is. He plays more than 21 minutes, carries the puck into the zone as well as almost anyone and sets up the next shot at the 98th percentile among forwards. If the goals come back as the assists cool, you'll barely notice.",
+ "headline": "Eichel is setting up, not scoring",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-21T12:49:46Z",
- "gp": 36
+ "written": "2026-12-24T12:49:49Z",
+ "gp": 38
 }

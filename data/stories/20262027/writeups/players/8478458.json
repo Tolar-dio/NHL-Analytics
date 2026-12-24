@@ -1,9 +1,9 @@
 {
- "text": "Jack Roslovic has been a useful piece in Toronto, his sixth NHL team: 11 goals and 26 points in 35 games, 17 minutes a night, and goals that look honest (11 on 8.9 expected). Last week he said the Christmas break would help the Leafs with what he called mental fatigue, per TSN's headline, and the stretch since has shown why.\n\nHis own production has dried up with the team's. He has three points in his last 10 games, less than half the 6.7 our numbers expected at his ice time, and he went without a point in Monday's 3-0 loss to Washington, Toronto's fifth straight game without a win.\n\nThe five-on-five picture is neutral: the Leafs have about half the expected goals (the quality of chances) with him on the ice, slightly better than without him. Corey Sznajder's All Three Zones tracking gives him a recognisable style: 54% of his shots off the rush, 19% of his setups from behind the net, and clean exits. The cold spell looks more like the team than the player.",
- "headline": "Steady, on a team that isn't",
+ "text": "Jack Roslovic came to Toronto from Edmonton and has 12 goals and 27 points in 36 games. He scored against Detroit on Dec. 22, after a quiet stretch of three points in ten.\n\nHis finishing is a bit ahead of his chances, 12 goals on 9.2 expected, and the Leafs have roughly broken even in chance quality with him on the ice. The speed is what stands out, 98th percentile.\n\nHis tracked game is built on the rush and clean exits. On a team that has had plenty of drama, a winger who moves the puck up the ice and scores a few is worth having. The next ten games will say how much of the scoring is his.",
+ "headline": "Roslovic is finding his place in Toronto",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "gp": 35,
- "written": "2026-12-21T22:52:14Z"
+ "written": "2026-12-24T12:49:49Z",
+ "gp": 36
 }
