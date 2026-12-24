@@ -1,1 +1,9 @@
-{"text": "Robert Thomas went over 500 career points on Monday, with a goal and an assist in St. Louis's 7-5 win at Florida. He has a 4-game point streak (2 goals, 4 assists) and 41 points in 36 games.\n\nHe is a passer first: 33 assists and just 47 shots. Corey Sznajder's All Three Zones tracking had him 94th percentile in primary shot assists last season, and 79% of his exits left the zone with the puck, which keeps his line out of its own end.\n\nBut he has had a lot of help from the bounces. His team has scored 18.8 more goals than the chances deserve with him on the ice, and that kind of on-ice luck fades. His own shooting (8 goals on 8.1 expected, the quality of his chances) is right on value. The Blues take 52.19% of the five-on-five expected goals with him out there, which is good, not great. Our numbers project about 85 points, and his ice time over the last ten games is down 1:49 a night.", "headline": "Robert Thomas passes 500, with help", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-22T12:49:57Z", "gp": 36}
+{
+ "text": "Robert Thomas reached 500 NHL points on Dec. 21, in a comeback win over Florida. He has 41 points in 37 games, 13 of them in his last ten, and he's the reason a lot of Blues shifts go somewhere.\n\nBe honest about the pace, though. St. Louis has scored 19.2 more goals than the chances deserve with him on the ice. That's a huge cushion, mostly on his assist total, and it won't stay.\n\nThe good news is that the play underneath is sound. The Blues have had the better of the chances with him out there, and last season's All Three Zones tracking had him leaving his own zone with the puck on 79% of his exits. He's 27, a Stanley Cup winner, and our projection is 84 points. Expect fewer lucky bounces and the same quality of player.",
+ "headline": "Thomas hit 500 points, and luck is helping the pace",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-24T22:54:21Z",
+ "gp": 37
+}

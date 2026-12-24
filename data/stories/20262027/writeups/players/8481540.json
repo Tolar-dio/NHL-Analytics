@@ -1,1 +1,9 @@
-{"text": "Cole Caufield scored 51 goals last season. He has 15 in 37 games this year, a pace that looks like a step back until you look at the chances. His 13.7 expected goals (the quality of his chances) say he's scoring about what he's earned, and our numbers still project 37 goals by April.\n\nWhat changed is volume around him. Montreal has only 47% of the expected goals at five-on-five with him on, worse than without him. He has six points in his last ten games, though he's on a four-game point streak. Karine Hains of The Hockey News wrote after a two-on-one goal against Minnesota that \"the confidence is coming back.\"\n\nHe's still elite at getting to the net. Corey Sznajder's All Three Zones tracking had him at 7.9 chances per 60 from the home-plate area last season, 97th percentile. Evolving-Hockey had him 12th among 401 forwards in wins above replacement (3.3), facing the other team's best. He's 24th in the league in wins added this season. Our numbers project about 69 points.", "headline": "Caufield's goals are down, his chances aren't", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-22T12:49:49Z", "gp": 37}
+{
+ "text": "Cole Caufield scored in back-to-back games against Buffalo and Minnesota, and he has 15 goals and 27 points in 38 games. After an 88-point season, that's a step down, and only six points in his last ten.\n\nThe goals themselves are roughly what you'd expect (15 on 13.8 expected), so this isn't a shooter being robbed blind. What's off is the environment: Montreal has had fewer of the chances at five on five with him on the ice than without him.\n\nHe still lives in the right place. Last season's All Three Zones tracking had him in the 97th percentile for chances from the front of the net. Our projection is 37 goals, with a range from 30 to 44. We'd keep an eye on whether the good looks start piling up again. When they do, the goals follow.",
+ "headline": "Caufield is scoring at a quieter clip",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-24T22:54:21Z",
+ "gp": 38
+}

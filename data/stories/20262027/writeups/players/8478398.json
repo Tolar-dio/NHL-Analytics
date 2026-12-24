@@ -1,1 +1,9 @@
-{"text": "TSN asked it plainly: can Kyle Connor become the latest player to score 60 goals? He has 26 in 38 games and our numbers project 50, with a range from 44 to 58. Our wins added ranks him 4th of 630 skaters.\n\nHe earns the looks. His 20.68 expected goals (the quality of his chances) lead to a lot of looks, and Corey Sznajder's All Three Zones tracking had him 87th percentile last season in chances from the slot, often off passes across the ice. He also skates a lot: 120 bursts over 20 mph, 97th percentile.\n\nStill, 26 goals on 20.7 expected means a 17% shooting rate against 14% last season, and that kind of finishing usually cools. The Jets take only 49.27% of the five-on-five expected goals with him out there. Over his last ten games he has 8 points against 12.3 expected, so the cooling may have started already. Sixty needs the hot hand to stay hot.", "headline": "Connor's 60-goal chase starts with the chances", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-22T12:49:57Z", "gp": 38}
+{
+ "text": "Kyle Connor has 27 goals and 47 points in 39 games, and Winnipeg keeps giving him the puck and the ice: nearly 22 minutes a night. A scare on Dec. 20, when he was hit by a puck late against Dallas, didn't keep him out. He scored in Nashville two days later.\n\nHe is finishing above his usual level. The 27 goals come on 21.3 expected, and he's shooting 17% after 14% last season, so a cooler stretch wouldn't be a surprise. The shot volume is what protects him, with 156 on goal already.\n\nOur projection is 51 goals, with a range from 44 to 59, and he ranks fourth among skaters in wins added. He carries the puck into the zone far more often than most. For a Jets team that leans on its stars, that's where a lot of the offense starts.",
+ "headline": "Connor keeps piling them up in Winnipeg",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-24T22:54:21Z",
+ "gp": 39
+}

@@ -1,1 +1,9 @@
-{"text": "Jackson LaCombe is quarterbacking Anaheim's rise. He has 39 points in 38 games, 26 of them on the power play, and plays 25:42 a night. Inside The Rink asked whether he's the Ducks' most important player, and the Toronto Sun's Steve Simmons reported that he, Cutter Gauthier and Leo Carlsson remind Joel Quenneville of Keith, Kane and Toews.\n\nThe passing is genuine. Corey Sznajder's All Three Zones tracking had him 98th percentile among defensemen in primary shot assists last season. He has a 4-game point streak, all assists.\n\nThe five-on-five picture is the worry. The Ducks get just 41.28% of the expected goals (the quality of chances for and against) with him on the ice, 7.85 points worse than when he sits, and his team has scored 5.7 more goals than the chances deserve with him out there. His ice time over the last ten games is down 2:33 a night. Our numbers project about 74 points, with most of the value coming on the power play.", "headline": "LaCombe's points outrun the Ducks' play", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-22T12:49:57Z", "gp": 38}
+{
+ "text": "Jackson LaCombe has become the Ducks' workhorse on defense: more than 25 and a half minutes a night, 39 points in 39 games and 26 of them on the power play.\n\nThat last number matters, because five on five is a different story. Anaheim has had about 41% of the expected goals with him on the ice, well below what it does without him, and the Ducks have still scored 5.4 more goals than the chances deserve with him out there. The points are a bit flattered.\n\nThe 25-year-old is a skilled passer (98th percentile among defensemen for setting up shots in last season's All Three Zones tracking) who is carrying a heavy load on a young team. Our numbers project 72 points. What we'd watch is whether the even-strength play catches up to the reputation.",
+ "headline": "LaCombe's big minutes, with a lucky tailwind",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-24T22:54:21Z",
+ "gp": 39
+}

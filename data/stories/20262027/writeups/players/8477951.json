@@ -1,1 +1,9 @@
-{"text": "Nick Schmaltz has 24 points in 24 games for Utah, and 15 of them have come on the power play, which tells you where his season lives. He has 11 goals, including one in Tuesday's overtime loss to the Islanders, and 10 points over his last ten games.\n\nThe finishing is running hot: 11 goals on 8.3 expected, shooting 19% after 16% last season. At the same time, his team has scored 5.0 fewer goals than its chances deserve with him on the ice, so his assists have been unlucky. Those two things roughly cancel out. The harder problem is five on five, where Utah has taken only 47% of the expected goals with him out there, well below the team's level when he sits.\n\nHe was a good player last season, worth 2.7 wins above replacement by Evolving-Hockey, 26th among 401 forwards, and Corey Sznajder's All Three Zones tracking rated him a top setup man. His ice time has dipped lately, down to 16:25 over his last ten. Watch whether that holds.", "headline": "Schmaltz makes the Utah power play go", "by": "session", "model": "claude-session", "v": 2, "gp": 24, "written": "2026-12-19T22:51:25Z"}
+{
+ "text": "Nick Schmaltz has 24 points in 26 games for Utah, 11 goals, and 15 points on the power play. That's strong, though the absence of 13 games or so shows in the totals next to his 74 points last season.\n\nFive on five, the Mammoth have been unlucky with him on the ice, scoring 5.5 fewer goals than the chances deserve. They've also had a slightly smaller share of the chances than when he sits, so it isn't all bounces.\n\nAt 30 he remains a playmaker first, in the 91st percentile among forwards for setting up shots in last season's All Three Zones tracking. He's shooting 18%, which is high and may dip. Our projection is 58 points and 25 goals. The number to watch is Utah's even-strength scoring with him out there.",
+ "headline": "Schmaltz has been good, and unlucky",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-24T22:54:21Z",
+ "gp": 26
+}

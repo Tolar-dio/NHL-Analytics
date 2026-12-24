@@ -1,1 +1,9 @@
-{"text": "Joel Farabee has turned into Calgary's most dependable scorer. He has 13 goals and 29 points in 37 games, 12 of them on the power play, and four goals in five games last week, including one in Tampa Bay. Last season he finished with 38 points in 82.\n\nThe goals are honest. His 13 sit almost exactly on his 13.3 expected goals (the quality of his chances), and he is getting 1.15 expected goals per 60 minutes, up from 0.71 last season.\n\nThe other end is the worry. With Farabee on at five-on-five, Calgary gets only 44% of the expected goals; players he resembles statistically, like Anton Lundell, share the same tag: chances against pile up with him on. Corey Sznajder's All Three Zones tracking says 61% of his shots came off the rush last season.\n\nOur range has him at 49 to 65 points, with 57 in the middle. The power play keeps the floor high.", "headline": "Farabee is scoring, and earning it", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-22T12:49:48Z", "gp": 37}
+{
+ "text": "Joel Farabee has 29 points in 38 games for Calgary, after finishing with 38 last season. A RotoWire note in mid-December had him with four goals in five games, and Sportsnaut claimed only four NHL players were generating more than him.\n\nThe goals look honest: 13 on 13.7 expected. He's a transition player, with 61% of his shots coming off the rush in last season's All Three Zones tracking, so he does his damage in the seconds after the Flames get the puck back.\n\nThe team context is harder. Calgary has been outchanced at five on five with him on the ice, though he isn't far off the rest of the lineup. Our numbers project 56 points and 25 goals. For a 26-year-old who's found a bigger role, keeping that pace is the thing to watch.",
+ "headline": "Farabee has been a real find for Calgary",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-24T22:54:21Z",
+ "gp": 38
+}

@@ -1,1 +1,9 @@
-{"text": "Joel Eriksson Ek is in a rough patch: three points in his last ten games, where we'd expect about eight. His Friday power-play goal that beat Anaheim in the third period, covered by NHL.com and Reuters, was a welcome change.\n\nThe slump is partly bad luck and partly fewer chances. He has 14 goals on 17.8 expected (expected goals measure the quality of chances), from 116 shots. Goals tend to follow chances like that. His line has also created a bit less lately: 12.8 on-ice expected goals over ten games against a usual 15.2.\n\nThe bigger picture is strong. Minnesota has 56% of the expected goals at five-on-five with him on, and he gets those minutes against the other team's best: Evolving-Hockey put his competition in the 98th percentile last season. He has 31 points in 38 games. Our numbers project about 66 points and 29 goals. The one caution is last season, when his results ran ahead of his chances; this season it's the reverse.", "headline": "Eriksson Ek is cold, but the chances haven't left", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-22T12:49:49Z", "gp": 38}
+{
+ "text": "Joel Eriksson Ek is the center every coach wants: more than 19 minutes a night, tough matchups, and the Wild taking 56% of the expected goals at five on five with him out there. He also scored the go-ahead goal in the third period against Anaheim on Dec. 18.\n\nThe finishing has lagged. He has 14 goals on 18.3 expected, so by the quality of his chances he should have more. His 32 points in 39 games don't quite capture how much of the game he wins.\n\nLast ten games, though, only four points, so the offense has gone quiet lately. We'd bet on the chances rather than the total being the truer picture, and our projection is 29 goals and 66 points. With Kirill Kaprizov back, the work he does without the puck matters as much as ever.",
+ "headline": "Eriksson Ek is owed some goals",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-24T22:54:21Z",
+ "gp": 39
+}

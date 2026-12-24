@@ -1,1 +1,9 @@
-{"text": "Matt Coronato won the Flames a game against Nashville on Dec. 8 with a third-period goal, and that's been the highlight of a thin stretch: 3 points in his last ten games against about 6.3 we'd expect at his ice time. His minutes have slipped too, from 17:39 on the season to 16:45 lately.\n\nThe shots haven't stopped. He has 87 on the season, and his own chances are still decent at 0.83 expected goals per 60 minutes (the quality of the looks he gets). He's shooting 9.2%, at the bottom of our talent range for him, so a few more should fall. Our season projection lands around 20 goals and 48 points.\n\nThe concern is the other end. Calgary takes only 42.93% of the expected goals at five on five with him on, and Evolving-Hockey had opponents creating 0.33 more expected goals per 60 with him on the ice last season, bottom 1% of forwards. Corey Sznajder's All Three Zones tracking shows why the Flames live with it: 8.5 chances per 60 from the home-plate area in front of the net (98th percentile) and 9.6 shot assists per 60 (93rd).", "headline": "Coronato's chances are there, the points slowed", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-22T12:50:24Z", "gp": 37}
+{
+ "text": "Matt Coronato is stuck. The 24-year-old has 23 points in 38 games for Calgary, only four in his last ten, and he's shooting 9%.\n\nHe's getting to good places: last season's All Three Zones tracking had him in the 98th percentile among forwards for chances from in front. The problem is what happens at the other end. Calgary has been outchanced with him on the ice, and Evolving-Hockey had his defensive results near the bottom of all forwards last season.\n\nThe goals are a bit below what you'd expect from his chances, so some bounces are probably coming. Our projection is 48 points. The more important change would be for the Flames to stop giving up so much when he's out there. We'd watch the minutes as a sign of the coaching staff's patience.",
+ "headline": "Coronato's offense has gone quiet",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-24T22:54:21Z",
+ "gp": 38
+}
