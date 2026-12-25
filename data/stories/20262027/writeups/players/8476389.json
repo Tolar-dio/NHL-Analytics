@@ -1,9 +1,1 @@
-{
- "text": "Vincent Trocheck's first 38 games in Utah have been solid rather than spectacular: 10 goals and 22 points, 19 minutes a night, and a short-handed goal in Chicago earlier this month. He's been pointless in four straight, and his chances have thinned out over that stretch.\n\nHe's not unlucky. His 10 goals sit almost exactly on his 10.7 expected, and the team's goals with him on the ice match the chances too. The Mammoth take 55% of the expected goals (the quality of chances) at five on five with him out there, a touch better than without him, while he takes the toughest matchups (Evolving-Hockey had his competition in the 99th percentile last season).\n\nWhat's missing is the power play. He has only five power-play points so far, while Evolving-Hockey credited most of his value last season to the man advantage. Corey Sznajder's All Three Zones tracking says his offense lives in transition (53% of his shots off the rush). If Utah gives him a bigger power-play role, the point total is where it would show first.",
- "headline": "A quiet first season in Utah",
- "by": "session",
- "model": "claude-session",
- "v": 2,
- "gp": 38,
- "written": "2026-12-21T22:52:14Z"
-}
+{"text": "Vincent Trocheck moved to Utah from the Rangers and has 22 points in 39 games. The recent stretch is the concern: pointless in five straight, and the chances have thinned as well. That's a different kind of slump from simple bad luck.\n\nAt 33 he still gets heavy assignments, and Utah has the better of the expected goals (chance quality) with him on the ice, which is worth something. Evolving-Hockey had him facing about the toughest competition in the league last season, at some cost in his own end. His goals match his looks well enough. What we'd watch after the break is whether he can get back to the rush, where he's most dangerous, and whether the minutes shift if the offense doesn't come back.", "headline": "Trocheck is searching in his Utah season", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-25T12:48:56Z", "gp": 39}

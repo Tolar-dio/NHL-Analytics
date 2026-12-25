@@ -1,9 +1,1 @@
-{
- "text": "Tristan Luneau is playing his first full NHL season and doing it in 20 minutes a night. He has 22 points in 36 games for the Ducks, a big jump for a defenseman who had one point in one game last season.\n\nThe impressive part is 5-on-5. Anaheim takes almost 52% of the expected goals (the quality of chances) with him on the ice, more than nine points better than without him, which is one of the best marks on the team. The Ducks have scored about six more goals than expected with him out there, so the points are a little generous.\n\nHis last ten: eight points on 4.7 expected, including a three-point night against Los Angeles. At 22, a second-round pick who drives play as a rookie is a real find. Our projection has him around 48 points. The points may slow; the play looks like it belongs.",
- "headline": "Luneau's quiet arrival",
- "by": "session",
- "model": "claude-session",
- "v": 2,
- "written": "2026-12-18T22:54:16Z",
- "gp": 36
-}
+{"text": "Tristan Luneau has five goals and 22 points in 39 games, playing over 20 minutes a night after barely appearing for the Ducks last season. Yardbarker's Calder Trophy roundup called him the top rookie defenseman.\n\nThe defensive side of his numbers is encouraging: Anaheim has a much better share of expected goals (chance quality) with him on the ice than without, and takes more than half of them. He has gone seven straight games without a point, though the chances say there should have been a few, so it looks like timing more than a slide. He also jumps into the rush more than most defensemen. At 22, the 2022 second-rounder looks like a keeper. The next test is staying productive when teams start planning around him.", "headline": "Luneau has taken a big step in Anaheim", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-25T12:48:56Z", "gp": 39}
