@@ -1,9 +1,1 @@
-{
- "text": "Jordan Kyrou's first season in Washington, after the summer trade that sent Connor McMichael to St. Louis, has been mostly waiting. He missed almost four weeks after Nov. 21, came back against Detroit on Dec. 17 and scored, then set up a goal against his old team two nights later in a 5-2 loss. Alex Ovechkin has already given him a nickname, per NHL.com's Tom Gulitti: \"Jordan Michael.\"\n\nThe numbers pull two ways. His own shooting is down: 36 shots in 23 games and 0.68 expected goals per 60, against 1.0 last season. Six goals on 3.7 expected is more than those chances earn. The assists are the opposite. Washington has scored 11.8 fewer goals than its chances deserve with him on the ice, and that usually swings back.\n\nLast season he was more than a scorer: Evolving-Hockey had him in the 99th percentile of forwards at keeping chances away and the 96th at creating them. We project 46 points by season's end.",
- "headline": "Kyrou is back, and owed more than his own shots",
- "by": "session",
- "model": "claude-session",
- "v": 2,
- "written": "2026-12-21T12:49:47Z",
- "gp": 23
-}
+{"text": "Jordan Kyrou is back after nearly four weeks out, from Nov. 21 to Dec. 17, and he scored in his first game back against Detroit. He also faced the Blues, his old team, on Dec. 19.\n\nHis season is 6 goals and 10 assists in 24 games, 8 points on the power play, on about 14 minutes. That is less ice than a player of his record usually gets.\n\nThe strangest number is this: the Capitals have scored about 11 fewer goals than the chances deserve with him on the ice, even though they have had 53% of the chance quality (expected goals) at five on five. That gap usually closes, and it is why our numbers list him as due. His own shooting is slightly above normal. He is 28, and Evolving-Hockey rated him highly at both ends last season.", "headline": "Kyrou's Capitals start needs a bounce", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-25T22:52:01Z", "gp": 24}

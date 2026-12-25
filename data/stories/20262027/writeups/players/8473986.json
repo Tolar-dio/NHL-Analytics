@@ -1,9 +1,1 @@
-{
- "text": "Alex Killorn is 37 and still playing over 16 minutes a night for the Ducks. He has 16 points in 36 games, with goals against Montreal and Vancouver in his last ten.\n\nHe has been unlucky. Anaheim has scored about nine fewer goals than its chances with him on the ice. His own finishing is on expectation, seven goals on 7.5. At 5-on-5 the Ducks take about 48% of the expected goals (the quality of chances) with him on, a couple of points better than without him.\n\nHe had 33 points last season. Our projection has him around 38 this year. On a young team, a veteran who wins his minutes is valuable, and the points should catch up.",
- "headline": "Killorn's points are behind his play",
- "by": "session",
- "model": "claude-session",
- "v": 2,
- "written": "2026-12-18T22:54:16Z",
- "gp": 36
-}
+{"text": "Alex Killorn, 37, has 7 goals and 9 assists in 39 games for Anaheim. The last ten brought 2 goals and 2 assists, one of them an empty netter against Vancouver.\n\nHis own shooting is normal, 7 goals on 7.8 expected (what an average shooter would score from his chances). The rest of the line has been cursed. The Ducks have scored about 10 fewer goals than the chances deserve with him on the ice, a large gap that has cost him assists. We list him as due.\n\nAt five on five Anaheim has had 48.8% of the chance quality with him out there, a touch better than without him. He has two Cups from Tampa and more than 1,000 games before this season, and he is the sort of veteran a young team leans on to keep shifts from getting away. Nothing about the underlying play says he is done.", "headline": "Killorn is stuck on bad bounces", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-25T22:52:01Z", "gp": 39}

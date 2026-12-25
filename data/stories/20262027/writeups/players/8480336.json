@@ -1,9 +1,1 @@
-{
- "text": "Sean Walker got a headline from The Athletic this month that summed up how the Hurricanes see him: \"He's an animal.\" Undrafted, 32, and now a Stanley Cup champion, he plays almost 21 minutes a night and has eight goals in 35 games, against nine all of last season. He scored again in Colorado on Dec. 18.\n\nThe goals come from the way he plays. Corey Sznajder's All Three Zones tracking this season has 38% of his shots coming off the rush, where a typical defenseman manages 13%, and he gets to the slot more than 85% of his peers.\n\nBut this rate rarely lasts. Eight goals on 4.4 expected, shooting 11% after 5% last season, is the kind of finishing that cools, and Carolina has scored 9.7 more goals than its chances deserve with him on the ice. The same tracking flags the weak spot: only 23% of his exits keep possession, so watch for clears off the glass under a heavy forecheck. Evolving-Hockey had him in the 86th percentile at keeping chances down last season. We project 15 goals by season's end.",
- "headline": "Walker joins the rush, and the pucks go in",
- "by": "session",
- "model": "claude-session",
- "v": 2,
- "written": "2026-12-21T12:49:47Z",
- "gp": 35
-}
+{"text": "Sean Walker, a Stanley Cup winner last spring, has turned into an offensive factor. He has 8 goals in 36 games after 9 all of last season, and his equalizer in Colorado helped the Hurricanes to an overtime win on Dec. 18.\n\nThe goals are ahead of the chances: 4.4 expected (what an average shooter would score from them). Carolina has also scored about 8 more than the chances deserve with him on the ice. Our numbers say this finishing rate is unlikely to last.\n\nWhat should hold is the rest. He has 65 blocks, plays nearly 21 minutes, and the Hurricanes have had 59.1% of the chance quality with him out there. All Three Zones tracking this season catches him joining the rush, though he clears the puck more than he carries it out. At 32, undrafted, he is having a very good year on a very good team.", "headline": "Walker keeps scoring for Carolina", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-25T22:52:01Z", "gp": 36}

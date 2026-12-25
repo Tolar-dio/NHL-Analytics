@@ -1,9 +1,1 @@
-{
- "text": "Jaden Schwartz moved from Seattle to Colorado and has nine goals in 34 games, playing 14 minutes a night. With Nathan MacKinnon out, that depth scoring has mattered.\n\nHe is finishing above his chances, nine goals on about 6.0 expected, at 15% against 13% last season, so expect a little less. The last ten games have been quieter: three points on 5.3 expected, though his ice time is up about a minute and a half.\n\nAt 5-on-5 the Avalanche take 51% of the expected goals (the quality of chances) with him on, four and a half points worse than without him, on a team that usually controls play. At 34, he is a useful veteran who still shoots well. Our projection has him around 20 goals.",
- "headline": "Schwartz settles in Colorado",
- "by": "session",
- "model": "claude-session",
- "v": 2,
- "written": "2026-12-18T22:54:16Z",
- "gp": 34
-}
+{"text": "Jaden Schwartz moved to Colorado and, at 34, is giving the Avalanche useful goals from the third tier of the lineup: 9 goals and 9 assists in 36 games on about 14 minutes a night.\n\nThe catch is in the shooting. He has 9 goals on 6.4 expected (what an average shooter would score from his chances) and is converting at 15%, a bit above last season's 13%. The chances are real; that rate of finishing is hard to hold.\n\nColorado has had 52.6% of the chance quality with him on the ice, though slightly less than without him. All Three Zones tracking likes his exits and his rush game, which suits a team that plays fast. He has a Cup from 2018-19 and 553 career points before this season, so he knows what a depth scorer's job looks like. Lately the points have been modest: 3 in ten games.", "headline": "Schwartz is finishing above his usual level", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-25T22:52:01Z", "gp": 36}
