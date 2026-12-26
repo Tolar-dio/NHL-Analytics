@@ -1,9 +1,9 @@
 {
- "text": "Jonas Brodin is back in the Wild lineup after a lower-body injury, and the headlines remind us that he has historically shut down Connor McDavid. He plays 22 minutes a night and has 13 points in 34 games.\n\nHe has been unlucky: Minnesota has scored about 9.3 fewer goals than expected with him on the ice. At 5-on-5 the Wild take almost 52% of the expected goals (the quality of chances) with him on, three points worse than without him.\n\nHis value has never been points. At 33, he is a defender who plays tough minutes, and five points in his last ten games, including a goal against Chicago, is better than he usually manages. Our projection has him around 30 points.",
- "headline": "Brodin's steady return",
+ "text": "Jonas Brodin has one goal and 12 assists in 37 games, plays almost 22 minutes, and has had the most unlucky season of any defender you're likely to read about: Minnesota has scored 12.1 fewer goals than the chances deserved with him on the ice.\n\nEven so, the Wild still take about 54% of the expected goals on his shifts. Evolving-Hockey had him among the very best in the league at taking chances away last season. The one flaw in the tracking is moving the puck out: only 28% of his exits keep possession, so you'll see clears off the glass when the pressure comes. At 33, a first-round pick from 2011 who has spent his whole career in Minnesota, he's still doing the hard parts well. The points will probably recover a little. We project around 27.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-18T22:54:16Z",
- "gp": 34
+ "written": "2026-12-26T22:51:30Z",
+ "headline": "Brodin's defense is still elite, the luck isn't",
+ "gp": 37
 }

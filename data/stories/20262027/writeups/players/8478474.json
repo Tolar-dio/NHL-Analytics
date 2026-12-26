@@ -1,1 +1,9 @@
-{"text": "Lawson Crouse marked his 700th NHL game on Dec. 12 the way his teammates would want, with two goals on a night the Mammoth scored three times short-handed. It was a nice moment for a player whose whole career has run through this franchise, first in Arizona and now in Utah.\n\nHe has seven goals and 12 points in 37 games, and the goals are a little behind his chances: 8.6 expected goals of his own. Last season he scored 24, and our range for this one lands around 18. The Mammoth take 53% of the expected goals at five on five with him on the ice, though slightly less than without him.\n\nHis physical game is steady (91 hits), and Corey Sznajder's All Three Zones tracking found a surprise in his passing: 18% of his setups cross the royal road, the pass that moves a goalie side to side, against 7% for a typical forward. Evolving-Hockey had him worth 1.4 wins last season. Watch whether the finishing catches up with the looks.", "headline": "Crouse reaches 700 games and keeps finding chances", "by": "session", "model": "claude-session", "v": 2, "gp": 37, "written": "2026-12-19T22:51:31Z"}
+{
+ "text": "Lawson Crouse has seven goals on 9.4 expected, which is the kind of gap that can make a player look worse than he is. He's been getting to the net; the puck just hasn't gone in as often as it should, and he has two goals and no assists over the last ten.\n\nAt 29 and about 15 minutes a night, his role is clear: a big winger who wins his share of territory, with Utah getting a bit over half the chances when he's out there, though that's slightly lower than without him. All Three Zones tracking also shows something you might not guess: an unusual share of his passes go across the royal road, the pass that forces a goalie to move side to side. That's a creative streak in a player better known for his size. Our projection is around 31 points. If the finishing comes back to normal, the goal total should move back toward the sort of season he had last year, when he scored 24.",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-26T22:51:05Z",
+ "headline": "Crouse's chances haven't paid yet",
+ "gp": 39
+}

@@ -1,1 +1,9 @@
-{"text": "Eric Robinson is a 31-year-old fourth-liner who never got drafted, played at Princeton, and won a Stanley Cup with Carolina last spring. He is also already close to his 2025-26 point total: 14 points in 33 games, against 18 in 67 last season, while playing under 12 minutes a night.\n\nHe scores in transition. Corey Sznajder's All Three Zones tracking had 55% of his shots coming off the rush last season, and his goals this year, five on 4.6 expected, are honest. The scoring rate (2.14 points per 60) looks better than a typical depth forward's.\n\nThe cautions are real, though. Carolina gets 55% of the shot attempts with him out there but only about half the expected goals. Evolving-Hockey noted last season that he plays with strong teammates (92nd percentile by impact), which flatters raw numbers. He is a useful depth forward having a good year, more than a player whose role is changing.", "headline": "Robinson is giving Carolina more than last year", "by": "session", "model": "claude-session", "v": 2, "gp": 33, "written": "2026-12-21T22:53:10Z"}
+{
+ "text": "Eric Robinson has five goals and nine assists in 34 games for Carolina, on under 12 minutes a night. Undrafted, out of Princeton, he's scoring at a rate that would look good on any fourth line.\n\nHere's the catch. His team has scored about 14 more goals than the chances deserve while he's out there, one of the larger swings in the league, and the Hurricanes get barely half the expected goals on his shifts, far below their level without him. So the assists are partly a gift. What's real is a winger whose shots come off the rush, who plays fast and forces the pace. Evolving-Hockey had him slightly above replacement last year, with strong teammates helping. We project around 30 points. If the bounces even out, expect a quieter second half.",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-26T22:52:00Z",
+ "headline": "Robinson's fortunate stretch",
+ "gp": 34
+}

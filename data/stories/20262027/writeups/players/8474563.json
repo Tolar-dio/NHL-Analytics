@@ -1,8 +1,9 @@
 {
- "text": "Drew Doughty is 37, has played all 1,306 of his NHL games for the Kings, and still plays 22:13 a night, up to 23:22 over his last ten. That last part tells you what Los Angeles thinks of him. He has 11 points in 27 games with one goal.\n\nThe scoring is where you would expect at this stage (his rate sits right on the league's typical defenseman), and his value has moved to the other end. Evolving-Hockey had opponents getting 0.16 fewer expected goals per 60 with him on the ice last season (88th percentile), and Corey Sznajder's All Three Zones tracking had him stopping 14% of zone entries and moving the puck out with control 57% of the time.\n\nThis season's on-ice numbers are less flattering: the Kings take 48% of the expected goals at five on five with him on the ice, about four points below their mark without him. Two Cups and a Norris give him plenty of credit in Los Angeles. The question for the spring is how many of those minutes a contender should give him.",
- "gp": 27,
+ "text": "Drew Doughty is in his 37th year, with more than 1,300 games in a Kings uniform, and he still plays nearly 22 minutes a night. The offense has gone quiet: one goal and 12 assists in 34 games, a single assist over his last ten.\n\nThe more concerning part is possession. Los Angeles gets only about 45% of the expected goals with him on the ice, and it's clearly better with him off it. That's a change from last season, when Evolving-Hockey had him taking chances away with the best of them. The tracking still likes him at both blue lines, where he stops entries and carries the puck out well. So the skills are there; the results aren't yet. We project around 29 points. For a player with his history, the question for the Kings is how to use him, not whether he still knows how to play.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-11T22:55:54Z"
+ "written": "2026-12-26T22:52:00Z",
+ "headline": "Doughty at 37, still on the job",
+ "gp": 34
 }

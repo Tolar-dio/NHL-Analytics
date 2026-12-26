@@ -1,9 +1,9 @@
 {
- "text": "Anthony Beauvillier has been on six NHL teams, and in Washington he's settled into a depth role: 12.2 minutes a night, 3 goals and 10 points in 32 games. That's a step down from last season's 15 goals and 28 points over a full 82.\n\nThe drop is mostly real. His own chances have fallen to 0.62 expected goals per 60 from 0.88 last season, and his 3 goals on 4.0 expected say the finishing isn't the main problem. His ice time has crept up over the last ten games, to about 13.3 minutes.\n\nThe signature that made him useful is still the thing to watch. Corey Sznajder's All Three Zones tracking had him at 7.7 scoring chances per 60 from the home-plate area in front of the net last season (96th percentile), and 28% of his setups came from behind the net against 8% for a typical forward.\n\nEvolving-Hockey's read on 2025-26 explains why he plays lower in the lineup: his line created plenty (+0.19 expected goals per 60, 91st percentile) but gave nearly as much back (bottom 6% of forwards defensively). This season the Capitals are worse with him on than off. We project about 26 points.",
- "headline": "Beauvillier still gets to the net, just less often",
+ "text": "Anthony Beauvillier has three goals and seven assists in 33 games for Washington, on about 12 minutes a night. His last ten brought three assists and no goals, although his ice time nudged upward.\n\nThere's an interesting wrinkle in the tracking. He gets to the home-plate area in front of the net more than almost any forward, and a remarkable share of his passes come from behind it. So he finds good places; the finishing hasn't followed (8.3% shooting, below what we'd expect). The concern is the other direction: the Capitals do notably worse on chances with him on the ice than without, and Evolving-Hockey flagged that last season too. He's a useful spare part who creates a little and gives some back. We project around 26 points. A few goals would change the mood quickly.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-21T12:50:15Z",
- "gp": 32
+ "written": "2026-12-26T22:51:30Z",
+ "headline": "Beauvillier's quiet month",
+ "gp": 33
 }

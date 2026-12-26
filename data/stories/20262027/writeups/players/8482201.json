@@ -1,1 +1,9 @@
-{"text": "Gage Goncalves has had a big week in a bigger role. With Brandon Hagel on injured reserve, the Lightning have pushed him from about 13 minutes a night to more than 17, and he has answered with four points in two games, including a power-play goal at the buzzer that NHL.com clipped.\n\nOn the season he has nine points in 31 games, which undersells how well Tampa Bay plays with him. The Lightning take 55% of the expected goals at five on five with him on the ice, and they have scored 10.7 fewer goals than those chances deserve. That gap is the biggest reason his line looks thin, and it usually closes.\n\nThis is not a fluke profile, either. Evolving-Hockey had him worth 2.5 wins last season, 32nd among 401 forwards, with opponents getting fewer chances against him (95th percentile). The caution in their numbers is that his 2025-26 results ran ahead of his chances. Our range has him around 34 points by season's end. Watch whether he keeps the minutes once Hagel is back.", "headline": "Goncalves steps up with Hagel out", "by": "session", "model": "claude-session", "v": 2, "gp": 31, "written": "2026-12-19T22:51:31Z"}
+{
+ "text": "Gage Goncalves has four goals and five assists in 34 games, which looks like a player who's struggling. The on-ice numbers argue otherwise: Tampa has scored 11.3 fewer goals than the chances deserved with him out there, among the bigger gaps you'll see.\n\nThe Lightning get about 56% of the expected goals on his shifts, above their mark without him. Last season Evolving-Hockey had him 32nd among forwards in total value, with strong work at both ends, though some of that came from hot shooting. He's had a few extra minutes lately, about 16 a night over his last ten, and four points in that span. Our projection is around 30 points. If the puck starts going in while he's on the ice, the second half will look very different, and nobody will need to change anything about how he plays. At 25, this is a good bet to bounce back.",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-26T22:51:05Z",
+ "headline": "Goncalves has been unlucky for months",
+ "gp": 34
+}

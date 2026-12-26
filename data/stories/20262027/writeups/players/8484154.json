@@ -1,1 +1,9 @@
-{"text": "Jonathan Castagna was a third-round pick of the Arizona Coyotes, spent three years at Cornell, and is now 30 games into his NHL career as a Flame. His college coach called him \"a special alum,\" and Calgary has given him a steady checking role at about 12.5 minutes a night.\n\nThe numbers fit the job. The players he most resembles (Colton Sissons, Parker Kelly) kill penalties and get in front of shots, and he has stopped 29 shots with his body and thrown 62 hits. Calgary is a bit better at five-on-five with him on the ice than without him, which is a quiet win for a 21-year-old rookie.\n\nHis scoring looks honest. Four goals on 4.3 expected goals (the quality of his chances) and 13.3% shooting sit right on our range for him, so there is no hot streak waiting to end and no cold one waiting to turn. His last college season, 34 points in 34 games, translated to about 33 points over 82 NHL games by our league translation.\n\nHe has three points in his last ten games. Watch whether he earns penalty-kill time; that is how a rookie checker sticks.", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-11T12:49:06Z", "gp": 30}
+{
+ "text": "Jonathan Castagna is 21, in his first NHL season, and has four goals and four assists in 35 games for Calgary. The raw line is quiet. The underlying numbers aren't bad.\n\nThe Flames get a better share of chances with him on the ice than without him, and they've scored about six fewer goals than those chances deserved during his shifts. That gap usually narrows with time. He plays about 12 minutes, so there isn't much room for big totals, and his last ten produced a single assist. But a player who won his way up through Cornell, scoring 34 points in 34 college games last season, and doesn't get outplayed in the NHL is a promising sign for a team building for later. We project around 21 points this season. The thing to watch is whether he keeps getting his chance.",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-26T22:51:30Z",
+ "headline": "Castagna's rookie season, unlucky so far",
+ "gp": 35
+}
