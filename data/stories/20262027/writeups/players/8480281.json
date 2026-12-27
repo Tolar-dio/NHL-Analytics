@@ -1,9 +1,1 @@
-{
- "text": "Alexey Toropchenko has had a lively week. He scored short-handed against Boston on Thursday in a two-point night, then added an empty-net goal against Washington on Saturday. Those are two of his six points in 27 games this season.\n\nThe underlying picture is harder. In 12 and a half minutes a night, the Blues get 38% of the expected goals (the quality of chances) at five on five with him on, more than 13 points worse than without him. That's in line with Evolving-Hockey's read last season: below replacement, with his team creating very little offense on his shifts (bottom 2% of forwards).\n\nCorey Sznajder's All Three Zones tracking adds the shape of it: 55% of his shots came off the rush, so he does his damage in transition, not in sustained pressure. His two goals trail the three his shots were worth. A fourth-round pick in 2017, he has spent all 351 of his NHL games in St. Louis. The thing to watch is whether his line can stop bleeding chances, because the goals won't cover that for long.",
- "headline": "Alexey Toropchenko has found the net lately",
- "by": "session",
- "model": "claude-session",
- "v": 2,
- "gp": 27,
- "written": "2026-12-21T22:52:57Z"
-}
+{"text": "Alexey Toropchenko is the Blues' battering ram with a little scoring lately. He has 2 goals and 7 points in 29 games, with 79 hits.\n\nA two-point night against Boston, including a short-handed goal, and an empty-netter in Washington gave him a short bright stretch. The season's numbers still look like a fourth-liner: the Blues have been badly outchanced with him on the ice, far worse than without him.\n\nHe plays with speed and much of his offense comes off the rush, in the moments right after a turnover. Nobody is asking him to drive play. The ask is energy, penalty killing and the occasional goal, and he's delivered a few of those. He just needs to stop being outchanced so heavily while doing it.", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-27T22:52:02Z", "gp": 29}

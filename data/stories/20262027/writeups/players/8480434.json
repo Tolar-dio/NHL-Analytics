@@ -1,9 +1,1 @@
-{
- "text": "Sean Durzi has been moved to the Rangers' third pairing and off the power play, and the headlines say it plainly: New York hopes the demotion sparks a turnaround. He has seven points in 27 games since coming over from Utah.\n\nThe numbers back the decision. At 5-on-5 the Rangers take about 44% of the expected goals (the quality of chances) with him on the ice, nine points worse than without him, one of the worst marks on the team. His own chances are tiny, under one expected goal in 27 games.\n\nHe had 27 points in 60 games for Utah last season. Our projection has him around 26 this year, which assumes his role comes back. For now, the Rangers are right to try something. Off the ice, the headlines say he excelled at a broadcast training camp.",
- "headline": "Durzi's demotion",
- "by": "session",
- "model": "claude-session",
- "v": 2,
- "written": "2026-12-18T22:54:16Z",
- "gp": 27
-}
+{"text": "Sean Durzi has had a bumpy stretch. He left a game early after a hit from Anthony Mantha, was described as a game-time decision, and his ice time dipped to 14 minutes in his last recorded game.\n\nFor the season he has 2 goals and 6 assists in 30 games with the Rangers. The team hasn't scored much with him out there, about seven fewer goals than the chances deserve, and has been outchanced during his shifts more than when he sits.\n\nThe skill that brought him here still shows: All Three Zones tracking rates him high among defensemen at setting up shots, and he joins the rush more than most. He's 28, a former second-round pick, and the offense he had in Utah last season is waiting on better bounces.", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-27T22:51:25Z", "gp": 30}

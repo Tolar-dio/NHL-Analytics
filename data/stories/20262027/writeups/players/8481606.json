@@ -1,8 +1,1 @@
-{
- "text": "Jordan Spence hit 100 career points against Anaheim last week, the same night Michael Amadio got his 100th assist, and it was a nice marker for a defenseman whose value has never been his point total. He has eight points in 35 games, one goal on 3.1 expected, and he's shooting 3.1% against a league norm near 6.5%. That part should turn.\n\nThe underlying game is the reason Ottawa plays him 20 minutes a night. The Senators get 57.9% of the expected goals at five on five with him on the ice, 6.8 points better than without him. Evolving-Hockey had him at 1.2 wins above replacement last season, driving play at a 99th percentile rate among defensemen once teammates and competition were accounted for.\n\nCorey Sznajder's All Three Zones tracking shows the shape of it: he carries the puck in on 40% of his entries, but only 25% of his exits keep possession, so the forecheck is where he can get caught. Watch for the goals to start arriving; the chances have been there all season.",
- "by": "session",
- "model": "claude-session",
- "v": 2,
- "written": "2026-12-14T22:51:26Z",
- "gp": 35
-}
+{"text": "Jordan Spence keeps Ottawa's chances tilted the right way. The Senators create well more than half the chances with him on the ice, and he was among the best defensemen last season at driving play and suppressing opponents, according to Evolving-Hockey.\n\nThe counting stats haven't caught up: 2 goals and 9 points in 38 games. His chances are worth a bit more than his goals. He did open the scoring in the second game in Germany, finishing a pass from Drake Batherson.\n\nThe weakness is his exits. Tracking has him clearing the puck away more often than keeping it, though in a small sample. He's a 25-year-old who's better than the point total shows, on a team that expects to be playing in the spring.", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-27T22:52:02Z", "gp": 38}

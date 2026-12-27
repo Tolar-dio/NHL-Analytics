@@ -1,9 +1,1 @@
-{
- "text": "\"Alex Vlasic is playing No. 1 minutes for the Blackhawks. And recently, he's been playing No. 1 hockey,\" The Athletic's Mark Lazerus posted in late November, pointing to Scott Powers' story on him. Blackhawk Up called him \"the unsung hero of this Blackhawks turnaround.\" The minutes are real: about 25 a night over his last ten games, more than three and a half above his season average, with two nights at 28 and a half.\n\nThe numbers need context. Chicago takes only about 40% of the five-on-five expected goals (the quality of chances at both ends) with him on, which looks bad until you see who he plays against. Evolving-Hockey put his competition in the 99th percentile last season and his teammates near the bottom of the league, and credited him with drawing more penalties than he takes. The weak spot, per Corey Sznajder's All Three Zones tracking, is breakouts: only 31% of his exits kept possession. He has no goals and six assists, with 59 blocks. Our numbers project about 22 points. For Vlasic, the points were never the point.",
- "headline": "Alex Vlasic carries the heaviest load in Chicago",
- "by": "session",
- "model": "claude-session",
- "v": 2,
- "written": "2026-12-04T22:54:21Z",
- "gp": 29
-}
+{"text": "Alex Vlasic takes the hardest assignments the Blackhawks have. He plays about 22 and a half minutes a night against the other team's best, and has blocked 68 shots, a remarkable number.\n\nThe offense hasn't come: no goals, 8 assists in 36 games. The finishing drought is partly bad luck, with chances worth about two goals, and Chicago has scored about six fewer than deserved with him on the ice.\n\nHis five-on-five numbers are poor, but he plays with weak teammates, which drags them down. Evolving-Hockey had him roughly replacement level last season on results, helped by penalties drawn and taken. The flaw is exits: he often just clears it. On a rebuilding team, he's asked to hold the line until the help arrives.", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-27T22:52:02Z", "gp": 36}
