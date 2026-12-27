@@ -1,9 +1,9 @@
 {
- "text": "Michael Bunting is on his seventh NHL team. The Flyers signed him to a one-year deal after the season had started, and in 22 games he has been exactly the player his chances say he is, minus the goals.\n\nHe has 2 goals on 4.98 expected goals (the quality of his chances), a 5.7% shooting rate where our estimate of his true rate is about 12%. His 1.14 expected goals per 60 minutes is a scorer's rate in a role that gives him about 12 minutes a night. The bad luck runs through his line too: Philadelphia has scored 6.7 fewer goals than its chances deserve with him on the ice. Our numbers flag him as due on both counts.\n\nThe underlying play is good. The Flyers have 51.6% of the five-on-five expected goals with him out there, 5.1 points better than without him, and Evolving-Hockey had him driving play last season (88th percentile among forwards) and drawing more penalties than he takes. His minutes are climbing, up about 2.5 a night over his last ten games, and the Flyers have won four straight. He had 33 points last season; this year he is still waiting on the puck.",
- "headline": "Bunting is getting chances, not results",
+ "text": "Michael Bunting has 3 goals and 4 assists in 24 games, which is well short of what the Flyers would want. His chances say a different story: he has three goals on nearly seven expected.\n\nThe gap is bigger when he is on the ice as a whole, with Philadelphia scoring about eight fewer than expected. Meanwhile the team takes 53 percent of the expected goals with him out there, our measure of who creates the better chances, well above its level without him. That is a lot of good work going unrewarded.\n\nHe did get an empty-net goal in Boston, and his ice time and chances have risen over the last ten games. At 31, he has always lived around the net, and if the pucks start to go in, he could look like a different player in the second half.",
+ "headline": "Bunting's finishing has not caught up",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-20T12:49:19Z",
- "gp": 22
+ "written": "2026-12-27T12:54:37Z",
+ "gp": 24
 }
