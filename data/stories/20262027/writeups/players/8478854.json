@@ -1,1 +1,9 @@
-{"text": "Ryan Shea's job changed when he moved from Pittsburgh to Edmonton, and he has been asked to do a lot of it: almost 23 minutes a night, with 49 blocked shots. The offense has been thin, 1 goal and 9 assists in 39 games.\n\nLast season he looked like something special. Evolving-Hockey ranked him fifth among all defensemen in wins above replacement, mostly on offense. It also warned that the results ran ahead of the chances, so some of it was hot shooting or hot goaltending. So far this season, the sheet hasn't repeated that.\n\nThe team is slightly outchanced with him on the ice, and only just better than without him. That's not a disaster for someone soaking up heavy minutes on a new team, but if you expected last year's numbers to travel, they haven't yet.", "by": "session", "model": "claude-session", "v": 2, "written": "2026-12-27T22:51:25Z", "gp": 39}
+{
+ "text": "Ryan Shea is playing 23 minutes a night for the Oilers, more than you might guess from his box score: 10 points in 41 games, one goal. He has no points in eight straight, though the chances around him say a few were there to be had.\n\nHe has blocked 53 shots. At five on five Edmonton has had about 48% of the expected goals with him on, roughly what they manage without him.\n\nThis is a sharp turn from last season in Pittsburgh, when he had 35 points and Evolving-Hockey ranked him fifth among 215 defensemen in value. Their own note explains part of it: his results ran well ahead of his chances, so some of that year came from hot shooting or goaltending that wasn't likely to carry over.\n\nSo the truth is probably between the two seasons. The Oilers are 28-9-4 and have asked him to defend, and he's doing a lot of it. What we'd watch is whether the assists start arriving with skill around him.",
+ "headline": "Shea is logging the minutes without the points",
+ "by": "session",
+ "model": "claude-session",
+ "v": 2,
+ "written": "2026-12-30T22:51:47Z",
+ "gp": 41
+}
