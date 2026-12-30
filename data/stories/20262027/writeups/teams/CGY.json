@@ -1,9 +1,8 @@
 {
- "text": "Calgary went five games without a win before beating Vancouver 2-1 on Saturday, and a night like that counts for more when the season has been this hard. The Flames are 15-20-4 and have been outscored 139-96.\n\nThe trouble starts with the chances. They have only 44 percent of the expected goals, our measure of who creates the better looks, and they have also finished about 14 goals below what those looks would normally yield. Too few chances and too little finishing is a tough pairing.\n\nSo the reasons to watch are individual. Jonathan Huberdeau is back after hip surgery. Aydar Suniev looks like he is staying, and Zayne Parekh is reported to be nearing a return. Parekh's pairing with Yan Kuznetsov has been one of the few to hold its own. Jake Middleton has six points in his last ten, more than twice what his chances suggested, though the defense pair he shares with Zach Whitecloud has been badly outchanced.\n\nOur simulations put Calgary's playoff odds at 1 percent. For the rest of the winter, progress here will show up in who earns a bigger job, and whether the young players take it and keep it for Ryan Huska.",
- "headline": "A rare good night for Calgary, and reasons to watch the kids",
+ "text": "Calgary is 16-20-4, and the underlying game says that's about what it is: 44% of expected goals, outscored 140 to 101. The Flames allow too much (3.57 expected goals per 60) and create too little to hide it.\n\nThere are still things to enjoy. Simon Nemec has stepped into a real role in his first season with the club, Jonathan Huberdeau is back from hip surgery, and Tuesday's 5-1 win over San Jose ended the Sharks' seven-game streak with goals from a young group: Matvei Gridin and Matt Coronato led it. Zayne Parekh is back at practice after an injury.\n\nThe second pair with Parekh has held its own at 52% of expected goals, while the Jake Middleton and Zach Whitecloud pair has been badly outplayed, at 37% in heavy minutes. That split is worth watching as much as any forward line.\n\nOur simulations put the playoffs at about 2%. This is a season for finding out who belongs: the kids getting looks, the defense pairs getting sorted and Dustin Wolf, who was excellent against San Jose, taking the net on a longer run.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-27T12:51:11Z",
- "gp": 39
+ "written": "2026-12-30T12:50:27Z",
+ "gp": 40
 }

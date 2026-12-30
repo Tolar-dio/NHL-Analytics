@@ -1,9 +1,8 @@
 {
- "text": "The Mammoth are in a rough patch: winless in three (0-2-1) and outscored 12-3. It is partly their doing, since they got 47 percent of the expected goals in those games, our measure of which side had the better chances.\n\nThe season-long story is odder. Utah has 53 percent of those chances, the profile of a good team, yet sits at 20-15-5 and has been outscored. The gap is mostly in net: opponents have scored about 14 goals more than the chances would usually produce. Sebastian Cossa has had a particularly hard stretch, 6.3 goals worse than expected over his last five starts.\n\nThere is some bad luck at the other end too. Clayton Keller has six points in his last ten against nearly ten expected, and Vincent Trocheck has just one against six. Anders Lee, now in Utah, has been part of two lines that have tilted the ice, and Logan Cooley is back from injury.\n\nOur simulations give the Mammoth a coin-flip 51 percent at the playoffs. If the saves come around and Keller's chances start going in, this team has more in it than its record shows. That is a real if, and the goaltenders are the ones who decide it.",
- "headline": "Utah keeps out-playing teams and losing games",
+ "text": "Utah is 21-15-5 and better than the standings suggest in one important way: 53% of expected goals and 3.29 expected goals a game, a team that creates. Its problem is in the net, where goalies have allowed 13.7 more goals than expected, and Sebastian Cossa has had a rough five starts.\n\nTuesday's 5-2 win over New Jersey was the other side: Logan Cooley scoring shorthanded, Anders Lee getting a goal and an assist, Vincent Trocheck with three assists, and Karel Vejmelka doing just enough. With Winter Classic week here, that's a good way to head into it.\n\nClayton Keller has been quiet, 7 points in 10 on 9.7 expected, which tends to swing back. The Lee, Dylan Guenther and Cooley line has taken 59% of expected goals, and the pairing of MacKenzie Weegar and Mikhail Sergachev has been strong at 58%.\n\nOur numbers put the playoffs at 64%. If the goaltending gets even average, the Mammoth have the chances to be comfortably in.",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-27T12:51:59Z",
- "gp": 40
+ "written": "2026-12-30T12:50:27Z",
+ "gp": 41
 }
