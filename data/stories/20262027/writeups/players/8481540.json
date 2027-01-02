@@ -1,8 +1,9 @@
 {
- "text": "Cole Caufield scored 51 last season, and this year he has 15 in 40 games, a slower pace. His chances say about the same number, so this isn't much of a luck story either way.\n\nWhat's changed is the company around him and the results when he's on: Montreal has been outchanced with him on the ice at five on five, more than without him. The shot volume is still there, 105 on net, and the finishing spots too. Last season's tracking had him as one of the best at getting to the dangerous area and finishing passes across the slot. With Slafkovsky out and Bolduc up beside him, getting those passes to him may be the challenge.",
+ "text": "Cole Caufield scored 51 goals last season, so 17 in 42 games feels like a quiet year by his standards. It is not a collapse: he has 15.9 expected, so he is about where his looks put him, and he has points in four straight.\n\nThe bigger concern is play around him. Montreal has had only 47% of the expected goals (the quality of chances) with him on, well below without him. Sznajder's All Three Zones tracking shows why he still matters: he gets to the most dangerous area (97th percentile among forwards) and finishes passes made across the ice.\n\nThe Canadiens have shuffled their top line with Juraj Slafkovsky out, and Zachary Bolduc has moved up. Our projection is around 36 goals. We'd watch the new line, because Caufield needs passers to find him, and a change in who feeds him can change the pace of goals.",
+ "headline": "Caufield is scoring, just not at last year's pace",
  "by": "session",
  "model": "claude-session",
  "v": 2,
- "written": "2026-12-29T22:51:55Z",
- "gp": 40
+ "written": "2027-01-02T12:51:18Z",
+ "gp": 42
 }
